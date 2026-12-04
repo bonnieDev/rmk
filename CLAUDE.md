@@ -113,7 +113,7 @@ without asking.
 | `video_sound_on` | `video` | Sound toggled on |
 | `video_progress` | `video`, `percent` (25/50/75/100) | Watched with sound to that point |
 | `song_play` / `song_complete` | `demo`, `song_title` | Listening Room; Color Dance (a visitor's own song is always `own song`, never its name) |
-| `demo_interact` | `demo`, `action` | Decoder: `ring_drag`, `ring_keys`, `ring_buttons`, `type_message`, `race`. Kinedic drop: `replay`. Skull live (`skull-live.html`): `start`, `start_muted`, `song_pick`, `pause`, `resume`, `camera`, `shop`, `finish`, `section_<name>`. Bunny Anarcade (`bunny-anarcade.html`): `start`, `play_again`, `exit`, `shop`, `game_over` (never the score). Color Dance (`color-dance.html`): `start` (OK or Dance), `stop` (Cancel or Stop), `pick_color`, `pick_blue`, `palette`, `own_song` (never the file name). Kinedic Bloom: none (the “Shaky hands?” button was removed 2026-11-11). Nothing Bloom notices about a visitor is ever sent (Use Policy) |
+| `demo_interact` | `demo`, `action` | Decoder: `ring_drag`, `ring_keys`, `ring_buttons`, `type_message`, `race`. Kinedic drop: `replay`. Skull live (`skull-live.html`): `start`, `start_muted`, `song_pick`, `pause`, `resume`, `camera`, `shop`, `finish`, `section_<name>`. Bunny Anarcade (`bunny-anarcade.html`): `start`, `play_again`, `exit`, `shop`, `game_over` (never the score). Color Dance (`color-dance.html`): `start` (Turn on sound or Dance), `stop` (Cancel or Stop), `pick_color`, `pick_blue`, `palette`, `own_song` (never the file name). Kinedic Bloom: none (the “Shaky hands?” button was removed 2026-11-11). Nothing Bloom notices about a visitor is ever sent (Use Policy) |
 
 Registered custom dimensions (Bonnie to confirm in GA): `part`, `control`, `section`, `project`, `group`,
 `video`, `percent`, `song_title`, `demo`, `action`, `last_section`, `from`.
@@ -177,10 +177,10 @@ as a bug, not a polish note.
   keyboard sliders (arrows, Shift for bigger steps; slider also Page Up/Down,
   Home/End), so dragging is never the only way. The caption ink flips between
   dark and light where both keep at least 4.5:1 on whatever color the page
-  turns. Phones get big Dance / Stop buttons, because the dialog's OK and
-  Cancel shrink below 24px there (2.5.8). Sound only starts on OK or after a
+  turns. Phones get big Dance / Stop buttons, because the dialog's Turn on sound and
+  Cancel shrink below 24px there (2.5.8). Sound only starts on Turn on sound or after a
   visitor picks a song, and it follows "one sound at a time" (Web Audio, so it
-  posts `rmk-sound-on` itself). Under reduced motion she waits for OK.
+  posts `rmk-sound-on` itself). Under reduced motion she waits for Turn on sound.
   It never hosts a commercial song: the start song slot (`START_SONG`) is for
   music Bonnie has the rights to stream. Since 2026-11-13 it's her own
   "Git, Git, Giddyup" (`public/demos/color-dance/song.mp3`, made with

@@ -81,6 +81,8 @@ canvas { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events
   font: inherit; border: 1px solid #4c4c55; border-radius: 12px; cursor: pointer;
 }
 .btn:focus-visible { outline: 2px solid var(--focus); outline-offset: 2px; }
+.btn-sound { display: inline-flex; align-items: center; justify-content: center; gap: 5px; }
+.btn-sound svg { width: 12px; height: 12px; flex: none; }
 .btn.off { border-color: #c4c3c6; color: #9a999f; cursor: default; background: #dedcd8; }
 
 .row { display: flex; align-items: center; gap: 6px; height: 22px; white-space: nowrap; }
@@ -123,10 +125,12 @@ canvas { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events
          background: var(--paper); box-shadow: 0 0 0 3px var(--ink); pointer-events: none; }
 .hue em { position: absolute; left: 50%; top: -30px; transform: translateX(-50%); font: 800 12px/1 var(--display);
           letter-spacing: .08em; text-transform: uppercase; font-style: normal; white-space: nowrap; }
-/* On phones the dialog's OK and Cancel get small, so the same two actions also come as big buttons (WCAG 2.5.8) */
+/* On phones the dialog's Turn on sound and Cancel get small, so the same two actions also come as big buttons (WCAG 2.5.8) */
 .bigbtns { display: none; gap: 10px; }
 .bigbtns button { min-width: 108px; min-height: 44px; font: 800 15px/1 var(--display); text-transform: uppercase;
                   color: var(--bg); background: var(--cap); border: 0; border-radius: 22px; cursor: pointer; }
+.bigbtns .btn-sound { gap: 7px; }
+.bigbtns .btn-sound svg { width: 16px; height: 16px; }
 .bigbtns button:focus-visible { outline: 3px solid var(--cap); outline-offset: 3px; }
 @media (max-width: 639px) {
   /* phones: a slim Palette bar at the edge, and the words keep clear of it */
@@ -162,7 +166,7 @@ canvas { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events
     <svg class="rx cube" viewBox="0 0 16 16" aria-hidden="true"><path d="M8 1.5 14 5v6.5L8 15 2 11.500V5zM2 5l6 3.5L14 5M8 8.500V15" fill="none" stroke="currentColor" stroke-width="1.1" stroke-linejoin="round"/></svg>
     <div class="rx mini" id="mini"></div>
 
-    <button class="rx btn ink" id="ok" style="top:34px" aria-label="OK: start the dance">OK</button>
+    <button class="rx btn ink btn-sound" id="ok" style="top:34px" aria-label="Turn on sound: start the dance with music"><svg viewBox="0 0 12 12" aria-hidden="true" focusable="false"><path d="M4.5 9.2V2.4L10.5 1v6.6" fill="none" stroke="currentColor" stroke-width="1.1" stroke-linejoin="round"/><ellipse cx="3" cy="9.3" rx="1.8" ry="1.4" fill="currentColor"/><ellipse cx="9" cy="7.7" rx="1.8" ry="1.4" fill="currentColor"/></svg>Turn on sound</button>
     <button class="rx btn ink" id="cancel" style="top:66px" aria-label="Cancel: send the dancer back to the corner">Cancel</button>
     <button class="rx btn off" style="top:98px" disabled>Color Swatches</button>
 
@@ -185,10 +189,10 @@ canvas { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events
 
 <div class="cap">
   <h1>Color Dance</h1>
-  <div class="bigbtns"><button type="button" id="okBig">Dance</button><button type="button" id="cancelBig">Stop</button></div>
+  <div class="bigbtns"><button type="button" id="okBig" class="btn-sound"><svg viewBox="0 0 12 12" aria-hidden="true" focusable="false"><path d="M4.5 9.2V2.4L10.5 1v6.6" fill="none" stroke="currentColor" stroke-width="1.1" stroke-linejoin="round"/><ellipse cx="3" cy="9.3" rx="1.8" ry="1.4" fill="currentColor"/><ellipse cx="9" cy="7.7" rx="1.8" ry="1.4" fill="currentColor"/></svg>Dance</button><button type="button" id="cancelBig">Stop</button></div>
   <button class="songzone" id="pick" type="button"><b>Use your own song</b><span>Drop one here or click to choose one. She dances to its beat.</span></button>
   <span class="status" id="status" role="status"></span>
-  <span class="line" id="hint">OK starts the dance, Cancel sends it home. Drag in the picker, or use the arrow keys, to change her color.</span>
+  <span class="line" id="hint">Turn on sound starts the dance, Cancel sends it home. Drag in the picker, or use the arrow keys, to change her color.</span>
   <span class="line">Made dancing to <i>Marea (We’ve Lost Dancing)</i>, Fred again.. &amp; The Blessed Madonna. Have it? Drop it in.</span>
 </div>
 <div class="hue" id="hue" role="slider" tabindex="0" aria-label="Palette: shift every color around the wheel" aria-valuemin="0" aria-valuemax="360" aria-valuenow="0"><em>Palette</em><i id="hueKnob"></i></div>
@@ -801,7 +805,7 @@ function startSong(auto) {
       if (song.src !== s || !song.playing) return;
       song.playing = false; song.src = null; song.offset = 0;
       rmkSong('song_complete');
-      say('“' + song.name + '” is over. OK plays it again.'); dismiss();
+      say('“' + song.name + '” is over. Turn on sound plays it again.'); dismiss();
     };
     s.start(0, song.offset);
     song.t0 = c.currentTime; song.lat = clamp((c.outputLatency || 0) + (c.baseLatency || 0), 0, .35);
@@ -814,7 +818,7 @@ function startSong(auto) {
   let p = null; try { p = c.resume(); } catch (_) {}
   if (c.state === 'running') go(); else if (p && p.then) p.then(go, () => {});
 }
-/* The song she dances to first. It loads quietly and never plays by itself: OK starts it. */
+/* The song she dances to first. It loads quietly and never plays by itself: Turn on sound starts it. */
 const START_SONG = { src: 'color-dance/song.mp3', title: 'Git, Git, Giddyup' };     // title empty = no start song, house beat only
 async function loadStartSong() {
   if (!START_SONG.title) return;
@@ -856,9 +860,9 @@ async function loadSong(file, opt) {
     const an = await analyze(buf, f => { if (token === loadToken && !opt.start) say('Finding the beat in “' + name + '”… ' + Math.round(f * 100) + '%'); });
     if (token !== loadToken) return;
     Object.assign(song, an, { buf, name, ready: true, offset: 0, ptr: 0, own: !opt.start });
-    if (opt.start) { $('hint').textContent = 'Press OK to dance to “' + name + '”. Cancel stops the music and sends her home. Drag in the picker, or use the arrow keys, to change her color.'; return; }
+    if (opt.start) { $('hint').textContent = 'Press Turn on sound to dance to “' + name + '”. Cancel stops the music and sends her home. Drag in the picker, or use the arrow keys, to change her color.'; return; }
     rmkTrack('own_song');
-    say('“' + name + '” is ready at ' + song.bpm + ' BPM. Press OK to play.');
+    say('“' + name + '” is ready at ' + song.bpm + ' BPM. Press Turn on sound to play.');
     autoDead = false; startSong(true);
   } catch (err) {
     console.warn('Color Dance: could not read song', err);
@@ -1524,13 +1528,13 @@ slider.addEventListener('keydown', e => {
 });
 field.addEventListener('pointerup', () => { syncAria(); rmkTrack('pick_color'); });
 slider.addEventListener('pointerup', () => { syncAria(); rmkTrack('pick_blue'); });
-window.rmkSoundStop = () => { if (song.playing) { halt(); say('“' + song.name + '” is paused because other sound started. OK picks it up again.'); } };
+window.rmkSoundStop = () => { if (song.playing) { halt(); say('“' + song.name + '” is paused because other sound started. Turn on sound picks it up again.'); } };
 
 $('ok').addEventListener('click', () => { rmkTrack('start'); autoDead = false; if (song.ready && !song.playing) startSong(false); summon(); });
 $('cancel').addEventListener('click', () => {
   rmkTrack('stop');
   autoDead = true;
-  if (song.playing) { halt(); say('“' + song.name + '” is paused. OK picks it up again.'); }
+  if (song.playing) { halt(); say('“' + song.name + '” is paused. Turn on sound picks it up again.'); }
   dismiss();
 });
 $('okBig').addEventListener('click', () => $('ok').click());
@@ -1587,7 +1591,7 @@ readout();
 loadStartSong();
 requestAnimationFrame(t => { last = t; requestAnimationFrame(frame); });
 
-if (calm) $('hint').textContent = 'Motion is waiting for you. Press OK to start the dance, Cancel to send it home.';
+if (calm) $('hint').textContent = 'Motion is waiting for you. Press Turn on sound to start the dance, Cancel to send it home.';
 else if (!window.__noauto) setTimeout(summon, 1400);
 
 // for stepping through the dance by hand: colorDance.advance(seconds)

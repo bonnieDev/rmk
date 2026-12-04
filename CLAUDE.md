@@ -181,6 +181,11 @@ as a bug, not a polish note.
   Cancel shrink below 24px there (2.5.8). Sound only starts on Turn on sound or after a
   visitor picks a song, and it follows "one sound at a time" (Web Audio, so it
   posts `rmk-sound-on` itself). Under reduced motion she waits for Turn on sound.
+  While a song plays, the Palette rides the rhythm (`rideStep`), only past a
+  threshold: a drop, a 6% speed-up, or the busiest, loud stretches step the knob
+  down on the beat; a breakdown, a slow-down or the sparsest stretches step it
+  up; otherwise it holds. No wrap, no movement under reduced motion, and it waits
+  while the Palette has focus and for 8 s after anyone moves it.
   It never hosts a commercial song: the start song slot (`START_SONG`) is for
   music Bonnie has the rights to stream. Since 2026-11-13 it's her own
   "Git, Git, Giddyup" (`public/demos/color-dance/song.mp3`, made with

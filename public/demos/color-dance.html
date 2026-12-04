@@ -195,7 +195,7 @@ canvas { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events
   <span class="line" id="hint">Turn on sound starts the dance, Cancel sends it home. Drag in the picker, or use the arrow keys, to change her color.</span>
   <span class="line">Made dancing to <i>Marea (We’ve Lost Dancing)</i>, Fred again.. &amp; The Blessed Madonna. Have it? Drop it in.</span>
 </div>
-<div class="hue" id="hue" role="slider" tabindex="0" aria-label="Palette: shift every color around the wheel" aria-valuemin="0" aria-valuemax="360" aria-valuenow="0"><em>Palette</em><i id="hueKnob"></i></div>
+<div class="hue" id="hue" role="slider" tabindex="0" aria-label="Palette: shift every color around the wheel. While a song plays it moves with the rhythm; moving it yourself pauses that." aria-valuemin="0" aria-valuemax="360" aria-valuenow="0"><em>Palette</em><i id="hueKnob"></i></div>
 <input type="file" id="file" accept="audio/*" class="sr" tabindex="-1" aria-label="Song file">
 <div class="veil" id="veil" aria-hidden="true">Drop the song</div>
 <p class="sr" aria-live="polite" id="live"></p>
@@ -617,8 +617,8 @@ const LEAD = 0.1;             // poses are asked for a little early so they land
 const CAL = 0.005;            // analysis frame center to heard onset
 const song = { ctx: null, gain: null, buf: null, src: null, name: '', ready: false, playing: false,
                offset: 0, t0: 0, lat: 0, ticks: null, tp: BEAT, bpm: 0, ptr: 0,
-               energy: null, hit: null, efps: 100, e0: 0 };
-let silentPos = 0, posNow = 0, usingSong = false, seqBase = 0, seqIdx = -1, eS = 1, pulse = 0;
+               energy: null, hit: null, busy: null, efps: 100, e0: 0 };
+let silentPos = 0, posNow = 0, usingSong = false, seqBase = 0, seqIdx = -1, eS = 1, pulse = 0, bS = .5;
 let loadToken = 0, autoDead = false;
 const say = t => { $('status').textContent = t; };
 /* Analytics: reports to rmk.systems' own GA tag when shown there, does nothing on its own.
@@ -659,7 +659,7 @@ async function analyze(buf, progress) {
   const WIN = 512, hop = Math.round(SRe / 100), fps = SRe / hop, F = Math.floor((n - WIN) / hop) + 1;
   if (F < fps * 4) {      // too short to hear a tempo in: keep the house beat
     const ticks = []; for (let t = 0; t < buf.duration + BEAT; t += BEAT) ticks.push(t);
-    return { ticks: Float64Array.from(ticks), tp: BEAT, bpm: Math.round(60 / BEAT), energy: new Float32Array([1]), hit: new Float32Array([0]), efps: 1, e0: 0, drops: [] };
+    return { ticks: Float64Array.from(ticks), tp: BEAT, bpm: Math.round(60 / BEAT), energy: new Float32Array([1]), hit: new Float32Array([0]), busy: new Float32Array([.5]), efps: 1, e0: 0, drops: [] };
   }
   const mono = new Float32Array(n);
   for (let c = 0; c < buf.numberOfChannels; c++) {
@@ -740,6 +740,16 @@ async function analyze(buf, progress) {
   for (let i = 0; i < F; i++) energy[i] = clamp((energy[i] - p10) / Math.max(p95 - p10, 1e-6), 0, 1);
   const so = Float32Array.from(o).sort(), p99 = so[Math.floor(F * .99)] || 1;
   for (let i = 0; i < F; i++) hit[i] = clamp(o[i] / p99, 0, 1);
+  // how busy the rhythm is: clear onsets a second over about 4 s, against this song's own range
+  // (its quietest 15% reads 0, its busiest 15% reads 1). The palette rides it.
+  const busy = new Float32Array(F), pk = new Float64Array(F + 1), wb = Math.round(fps * 2), gap = Math.round(fps * .07);
+  for (let i = 0, lp = -gap; i < F; i++) {
+    const on = i > 0 && i < F - 1 && hit[i] > .2 && o[i] >= o[i - 1] && o[i] > o[i + 1] && i - lp >= gap;
+    if (on) lp = i; pk[i + 1] = pk[i] + (on ? 1 : 0);
+  }
+  for (let i = 0; i < F; i++) { const a = Math.max(0, i - wb), b = Math.min(F, i + wb + 1); busy[i] = (pk[b] - pk[a]) / (b - a); }
+  const sb = Float32Array.from(busy).sort(), b15 = sb[Math.floor(F * .15)], b85 = sb[Math.floor(F * .85)];
+  for (let i = 0; i < F; i++) busy[i] = clamp((busy[i] - b15) / Math.max(b85 - b15, 1e-6), 0, 1);
   // bass drops: a stretch with little low end (3 s) that turns into one full of it (2 s), the kick and
   // sub coming in. Pads, leads and vocals don't count: they can be as loud as drums without any bass.
   const drops = [], pl = new Float64Array(F + 1), w3 = Math.round(fps * 3), w2 = Math.round(fps * 2);
@@ -769,7 +779,7 @@ async function analyze(buf, progress) {
     drops.push(t);
     i = bi + Math.round(fps * 8);
   }
-  return { ticks: Float64Array.from(ticks), tp, bpm: Math.round(60 * fps / P), energy, hit, efps: fps, e0: WIN / 2 / SRe, drops };
+  return { ticks: Float64Array.from(ticks), tp, bpm: Math.round(60 * fps / P), energy, hit, busy, efps: fps, e0: WIN / 2 / SRe, drops };
 }
 function tickPos(t) {
   const tk = song.ticks, n = tk.length;
@@ -932,7 +942,8 @@ function sim(dt) {
     const fi = clamp(Math.round((songNow() - song.e0) * song.efps), 0, song.energy.length - 1);
     eS += (song.energy[fi] - eS) * clamp(dt * 1.6, 0, 1);
     pulse = Math.max(pulse * Math.exp(-dt * 6), song.hit[fi]);
-  } else { eS += (1 - eS) * clamp(dt * 2, 0, 1); pulse *= Math.exp(-dt * 6); }
+    bS += (song.busy[Math.min(fi, song.busy.length - 1)] - bS) * clamp(dt * .8, 0, 1);
+  } else { eS += (1 - eS) * clamp(dt * 2, 0, 1); pulse *= Math.exp(-dt * 6); bS += (.5 - bS) * clamp(dt * 2, 0, 1); }
   if (mode === 'summon') {
     if (gather < 1) gather = Math.min(1, gather + dt / 1.5);
     else if (form < 1) form = Math.min(1, form + dt / 2.6);
@@ -1545,16 +1556,47 @@ function paintHue() {       // the bar shows what the home color becomes at each
   const stops = [];
   for (let i = 0; i <= 12; i++) { const c = hueApply(hueRowsFor(i * 30), hr, hg, home.b); stops.push('rgb(' + Math.round(c[0]) + ',' + Math.round(c[1]) + ',' + Math.round(c[2]) + ')'); }
   hueEl.style.background = 'linear-gradient(to bottom,' + stops.join(',') + ')';
+  showHue();
+}
+let shownHue = -1;
+function showHue() {
   hueKnob.style.top = (hueDeg / 360 * 100) + '%';
-  hueEl.setAttribute('aria-valuenow', Math.round(hueDeg));
+  const v = Math.round(hueDeg); if (v !== shownHue) { shownHue = v; hueEl.setAttribute('aria-valuenow', v); }
+}
+/* ---------- the palette rides the rhythm ----------
+   Only past a threshold, so it isn't moving all the time: a faster or busier stretch (or the drop) walks
+   the knob down a step on each beat (a bigger one on the drop), a slower or sparser one (or a breakdown) walks it back up, and in
+   between it stays put. The song's own tempo leans it: a fast song tips toward "down" sooner, a slow one
+   toward "up". It never wraps around, so the knob never jumps. It waits while the palette has keyboard
+   focus and for 8 s after anyone moves it, and it doesn't move under reduced motion. */
+let hueGoal = 0, palTouch = -99, ride = 0, rideBeat = 0;
+function rideStep(dt) {
+  if (!song.playing || calm || mode !== 'dance' || time - palTouch < 8 || document.activeElement === hueEl) {
+    ride = 0; rideBeat = Math.floor(posNow); hueGoal = hueDeg; return;
+  }
+  const lean = clamp((song.bpm - 120) / 40, -1, 1) * .1;
+  // the tempo right here against the whole song's (8 beats around now): a 6% speed-up or slow-down counts
+  const tk = song.ticks, i = song.ptr, a = Math.max(0, i - 4), b = Math.min(tk.length - 1, i + 4);
+  const pace = b > a && tk[b] > tk[a] ? song.tp * (b - a) / (tk[b] - tk[a]) : 1;
+  if (ride !== 1 && (drop || pace > 1.06 || (bS > .92 - lean && eS > .55))) ride = 1;
+  else if (ride !== -1 && !drop && (quiet || pace < .94 || bS < .08 - lean)) ride = -1;
+  else if (ride === 1 && !drop && pace < 1.03 && bS < .72 - lean) ride = 0;
+  else if (ride === -1 && !quiet && pace > .97 && bS > .25 - lean) ride = 0;
+  const beat = Math.floor(posNow);
+  if (beat !== rideBeat) {
+    rideBeat = beat;
+    if (ride > 0) hueGoal = Math.min(345, hueGoal + (drop ? 5 : 3));     // the drop pushes hardest
+    else if (ride < 0) hueGoal = Math.max(0, hueGoal - 3);
+  }
+  if (Math.abs(hueGoal - hueDeg) > .05) { setHue(hueDeg + (hueGoal - hueDeg) * clamp(dt * 6, 0, 1)); showHue(); }
 }
 dragOn(hueEl, e => {
   const r = hueEl.getBoundingClientRect();
-  setHue(clamp((e.clientY - r.top) / r.height, 0, .999) * 360); paintHue(); rmkTrack('palette');
+  palTouch = time; setHue(clamp((e.clientY - r.top) / r.height, 0, .999) * 360); paintHue(); rmkTrack('palette');
 });
 hueEl.addEventListener('keydown', e => {
   const d = e.key === 'ArrowDown' || e.key === 'ArrowRight' ? 10 : e.key === 'ArrowUp' || e.key === 'ArrowLeft' ? -10 : 0;
-  if (d) { setHue(hueDeg + d); paintHue(); rmkTrack('palette'); e.preventDefault(); }
+  if (d) { palTouch = time; setHue(hueDeg + d); paintHue(); rmkTrack('palette'); e.preventDefault(); }
 });
 field.addEventListener('pointerup', paintHue); slider.addEventListener('pointerup', paintHue);
 paintHue();
@@ -1576,7 +1618,7 @@ let last = 0;
 function frame(now) {
   const dt = clamp((now - last) / 1000, 0, 1 / 24); last = now;
   listen(dt);
-  const h = dt / 2; sim(h); sim(h);
+  const h = dt / 2; sim(h); sim(h); rideStep(dt);
   bump(dt); readout(); render(dt); renderBg(dt);
   requestAnimationFrame(frame);
 }
@@ -1595,7 +1637,7 @@ if (calm) $('hint').textContent = 'Motion is waiting for you. Press Turn on soun
 else if (!window.__noauto) setTimeout(summon, 1400);
 
 // for stepping through the dance by hand: colorDance.advance(seconds)
-window.colorDance = { summon, dismiss, song, loadSong, hair, state: () => mode, ears: () => ({ kick, hat, kicks, hats, hatSide, quiet, drop, dropMove, energy: eS, splash, splashes, vivid, form, drops: song.drops }), hold(n) { held = n && POSES[n] ? n : null; }, advance(sec) { for (let i = 0, n = Math.round(sec * 60); i < n; i++) { sim(1 / 60); bump(1 / 60); } readout(); render(1 / 60); renderBg(1 / 60); } };
+window.colorDance = { summon, dismiss, song, loadSong, hair, state: () => mode, ears: () => ({ kick, hat, kicks, hats, hatSide, quiet, drop, dropMove, energy: eS, splash, splashes, vivid, form, drops: song.drops, busy: bS, ride, hue: hueDeg }), hold(n) { held = n && POSES[n] ? n : null; }, advance(sec) { for (let i = 0, n = Math.round(sec * 60); i < n; i++) { sim(1 / 60); bump(1 / 60); } readout(); render(1 / 60); renderBg(1 / 60); } };
 })();
 </script>
 </body>

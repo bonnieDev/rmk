@@ -349,6 +349,7 @@ const bg = { r: 250, g: 204, b: 21 };
 
 /* ---------- distance to the dancer, for everything that reacts on the DOM side ---------- */
 function sdfAt(x, y) {
+  const z = camZ(); x = camX() + (x - camX()) / z; y = FLOOR + (y - FLOOR - camLift()) / z;   // where she is on screen
   let best = 1e3, bx = 0, by = -1;
   for (let i = 0; i < nseg; i++) {
     const ax = segs[i*4], ay = segs[i*4+1], ex = segs[i*4+2] - ax, ey = segs[i*4+3] - ay;
@@ -358,7 +359,7 @@ function sdfAt(x, y) {
     const d = l - lerp(rads[i*2], rads[i*2+1], h);
     if (d < best) { best = d; if (l > 1e-3) { bx = qx / l; by = qy / l; } }
   }
-  return { d: best, nx: bx, ny: by };
+  return { d: best * z, nx: bx, ny: by };
 }
 
 /* two-bone leg. kf is how far the knee shows to screen-right (-1..1): the rest of the bend points
@@ -934,6 +935,27 @@ function listen(dt) {
   if (on && song.hatBand.fired) { hats++; hat = Math.max(hat, .5); hatSide = -hatSide; }   // each hat answers with the other hand
 }
 
+/* ---------- the dancefloor: on the drop the scene opens into depth ----------
+   A floor rolls out toward the viewer from the picker's bottom edge, she steps forward onto it and
+   the camera pushes in (she grows about a third), disco-ball spots sweep the floor and glints run
+   across the page. It packs away 8 beats after the drop lets up, on a breakdown, or when the song
+   stops. Never under reduced motion: the drop never fires there. */
+let floorOn = false, floorT = 0, floorOffAt = -1, cam = 0, floors = 0;
+const camE = () => ease(cam);
+const camZ = () => 1 + .34 * camE(), camLift = () => 56 * camE(), camX = () => root.x + cur.hx * S;
+function floorStep(dt) {
+  const live = song.playing && mode === 'dance' && !calm;
+  if (live && drop && !floorOn) { floorOn = true; floorOffAt = -1; floors++; $('live').textContent = 'The drop: a dancefloor rolls out and she steps forward onto it.'; }
+  if (floorOn) {
+    if (!live || quiet) floorOn = false;
+    else if (drop) floorOffAt = -1;
+    else { if (floorOffAt < 0) floorOffAt = time; if (time - floorOffAt > 8 * (song.tp || BEAT)) floorOn = false; }
+  }
+  floorT = clamp(floorT + (floorOn ? dt / 1.6 : -dt / 1.2), 0, 1);
+  const want = floorOn && splash < 0 && floorT > .5 ? 1 : 0;      // after a splash has stood her back up
+  cam = clamp(cam + (want ? dt / 1.4 : -dt / 1.1), 0, 1);
+}
+
 /* ---------- simulation step ---------- */
 function sim(dt) {
   time += dt;
@@ -1050,12 +1072,15 @@ uniform mat3 uHue;
 uniform vec2 uRes;
 uniform vec2 uOrigin;
 uniform float uScale;
+uniform vec4 uCam;      // the dancefloor camera: her feet (x, y), how much bigger, how far forward
 const float REACH = 64.0;
+vec2 camIn(vec2 p) { return uCam.xy + (p - uCam.xy - vec2(0.0, uCam.w)) / uCam.z; }
 const vec3 INK = vec3(0.0, 0.0, 0.0824);
-void body(vec2 p, out float d, out vec2 n) {
+void body(vec2 p0, out float d, out vec2 n) {
+  vec2 p = camIn(p0);
   vec2 c = clamp(p, uBox.xy, uBox.zw);
   float bd = length(p - c);
-  if (bd > REACH) { d = bd; n = (p - c) / bd; return; }
+  if (bd > REACH) { d = bd * uCam.z; n = (p - c) / bd; return; }
   d = 1.0e4; n = vec2(0.0, -1.0);
   for (int i = 0; i < N; i++) {
     vec2 a = uSeg[i].xy, ba = uSeg[i].zw - uSeg[i].xy, pa = p - a;
@@ -1069,6 +1094,7 @@ void body(vec2 p, out float d, out vec2 n) {
   }
   float nl = length(n);
   n = nl > 1.0e-4 ? n / nl : vec2(0.0, -1.0);
+  d *= uCam.z;
 }
 `;
 const VS = `attribute vec2 aPos; void main(){ gl_Position = vec4(aPos, 0.0, 1.0); }`;
@@ -1099,7 +1125,7 @@ void main() {
   float d; vec2 n; body(p, d, n);
   float m = 1.0 - smoothstep(-1.5, 9.0, d); m *= m;
   // the whole picker gradient, scaled to her: green by her raised left hand, red by her right foot
-  vec2 g = clamp((p - uAnchor) / vec2(150.0, 215.0) + vec2(0.5, 1.0), 0.0, 1.0);
+  vec2 g = clamp((camIn(p) - uAnchor) / vec2(150.0, 215.0) + vec2(0.5, 1.0), 0.0, 1.0);
   vec3 col = clamp(uHue * vec3(g.x, 1.0 - g.y, uB), 0.0, 1.0);
   gl_FragColor = vec4(col, 1.0) * m + a * (1.0 - m);
 }`;
@@ -1121,7 +1147,8 @@ uniform vec3 uClothR[NC];
 uniform vec3 uClothCol;
 uniform float uClothA;
 // distance to the clothes; whether the nearest piece is the pants; how close we are to a leg's center line
-float dress(vec2 p, out float core, out float pants) {
+float dress(vec2 p0, out float core, out float pants) {
+  vec2 p = camIn(p0);
   float d = 1.0e4, near = 1.0e4; core = 0.0; pants = 0.0;
   for (int i = 0; i < NC; i++) {
     vec2 a = uCloth[i].xy, ba = uCloth[i].zw - uCloth[i].xy, pa = p - a;
@@ -1133,7 +1160,7 @@ float dress(vec2 p, out float core, out float pants) {
     float m = clamp(0.5 + 0.5 * (d - di) / 1.4, 0.0, 1.0);
     d = mix(d, di, m) - 1.4 * m * (1.0 - m);
   }
-  return d;
+  return d * uCam.z;
 }
 void main() {
   vec2 fc = gl_FragCoord.xy;
@@ -1174,7 +1201,7 @@ void main() {
   // with a thin ink outline kept so she still reads as herself
   vec3 bodyCol = INK;
   if (uVivid > 0.0) {
-    vec2 vg = clamp((p - uAnchor) / vec2(150.0, 215.0) + vec2(0.5, 1.0), 0.0, 1.0);
+    vec2 vg = clamp((camIn(p) - uAnchor) / vec2(150.0, 215.0) + vec2(0.5, 1.0), 0.0, 1.0);
     vec3 vc = clamp(uHue * vec3(vg.x, 1.0 - vg.y, uB), 0.0, 1.0);
     vc = clamp(mix(vec3(dot(vc, vec3(0.299, 0.587, 0.114))), vc, 1.7) * 1.1 + 0.04, 0.0, 1.0);
     bodyCol = mix(INK, vc, uVivid * (1.0 - smoothstep(-3.2, -1.2, d)));
@@ -1212,7 +1239,7 @@ function initGL() {
     gl = cv.getContext('webgl', { alpha: true, premultipliedAlpha: true, antialias: false });
     if (!gl) return false;
     progInk = program(gl, FS_INK); progMain = program(gl, FS_MAIN);
-    const shared = ['uSeg', 'uRad', 'uBox', 'uGoo', 'uRes', 'uOrigin', 'uScale', 'uHue'];
+    const shared = ['uSeg', 'uRad', 'uBox', 'uGoo', 'uRes', 'uOrigin', 'uScale', 'uHue', 'uCam'];
     uI = locs(progInk, shared.concat(['uPrev', 'uInkRes', 'uDecay', 'uDrip', 'uRise', 'uTime', 'uB', 'uField', 'uAnchor']));
     uM = locs(progMain, shared.concat(['uInk', 'uField', 'uSlider', 'uB', 'uRG', 'uPick', 'uDrain', 'uTime', 'uKick', 'uCloth', 'uClothR', 'uClothCol', 'uClothA', 'uVivid', 'uAnchor']));
     const buf = gl.createBuffer();
@@ -1260,7 +1287,48 @@ uniform float uAmt;     // 0..1, is the analyser showing
 uniform float uB;       // the picker's blue channel
 uniform mat3 uHue;      // the palette bar's shift
 uniform sampler2D uLv;  // band levels, bass at the left
+uniform float uFloor;   // 0..1, how far the dancefloor has rolled out (0: no floor)
+uniform vec4 uStage;    // CSS px, y down: vanishing point x, y; the picker's bottom edge y; half its width
+uniform vec3 uFeet;     // CSS px: under her feet x, y, and her shadow's half width
+uniform float uTime;
+uniform float uStep;    // beat count, for which tiles light
 const float TOP = 0.8;  // a full-scale band reaches this far up the page
+const vec3 INKB = vec3(0.0, 0.0, 0.0824);
+float hash(vec2 v) { return fract(sin(dot(v, vec2(12.9898, 78.233))) * 43758.5453); }
+// the dancefloor: a floor seen in perspective, its far edge the picker's bottom edge, its sides running
+// out from the picker's corners. Tiles take the picker's gradient (red across, green with depth), a few
+// light up on each beat, and disco-ball spots sweep it. Returns color and coverage.
+vec4 dancefloor(vec2 s) {
+  float dy = s.y - uStage.y, e0 = uStage.z - uStage.y;
+  if (s.y < uStage.z || dy <= 1.0) return vec4(0.0);
+  float f = 2.5 * e0, xmax = uStage.w / e0, T = xmax / 4.0;
+  float xw = (s.x - uStage.x) / dy, dz = f * (1.0 / e0 - 1.0 / dy);
+  float dmax = f * (1.0 / e0 - 1.0 / max(uRes.y / uPx - uStage.y, e0 + 1.0));
+  float reach = uFloor * dmax * 1.02;
+  float side = 1.0 - smoothstep(xmax - 0.004, xmax, abs(xw));
+  float front = 1.0 - smoothstep(reach - T * 0.15, reach, dz);
+  float cov = side * front;
+  if (cov <= 0.0) return vec4(0.0);
+  vec2 cell = vec2(floor(xw / T), floor(dz / T)), fr = fract(vec2(xw, dz) / T);
+  vec3 tint = clamp(uHue * vec3(0.5 + 0.5 * xw / xmax, 1.0 - clamp(dz / dmax, 0.0, 1.0), uB), 0.0, 1.0);
+  float on = step(0.62, hash(cell + uStep * vec2(3.1, 1.7)));
+  vec3 tile = mix(mix(INKB, tint, 0.28), min(tint * 1.15 + 0.08, 1.0), on * (0.6 + 0.4 * uBeat));
+  if (mod(cell.x + cell.y, 2.0) > 0.5) tile *= 0.85;
+  float lw = 0.035, ln = 1.0 - smoothstep(0.0, lw, min(min(fr.x, 1.0 - fr.x), min(fr.y, 1.0 - fr.y)));
+  tile = mix(tile, mix(tint, vec3(1.0), 0.5), ln * 0.8);
+  float spot = 0.0;
+  for (int i = 0; i < 6; i++) {
+    float k = float(i);
+    vec2 c = vec2(xmax * 0.8 * sin(uTime * 0.45 + k * 1.9), dmax * (0.45 + 0.4 * sin(uTime * 0.31 + k * 2.6)));
+    spot += 1.0 - smoothstep(T * 0.25, T * 0.6, length(vec2(xw, dz) - c));
+  }
+  tile = mix(tile, vec3(1.0), clamp(spot, 0.0, 1.0) * 0.55);
+  tile = mix(tile, mix(tint, vec3(1.0), 0.6), (1.0 - smoothstep(0.0, T * 0.15, abs(dz - reach))) * (1.0 - step(0.999, uFloor)));   // the edge that rolls toward you glows
+  vec2 sh = (s - uFeet.xy) / vec2(uFeet.z, uFeet.z * 0.28);
+  tile *= 1.0 - 0.55 * (1.0 - smoothstep(0.4, 1.0, length(sh)));        // her shadow
+  tile = mix(tile, INKB, 0.35 * (1.0 - smoothstep(0.0, T * 2.0, dz)));   // the far edge sinks into the dark
+  return vec4(tile, cov);
+}
 void main() {
   vec2 p = gl_FragCoord.xy / uPx;
   vec2 g = vec2(p.x + p.y, p.y - p.x) * 0.7071 / 24.0;        // dots on a 45 degree screen, like print
@@ -1279,7 +1347,16 @@ void main() {
   // lit dots take the picker's own gradient: red rises left to right, green rises with height
   vec3 loud = clamp(uHue * vec3(u, 0.3 + 0.7 * clamp(v / TOP, 0.0, 1.0), uB), 0.0, 1.0);
   loud = mix(loud, vec3(0.99, 0.98, 0.95), 0.3 * crest);
-  gl_FragColor = vec4(mix(uBg, mix(quiet, loud, lit), a), 1.0);
+  vec3 col = mix(uBg, mix(quiet, loud, lit), a);
+  if (uFloor > 0.0) {
+    vec2 s = vec2(p.x, size.y - p.y);
+    // disco-ball glints running across the page, a facet at a time
+    float glint = step(0.955, hash(vec2(id.x - floor(uTime * 6.0), id.y))) * (1.0 - smoothstep(0.12, 0.3, l));
+    col = mix(col, vec3(1.0), glint * uFloor * 0.85);
+    vec4 fl = dancefloor(s);
+    col = mix(col, fl.rgb, fl.a);
+  }
+  gl_FragColor = vec4(col, 1.0);
 }`;
 const NB = 28;                                    // analyser bands, about 40 Hz to 12 kHz
 const lv = new Float32Array(NB), lvPx = new Uint8Array(NB * 4);
@@ -1291,7 +1368,7 @@ function initBg() {
     bgl = bgc.getContext('webgl', { alpha: false, antialias: false });
     if (!bgl) return;
     bgProg = program(bgl, FS_BG);
-    bgU = {}; ['uBg', 'uRes', 'uPx', 'uBeat', 'uAmt', 'uB', 'uLv', 'uHue'].forEach(n => bgU[n] = bgl.getUniformLocation(bgProg, n));
+    bgU = {}; ['uBg', 'uRes', 'uPx', 'uBeat', 'uAmt', 'uB', 'uLv', 'uHue', 'uFloor', 'uStage', 'uFeet', 'uTime', 'uStep'].forEach(n => bgU[n] = bgl.getUniformLocation(bgProg, n));
     lvTex = bgl.createTexture();
     bgl.bindTexture(bgl.TEXTURE_2D, lvTex);
     bgl.texImage2D(bgl.TEXTURE_2D, 0, bgl.RGBA, NB, 1, 0, bgl.RGBA, bgl.UNSIGNED_BYTE, lvPx);
@@ -1347,6 +1424,15 @@ function renderBg(dt) {
   bgl.uniform1f(bgU.uAmt, bgAmt);
   bgl.uniform1f(bgU.uB, raw.b / 255);
   bgl.uniformMatrix3fv(bgU.uHue, false, hueM);
+  const fl = ease(floorT);
+  bgl.uniform1f(bgU.uFloor, fl);
+  if (fl > 0) {
+    const r = wrap.getBoundingClientRect(), ox = r.left + M * scale, oy = r.top + M * scale;
+    bgl.uniform4f(bgU.uStage, ox + DW / 2 * scale, oy + DH * .3 * scale, oy + DH * scale, DW / 2 * scale);
+    bgl.uniform3f(bgU.uFeet, ox + camX() * scale, oy + (FLOOR + camLift()) * scale, 40 * camZ() * scale);
+    bgl.uniform1f(bgU.uTime, time);
+    bgl.uniform1f(bgU.uStep, Math.floor(posNow));
+  }
   bgl.drawArrays(bgl.TRIANGLES, 0, 3);
 }
 
@@ -1378,6 +1464,7 @@ function shared(u) {
   gl.uniform2f(u.uRes, cv.width, cv.height);
   gl.uniform2f(u.uOrigin, M * scale * res, M * scale * res);
   gl.uniform1f(u.uScale, scale * res);
+  gl.uniform4f(u.uCam, camX(), FLOOR, camZ(), camLift());
 }
 function render(dt) {
   if (!gl) return;
@@ -1618,7 +1705,7 @@ let last = 0;
 function frame(now) {
   const dt = clamp((now - last) / 1000, 0, 1 / 24); last = now;
   listen(dt);
-  const h = dt / 2; sim(h); sim(h); rideStep(dt);
+  const h = dt / 2; sim(h); sim(h); rideStep(dt); floorStep(dt);
   bump(dt); readout(); render(dt); renderBg(dt);
   requestAnimationFrame(frame);
 }
@@ -1637,7 +1724,7 @@ if (calm) $('hint').textContent = 'Motion is waiting for you. Press Turn on soun
 else if (!window.__noauto) setTimeout(summon, 1400);
 
 // for stepping through the dance by hand: colorDance.advance(seconds)
-window.colorDance = { summon, dismiss, song, loadSong, hair, state: () => mode, ears: () => ({ kick, hat, kicks, hats, hatSide, quiet, drop, dropMove, energy: eS, splash, splashes, vivid, form, drops: song.drops, busy: bS, ride, hue: hueDeg }), hold(n) { held = n && POSES[n] ? n : null; }, advance(sec) { for (let i = 0, n = Math.round(sec * 60); i < n; i++) { sim(1 / 60); bump(1 / 60); } readout(); render(1 / 60); renderBg(1 / 60); } };
+window.colorDance = { summon, dismiss, song, loadSong, hair, state: () => mode, ears: () => ({ kick, hat, kicks, hats, hatSide, quiet, drop, dropMove, energy: eS, splash, splashes, vivid, form, drops: song.drops, busy: bS, ride, hue: hueDeg, floor: floorT, cam, floors }), hold(n) { held = n && POSES[n] ? n : null; }, advance(sec) { for (let i = 0, n = Math.round(sec * 60); i < n; i++) { sim(1 / 60); bump(1 / 60); } readout(); render(1 / 60); renderBg(1 / 60); } };
 })();
 </script>
 </body>

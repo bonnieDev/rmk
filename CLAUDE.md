@@ -186,6 +186,11 @@ as a bug, not a polish note.
   down on the beat; a breakdown, a slow-down or the sparsest stretches step it
   up; otherwise it holds. No wrap, no movement under reduced motion, and it waits
   while the Palette has focus and for 8 s after anyone moves it.
+  On the drop, the dancefloor (`floorStep`, `dancefloor()` in FS_BG): a perspective
+  floor rolls out from the picker's bottom edge, the camera pushes in (`uCam`: she
+  grows ~1.34x and steps forward), tiles light on the beat in the palette colors,
+  disco spots sweep it and glints run across the page. Packs away 8 beats after the
+  drop, on a breakdown, or when the song stops. Never under reduced motion.
   It never hosts a commercial song: the start song slot (`START_SONG`) is for
   music Bonnie has the rights to stream. Since 2026-11-13 it's her own
   "Git, Git, Giddyup" (`public/demos/color-dance/song.mp3`, made with

@@ -25,6 +25,16 @@ Keep its Decision log current (see "Staying in the loop").
 `dist/snbn.css` and the art it needs). The real one is on otherly.shop, which
 Shopify won't let other sites embed.
 
+`public/demos/snbn-live.html` is SNBN itself (project `snbn`, 2026-12-29), run
+by the **same bundle** as Skull's stage: it loads `skull-live/snbn.js`,
+`snbn.css` and the shared character art, plus its own art, music and voices in
+`public/demos/snbn-live/`. After copying a new build, check both demos; a new
+recorded line also needs its file in `snbn-live/voice/` and its name in the list
+in the page. It uses the bundle's demo catalog and pretend cart, so nothing in it
+has a price. The show waits, paused, behind a start card, and sound only comes on
+from Start with sound or its own Sound button (on the store, any first click
+starts it).
+
 `public/demos/bunny-anarcade/` is a copy of the Bunny Anarcade from
 `~/Documents/_bunnyanarchy/game` (`game.bundle.js`, `game.css`, and
 `launcher.js` with the bundle path changed to `bunny-anarcade/`). After
@@ -125,7 +135,7 @@ without asking.
 | `video_sound_on` | `video` | Sound toggled on |
 | `video_progress` | `video`, `percent` (25/50/75/100) | Watched with sound to that point |
 | `song_play` / `song_complete` | `demo`, `song_title` | Listening Room; Color Dance (a visitor's own song is always `own song`, never its name) |
-| `demo_interact` | `demo`, `action` | Decoder: `ring_drag`, `ring_keys`, `ring_buttons`, `type_message`, `race`. Kinedic drop: `replay`. Skull live (`skull-live.html`): `start`, `start_muted`, `song_pick`, `pause`, `resume`, `camera`, `shop`, `finish`, `section_<name>`. Bunny Anarcade (`bunny-anarcade.html`): `start`, `play_again`, `exit`, `shop`, `game_over` (never the score). Color Dance (`color-dance.html`): `start` (Turn on sound or Dance), `stop` (Cancel or Stop), `pick_color`, `pick_blue`, `palette`, `own_song` (never the file name). Lightwire (`lightwire.html`): `move_light`, `pick_theme`, `play_motion`. Kinedic Bloom: none (the “Shaky hands?” button was removed 2026-11-11). Nothing Bloom notices about a visitor is ever sent (Use Policy) |
+| `demo_interact` | `demo`, `action` | Decoder: `ring_drag`, `ring_keys`, `ring_buttons`, `type_message`, `race`. Kinedic drop: `replay`. Skull live (`skull-live.html`): `start`, `start_muted`, `song_pick`, `pause`, `resume`, `camera`, `shop`, `finish`, `section_<name>`. Bunny Anarcade (`bunny-anarcade.html`): `start`, `play_again`, `exit`, `shop`, `game_over` (never the score). Color Dance (`color-dance.html`): `start` (Turn on sound or Dance), `stop` (Cancel or Stop), `pick_color`, `pick_blue`, `palette`, `own_song` (never the file name). Lightwire (`lightwire.html`): `move_light`, `pick_theme`, `play_motion`. SNBN (`snbn-live.html`): `start`, `start_muted`, `sound_on`, `pause`, `resume`, `camera`, `open_product`, `add_to_cart` (never which product). Kinedic Bloom: none (the “Shaky hands?” button was removed 2026-11-11). Nothing Bloom notices about a visitor is ever sent (Use Policy) |
 
 Registered custom dimensions (Bonnie to confirm in GA): `part`, `control`, `section`, `project`, `group`,
 `video`, `percent`, `song_title`, `demo`, `action`, `last_section`, `from`.
@@ -241,6 +251,12 @@ as a bug, not a polish note.
   arrival, never again by itself; under reduced motion it starts in place and
   only follows a tap or the sliders. The page never names a price, and never says it is
   for sale yet: it's being packaged (Bonnie, 2026-12-29).
+
+- **SNBN demo** (2026-12-29): every line and sound is captioned and announced
+  politely, with a transcript, Pause, and a flat Lite studio. Focus moves to
+  Pause when the show starts; the controls behind the start card are `inert`
+  until then. Axe clean at desktop, iPad and phone sizes. The ghoul's lines use
+  the device's own voice, so they sound different on each device.
 
 ### Known gaps (not yet fixed)
 

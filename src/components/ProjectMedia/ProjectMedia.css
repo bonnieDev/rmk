@@ -166,6 +166,16 @@
   bottom: auto;
 }
 
+/* SNBN is a TV picture with its own label, ticker and controls, so ours stays off it. */
+#work-snbn .entry__frame {
+  background: #0d0b0e;
+  min-height: min(580px, calc(100vh - 156px));
+}
+
+#work-snbn .entry__media-cap {
+  display: none;
+}
+
 /* The Bunny Anarcade needs room to play, phone included. */
 #work-bunny-anarchy .entry__frame {
   background: #0b0a0c;

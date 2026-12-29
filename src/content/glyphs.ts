@@ -8,7 +8,7 @@ import { projects } from '../data/projects'
  * Reordering projects keeps the message: it is spelled by position. Adding or
  * removing one changes how many characters are needed, so revisit MESSAGE.
  */
-const MESSAGE = 'IDAREYOUTOCOMPETE()'
+const MESSAGE = 'IDAREYOUTOCOMPETE();'
 
 /** A project's character as code: "0x49" is ASCII for I */
 export const codeOf = (id: string): string | null => {
@@ -27,6 +27,11 @@ export const glyphs: Record<string, { d: string; dot: [number, number] }> = {
   'bare-metal': {
     d: 'M32 32C24 14 6 16 6 31S24 50 32 32C40 14 58 16 58 31S40 50 32 32M32 32C25 21 13 22 13 31S25 42 32 32C39 21 51 22 51 31S39 42 32 32',
     dot: [20, 31.5],
+  },
+  // a television
+  snbn: {
+    d: 'M6 20H58V54H6ZM20 6L32 20L44 6M12 26H44V48H12ZM14 54V60M50 54V60M22 32V34M34 32V34M20 40Q28 46 36 40',
+    dot: [51, 30],
   },
   // a leaf
   'lil-swaps': {

@@ -1,0 +1,152 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>SNBN, the Skull &amp; Beau Network: live demo</title>
+    <!--
+      A playable copy of SNBN for rmk.systems. The real one runs on
+      otherly.shop/pages/snbn with real products; this one has demo products
+      and a pretend cart. It shares its script, styles and character art with
+      demos/skull-live/ (the same bundle runs both shows).
+      Copyright © Bonnie Remeika. All rights reserved.
+    -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;600;700&family=Big+Shoulders+Display:wght@800;900&family=Silkscreen&family=VT323&display=swap" />
+    <link rel="stylesheet" href="/demos/skull-live/snbn.css" />
+    <style>
+      html, body { margin: 0; height: 100%; background: #0d0b0e; color: #efe8d8; font-family: 'Archivo', system-ui, sans-serif; overflow: hidden; }
+      /* fill the portfolio's demo frame */
+      .snbn { height: 100vh !important; min-height: 0 !important; }
+      /* the demo label only exists here, so it gets its own line above the ticker */
+      .snbn .demo-flag { font-size: 12px; top: auto; bottom: 36px; left: 0; right: 0; padding: 5px 14px; }
+      .snbn .captions { bottom: 74px; }
+      .snbn .pitch-strip, .snbn .bcast-strap, .snbn .ouijanet { bottom: 142px; }
+      .snbn .itembox__label, .snbn .itembox__fine { font-size: 12px; }
+      /* the frame is narrower than the store's page: smaller controls, and an
+         open store panel starts below both rows of them, with the captions beside it */
+      .snbn .ctrl { padding: 0 11px; font-size: 13px; }
+      .snbn .ctrl--select { padding: 0; }
+      .snbn:has(.store-panel, .drawer) .itembox { display: none; }
+      .snbn .store-panel, .snbn .drawer { bottom: 62px; }
+      @media (min-width: 761px) {
+        .snbn .ctrls { max-width: calc(100% - 250px); }
+        .snbn .store-panel, .snbn .drawer { top: 114px; }
+        .snbn:has(.store-panel, .drawer) :is(.captions, .pitch-strip) { left: 14px; width: calc(100% - 430px); transform: none; text-align: left; }
+      }
+      @media (max-width: 760px) {
+        .snbn .ctrls { top: 64px; }
+        .snbn .itembox { top: 116px; }
+        .snbn .store-panel, .snbn .drawer { top: 116px; bottom: 150px; }
+      }
+      /* the show waits behind this, paused, until someone starts it */
+      .start { position: fixed; inset: 0; z-index: 10; display: grid; align-content: end; justify-items: start; gap: 14px; padding: clamp(18px, 4vw, 44px); background: linear-gradient(to top, #050505 8%, #050505d9 34%, #05050500 78%); }
+      .start[hidden] { display: none; }
+      .start h1 { margin: 0; font: 900 clamp(38px, 7vw, 76px)/.92 'Big Shoulders Display', Impact, sans-serif; text-transform: uppercase; }
+      .start p { margin: 0; max-width: 44ch; font-size: 17px; line-height: 1.45; }
+      .start__go { display: flex; flex-wrap: wrap; gap: 10px; }
+      .start button { min-height: 52px; padding: 0 22px; border: 2px solid #efe8d8; background: #050505; color: #efe8d8; font: 700 17px/1 'Archivo', sans-serif; cursor: pointer; }
+      .start button:first-child { background: #ff4fa0; border-color: #ff4fa0; color: #050505; }
+      .start button:focus-visible { outline: 3px solid #eaaa00; outline-offset: 3px; }
+      .start button:disabled { opacity: .6; cursor: default; }
+      /* only the picture shows behind the start card */
+      body.is-waiting :is(.bcast-bug__text, .ctrls, .demo-flag, .itembox, .captions, .pitch-strip) { visibility: hidden; }
+    </style>
+    <script src="one-sound.js"></script>
+  </head>
+  <body class="is-waiting">
+    <main>
+      <div id="snbn-root" data-mode="demo" data-director="false"></div>
+    </main>
+    <div class="start" id="start">
+      <h1>Live from Purgatory</h1>
+      <p>Skull and Beau host a shopping channel. Open something from “Shop the show” and watch them deal with it.</p>
+      <div class="start__go">
+        <button type="button" id="go-sound" disabled>Start with sound</button>
+        <button type="button" id="go-muted" disabled>Start muted</button>
+      </div>
+    </div>
+    <script>
+      ;(function () {
+        // where the art and voices are; full addresses, because the show only
+        // accepts pictures from its own site
+        var map = {}
+        var put = function (dir, names, as, ext) { names.forEach(function (n) { map[(as || '') + n + (ext || '')] = location.origin + dir + n + (ext || '') }) }
+        put('/demos/skull-live/art/', ['beau.png', 'skull.png', 'snbn-logo.jpg', 'stanielle.png', 'yeo-glitch1.jpg', 'yeo-glitch2.jpg', 'yeo-glitch3.jpg', 'yeo-grin.jpg', 'yeo-interrogate.jpg', 'yeo-neutral.jpg', 'yeo-smug.jpg'])
+        put('/demos/snbn-live/art/', ['book-dont-eat-the-sadness.jpg', 'card-sheau.jpg', 'card-stay-tuned.jpg', 'card-welcome.jpg', 'fig-dissonance-gap.jpg', 'fig-dont-eat-the-sadness.jpg', 'fig-ego-interface.jpg', 'fig-shame-foods.jpg', 'fig-yeom.jpg', 'ghoul.svg', 'ouija-board.svg', 'snbn-music.mp3'])
+        put('/demos/snbn-live/voice/', ['beau-10d608dacf', 'beau-229fe77744', 'beau-36dbdafd72', 'beau-401b93bf8b', 'beau-44057da11e', 'beau-7052eebfca', 'beau-760bd26d7a', 'beau-76606d54aa', 'beau-814625d0f9', 'beau-81f110e649', 'beau-8aa2819d0c', 'beau-8d938561bb', 'beau-a02494dfd1', 'beau-a0bf451888', 'beau-a4ab9c6fb3', 'beau-bbb3625ef8', 'beau-be52ded593', 'beau-bf224042b5', 'beau-d3c6be0789', 'beau-dc44b36277', 'beau-e9de96d4bf', 'beau-f553ea6eb2', 'skull-0bf66f2794', 'skull-185ff0a432', 'skull-1c9957c6ee', 'skull-2056547e9d', 'skull-2563dd4c0e', 'skull-2e9e42a07d', 'skull-5b75fc3795', 'skull-828c6479fb', 'skull-8344bda7be', 'skull-8e380e9f8c', 'skull-8eb8972658', 'skull-97455e5876', 'skull-a27737779c', 'skull-b420240083', 'skull-bd9a9ca187', 'skull-d54a7dd8b9', 'skull-db39fefae8', 'skull-dc14b4298e', 'skull-f450ecd909', 'yeo-10ecb9805c', 'yeo-1a5005b4e2', 'yeo-2ef6b36605', 'yeo-3fe0a3f77f', 'yeo-477871cb8a', 'yeo-4fdcadcf33', 'yeo-52a095be9c', 'yeo-55330c16ab', 'yeo-5b42730644', 'yeo-64748133a6', 'yeo-775b169c10', 'yeo-848227320b', 'yeo-8ec348b2be', 'yeo-8f09938b2b', 'yeo-d2125c7553', 'yeo-d3b63974d7', 'yeo-e3418e4a4a', 'yeo-e80cbf464f', 'yeo-e96909859f', 'yeo-ea314d3217', 'yeo-f70d795dba', 'yeo-f81a734130', 'yeo-fb394d093d'], 'voice/', '.mp3')
+        var root = document.getElementById('snbn-root')
+        var json = document.createElement('script')
+        json.type = 'application/json'
+        json.setAttribute('data-snbn-assets', '')
+        json.textContent = JSON.stringify(map)
+        root.appendChild(json)
+
+        // reports to the portfolio's analytics, as the other demos do: each kind
+        // of action once per visit, never which product or anything personal
+        var done = {}
+        function rmkTrack(action) {
+          if (done[action]) return
+          done[action] = true
+          try {
+            if (window.parent !== window && window.parent.gtag) window.parent.gtag('event', 'demo_interact', { demo: 'snbn-live', action: action })
+          } catch (e) {}
+        }
+        window.dcTrack = function (event, params) {
+          var action = { snbn_sound_on: 'sound_on', snbn_pause: 'pause', snbn_resume: 'resume', snbn_camera: 'camera', cart_add: 'add_to_cart' }[event]
+          if (event === 'snbn_popup' && params && params.action === 'opened') action = 'open_product'
+          if (action && !waiting) rmkTrack(action)
+        }
+
+        var waiting = true
+        var start = document.getElementById('start')
+        var main = document.querySelector('main')
+        var sound = function () { return document.querySelector('[data-sound-toggle]') }
+        var soundOn = function () { return !!sound() && sound().getAttribute('aria-pressed') === 'true' }
+        var pause = function () { return [].filter.call(document.querySelectorAll('.ctrls button'), function (b) { return /broadcast$/.test(b.textContent.trim()) })[0] }
+        var paused = function () { return !!pause() && pause().getAttribute('aria-pressed') === 'true' }
+        main.inert = true
+
+        // On the store, the first click anywhere turns the sound on. Here sound
+        // needs its own button: touching the Sound button's listener disarms that.
+        var ready = setInterval(function () {
+          if (!sound() || !pause()) return
+          clearInterval(ready)
+          sound().dispatchEvent(new Event('pointerdown', { bubbles: true }))
+          pause().click()
+          ;['go-sound', 'go-muted'].forEach(function (id) { document.getElementById(id).disabled = false })
+        }, 40)
+
+        function begin(withSound) {
+          if (!waiting) return
+          if (withSound) sound().click()
+          else { sound().click(); setTimeout(function () { sound().click() }, 0) } // on and off again: it then reads "Sound off"
+          pause().click()
+          waiting = false
+          rmkTrack(withSound ? 'start' : 'start_muted')
+          start.hidden = true
+          document.body.classList.remove('is-waiting')
+          main.inert = false
+          pause().focus({ preventScroll: true })
+        }
+        document.getElementById('go-sound').addEventListener('click', function () { begin(true) })
+        document.getElementById('go-muted').addEventListener('click', function () { begin(false) })
+
+        // one sound at a time on the site: the show's synthesized sounds and the
+        // device voice aren't media elements, so say so here
+        document.addEventListener('click', function (e) {
+          if (!e.target.closest || !e.target.closest('[data-sound-toggle], #go-sound')) return
+          setTimeout(function () { if (soundOn() && window.parent !== window) window.parent.postMessage({ type: 'rmk-sound-on' }, location.origin) }, 0)
+        })
+        // something else started playing: hold the show, if it can be heard
+        window.rmkSoundStop = function () {
+          if (!soundOn()) return
+          if (!paused()) pause().click()
+          if (window.speechSynthesis) window.speechSynthesis.cancel()
+        }
+      })()
+    </script>
+    <script type="module" src="/demos/skull-live/snbn.js"></script>
+  </body>
+</html>

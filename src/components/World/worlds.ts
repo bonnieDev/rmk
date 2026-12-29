@@ -207,6 +207,14 @@ vec3 scene(vec2 p){ vec4 h=uHole.z>0.?uHole:vec4(R*.14,R*.72); vec2 c=h.xy+h.zw*
   float knot=smoothstep(3.2,2.,length(vec2(mod(p.x+p.y,58.)-29.,d*1.6))); return k+mix(A,vec3(1.,.93,.78),hot*.6)*(exp(-d*d*.35)*1.7+exp(-d*.42)*.55)*hot+vec3(1.,.85,.6)*knot*hot*.5; }
 vec4 over(vec2 p){ return vec4(0.); }`,
 
+  /** SNBN: test-card bars glowing through the phosphor dots of an old TV */
+  broadcast: `
+vec3 bars(float x){ float k=mod(floor(x*7.),7.); return k<1.?vec3(.85,.84,.78):k<2.?vec3(.92,.67,.02):k<3.?vec3(.05,.7,.68):k<4.?vec3(.12,.66,.22):k<5.?vec3(.95,.1,.5):k<6.?vec3(.82,.12,.09):vec3(.22,.2,.72); }
+vec3 scene(vec2 p){ float x=p.x/R.x+T.y*.45+T.x*.12+1.; float roll=exp(-pow((p.y/R.y-.5-T.y*1.3)*2.6,2.)); float bend=(ns(vec2(floor(p.y/3.),3.))-.5)*.02*roll;
+  vec3 c=bars(x+bend); vec2 q=vec2(p.x,p.y+3.*mod(floor(p.x/7.5),2.)); float s=mod(floor(q.x/2.5),3.); vec3 m=s<1.?vec3(1.,.14,.14):s<2.?vec3(.14,1.,.14):vec3(.14,.14,1.); float gap=smoothstep(0.,1.2,mod(q.y,6.));
+  vec3 o=c*m*gap*(.32+1.5*roll)+c*.07; if(uHole.z>0.){ float d=box(p,uHole.xy+uHole.zw*.5,uHole.zw*.5); o*=.45+.9*exp(-d*.05); } return o; }
+vec4 over(vec2 p){ float y=p.y/R.y-.5-T.y*1.3; float b=exp(-y*y*26.); return vec4(vec3(.95,.55,.85)*b*.1, .2*(1.-b)); }`,
+
   /** Frostbyte: cold light from inside the ice (the blue core) */
   ice: `
 vec3 scene(vec2 p){ vec2 l=R*vec2(.5+T.x*.5+T.y*.6,.55-T.y*.3); vec2 w=p+18.*vec2(fbm(p*.02),fbm(p*.02+5.)); vec3 a=cells(w*.013), b=cells(w*.034+3.); float r=length((p-l)/R); float core=exp(-r*r*5.5); float fa=h1(a.yz), fb=h1(b.yz+2.);

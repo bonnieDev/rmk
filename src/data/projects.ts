@@ -208,6 +208,31 @@ export const projects: Project[] = [
     logoPalette: { ink: BASE, accents: [MARK.pale, MARK.cyan, MARK.copper] },
   },
   {
+    id: 'snbn',
+    group: 'interfaces',
+    title: 'SNBN',
+    category: 'SHOPPABLE BROADCAST',
+    what: 'A cartoon shopping channel that sells real products',
+    tagline:
+      'Two skeletons host a 3D shopping show from Purgatory. Put a product on the show and they work it into the act, using only facts the store can back up.',
+    role: 'World · Characters · Set design · Creative direction · Built with Claude Code',
+    pipeline: ['React + Three.js', 'Event-driven director', 'Live store data', 'Voices + captions'],
+    status: { label: 'On the air', accent: 'magenta', live: true },
+    year: '2026',
+    brief: {
+      problem:
+        'A shopping channel is fun because the hosts react. A product page just sits there. I wanted a show that could pitch whatever is in the store without anyone animating a new episode, and that would never make up a price, a discount or a countdown.',
+      pipeline:
+        'A director program runs the studio. Walk in, open a product or add one to the cart, and that becomes an event with a priority. The director picks a scene, checks every action against a short list of allowed ones, and lines them up so nobody talks over anybody. Open a product and the hosts drop what they’re doing to talk about it. Prices and stock come from the store at the moment they’re said. When a line has no recording, the Marketing Ghoul possesses the host and your device reads it out. The characters can’t buy anything; only your own click can. It has captions, a transcript, a pause button, and a flat version for phones that can’t run the 3D set.',
+      milestone:
+        'On the air at otherly.shop with real products. The one here has demo products and a pretend cart. The show is scripted today, and live AI hosts could plug into the same checks later. Next: slots for other indie makers.',
+    },
+    cover: '/projects/snbn/cover.jpg',
+    demoEmbed: '/demos/snbn-live.html',
+    links: [{ href: 'https://otherly.shop/pages/snbn', label: 'Watch it on otherly.shop' }],
+    logoPalette: { ink: BASE, accents: [MARK.copper, MARK.pale, MARK.cyan] },
+  },
+  {
     id: 'lil-swaps',
     group: 'interfaces',
     title: 'lil',
@@ -251,22 +276,21 @@ export const projects: Project[] = [
     id: 'otherly',
     group: 'interfaces',
     title: 'Otherly',
-    titleEm: '& SNBN',
     category: 'COMMERCE SYSTEM',
     what: 'One store for all my brands',
     tagline:
-      'One Shopify store for every brand I make, with a shopping cartoon broadcasting from Purgatory inside it. The hosts refuse to do sales pitches, so a Marketing Ghoul possesses them to read the product facts.',
+      'One Shopify store for every brand I make. Each one keeps its own look and its own voice, and they all run on a single theme.',
     role: 'Art direction · Brand · Illustration · Merch design · Interaction design · Theme architecture · Built with Claude Code',
-    pipeline: ['Shopify OS 2.0 theme', 'Plain CSS role tokens', 'React + Three.js broadcast', 'GA4 journeys · WCAG 2.2 AA'],
+    pipeline: ['Shopify OS 2.0 theme', 'Plain CSS role tokens', 'A look per brand', 'GA4 journeys · WCAG 2.2 AA'],
     status: { label: 'Live on otherly.shop', accent: 'magenta', live: true },
     year: '2026',
     brief: {
       problem:
-        'Four brands, one store budget. Each needed its own look and voice without four Shopify stores, and the selling had to stay honest inside a show whose whole joke is selling: no invented prices, no fake urgency, and always clear when it’s marketing.',
+        'Four brands, one store budget. Each needed its own look and voice without four Shopify stores, and the selling had to stay honest: no invented prices, no fake urgency.',
       pipeline:
-        'A custom Online Store 2.0 theme in plain CSS. A product’s brand comes from a tag; shared components read role tokens; each brand look is a tokens file and a layout. Illusion leggings are one product per printed skin-tone shade, so the theme groups them by design and builds the color picker from the shades that exist. SNBN runs on the same products: when real product facts come up, the studio cuts to night-vision footage and the Marketing Ghoul possesses Skull or Beau to read them in a different voice. A QVC-parody item box shows only real prices beside a joke Purgatory “price” that is never money; recorded call-ins and Ouijanet messages attach to products. Accessible to WCAG 2.2 AA, with consent-gated GA4 journey tagging. I drew the characters and merch in Illustrator and built it with Claude Code as my coding partner.',
+        'A custom Online Store 2.0 theme in plain CSS. A product’s brand comes from a tag; shared components read role tokens; each brand look is a tokens file and a layout. Illusion leggings are one product per printed skin-tone shade, so the theme groups them by design and builds the color picker from the shades that exist. The store’s own TV network, SNBN, runs on the same products. Accessible to WCAG 2.2 AA, with consent-gated GA4 journey tagging. I drew the characters and merch in Illustrator and built it with Claude Code as my coding partner.',
       milestone:
-        'Live with the Halloween drop, the SNBN studio and Skull’s stage. Next: slots on the show for other indie makers.',
+        'Live with the Halloween drop, the SNBN studio and Skull’s stage.',
     },
     stills: [
       {
@@ -495,16 +519,16 @@ export const projects: Project[] = [
     category: 'ORIGINAL IP',
     what: 'Cartoon characters for grown-ups',
     tagline:
-      'Hello Kitty for grown-ups. Two skeletons in love, a sentient travel cup and a Rorschach self-help guru, now running their own shopping network from Purgatory. Skull also thinks she’s a pop star.',
+      'Hello Kitty for grown-ups. Two skeletons in love, a sentient travel cup and a Rorschach self-help guru, all living in Purgatory. Skull also thinks she’s a pop star.',
     role: 'Worldbuilding · Characters · Music · Creative direction · Built with Claude Code',
-    pipeline: ['Pixel-vector characters', 'WebGL studio (R3F)', 'Beat-synced stage', 'Multi-brand Shopify'],
+    pipeline: ['Pixel-vector characters', 'WebGL stage (R3F)', 'Beat-synced stage', 'Multi-brand Shopify'],
     status: { label: 'Live on otherly.shop', accent: 'magenta', live: true },
     year: '2026',
     brief: {
       problem:
         'Two years of characters, lore, a book and songs lived in documents. The world needed somewhere people could walk into and buy from, without the characters drifting off-model or the jokes leaking into the commerce.',
       pipeline:
-        'The original Illustrator art is the rig, and the character rules are enforced in code: only the eyes and tooth holes animate, bones never gesture, Stanielle never speaks. SNBN is a WebGL shopping network where four characters run a scripted broadcast through a validated action queue, pitching real products; prices and stock only ever come from the store. SNBN Presents: Skull stages two of her songs, “McBling” and the Halloween “How We Boo It”: the visitor picks one, cues are timed from an analysis of each track, and her mouth follows the vocals alone, split from the horns with a stem separator. It all lives inside Otherly, a multi-brand Shopify theme I directed and built with Claude Code from my briefs.',
+        'The original Illustrator art is the rig, and the character rules are enforced in code: only the eyes and tooth holes animate, bones never gesture, Stanielle never speaks. They host their own shopping network, SNBN. SNBN Presents: Skull stages two of her songs, “McBling” and the Halloween “How We Boo It”: the visitor picks one, cues are timed from an analysis of each track, and her mouth follows the vocals alone, split from the horns with a stem separator. It all lives inside Otherly, a multi-brand Shopify theme I directed and built with Claude Code from my briefs.',
       milestone:
         'Live: the store, the SNBN studio and Skull’s stage with two songs. Next: “Bow Shaker”, more call-ins, and pixel puppets cut from the Illustrator layers.',
     },

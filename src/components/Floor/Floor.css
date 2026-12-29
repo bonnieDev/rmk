@@ -90,6 +90,11 @@
   touch-action: none;
 }
 
+/* the page is pinch-zoomed: let the browser pan and pinch back out */
+.floor.is-zoomed {
+  touch-action: auto;
+}
+
 .floor.is-up:not(.is-flying),
 .floor.is-up:not(.is-flying) .floor__hit,
 .floor.is-lineup {

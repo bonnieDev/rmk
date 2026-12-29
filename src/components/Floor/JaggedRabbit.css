@@ -8,7 +8,6 @@
   padding: 16px;
   background: rgba(2, 4, 8, 0.92);
   border: 1px solid var(--lw-amber);
-  touch-action: none;
 }
 
 /* The sheets stop drawing while the rabbit is up: painting all of them under it

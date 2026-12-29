@@ -84,6 +84,18 @@ interface FloorProps {
   onOverview?: (from: string) => void
 }
 
+/**
+ * The page's own size. Not window.innerWidth/innerHeight: on iPad and iPhone
+ * those shrink while someone pinch-zooms, and the whole site was laid out
+ * again at that tiny width.
+ */
+const pageSize = () => {
+  const el = document.documentElement
+  return { w: el.clientWidth, h: el.clientHeight }
+}
+/** The browser's own pinch zoom is on (it always stays allowed, WCAG 1.4.4) */
+const pageZoomed = () => (window.visualViewport?.scale ?? 1) > 1.01
+
 const reducedMotion = () => window.matchMedia('(prefers-reduced-motion: reduce)').matches
 
 /** Old and new addresses: #aether-command, #work-aether-command, #about, #resume, #index */
@@ -104,7 +116,10 @@ const hashFor = (id: string) => (id === 'home' ? location.pathname + location.se
  */
 export function Floor({ sheets, onLand, onOverview }: FloorProps) {
   const ids = useMemo(() => sheets.map((s) => s.id), [sheets])
-  const [layout, setLayout] = useState<Layout>(() => computeLayout(window.innerWidth, window.innerHeight, ids))
+  const [layout, setLayout] = useState<Layout>(() => {
+    const { w, h } = pageSize()
+    return computeLayout(w, h, ids)
+  })
   const [start] = useState(() => fromHash(location.hash, ids))
   const [focusId, setFocusId] = useState<string | null>(start.id)
   const [up, setUp] = useState(false)
@@ -349,7 +364,10 @@ export function Floor({ sheets, onLand, onOverview }: FloorProps) {
   // resize: new layout, camera snaps to where it was looking
   useEffect(() => {
     const onResize = () => {
-      const L = computeLayout(window.innerWidth, window.innerHeight, ids)
+      const { w, h } = pageSize()
+      // zooming also fires resize; nothing to do unless the page itself changed
+      if (w === layoutRef.current.W && h === layoutRef.current.H) return
+      const L = computeLayout(w, h, ids)
       layoutRef.current = L
       setLayout(L)
       if (busyRef.current) return
@@ -358,6 +376,17 @@ export function Floor({ sheets, onLand, onOverview }: FloorProps) {
     window.addEventListener('resize', onResize)
     return () => window.removeEventListener('resize', onResize)
   }, [ids, lastId])
+
+  // While the page itself is zoomed in, fingers belong to the browser, so the
+  // visitor can always pinch back out; the floor's own drag and pinch wait.
+  useEffect(() => {
+    const vv = window.visualViewport
+    if (!vv) return undefined
+    const sync = () => floorRef.current?.classList.toggle('is-zoomed', pageZoomed())
+    sync()
+    vv.addEventListener('resize', sync)
+    return () => vv.removeEventListener('resize', sync)
+  }, [up, flying])
 
   // back / forward fly between addresses
   useEffect(() => {
@@ -387,7 +416,7 @@ export function Floor({ sheets, onLand, onOverview }: FloorProps) {
     camRef,
     layoutRef,
     setCam,
-    canRoam: () => upRef.current && !busyRef.current && !idleRef.current,
+    canRoam: () => upRef.current && !busyRef.current && !idleRef.current && !pageZoomed(),
     grabLineUp: () => {
       if (!grabRef.current) return false
       grabRef.current()
@@ -447,8 +476,9 @@ export function Floor({ sheets, onLand, onOverview }: FloorProps) {
                 width: L.worldW,
                 height: L.worldH,
                 '--floor-cell': `${L.W / 8}px`,
-                // reads about 10px on screen from all the way up
-                '--floor-tag': `${Math.round(10 / aerialCam(L, undefined, true).s)}px`,
+                // reads about 10px on screen from all the way up, but never so
+                // big that a name runs into the next sheet's (iPad, sideways)
+                '--floor-tag': `${Math.round(Math.min(10 / aerialCam(L, undefined, true).s, L.narrow ? Infinity : L.W * 0.044))}px`,
               } as CSSProperties
             }
           >

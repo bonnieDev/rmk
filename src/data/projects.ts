@@ -339,6 +339,13 @@ export const projects: Project[] = [
         'So Tripwire is never the only gate. An unsure answer always hands off to another check, and keyboard and touch users are never judged. Raw cursor paths never leave the browser. It builds on established, patented work in behavioral biometrics. What’s mine is the build, the testing, and the safeguards.',
       milestone: 'Private prototype. Case study and demo on request.',
     },
+    stills: [
+      {
+        src: '/projects/kinedic-tripwire/heist.jpg',
+        caption: 'Illustration · Mind the lasers',
+        alt: 'An illustration, not a screenshot: a dark museum gallery at night. A large cut diamond sits in a glass case on a marble pedestal under one spotlight, and dozens of red laser beams crisscross the room around it, reflected in the polished floor.',
+      },
+    ],
     links: [{ href: 'https://www.linkedin.com/in/rmksystems', label: 'Ask for the case study and demo on LinkedIn' }],
     logoPalette: { ink: BASE, accents: [MARK.pale, MARK.copper, MARK.cyan] },
   },

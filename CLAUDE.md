@@ -105,7 +105,7 @@ without asking.
 | `ui_click` | `part`, `section`, `control` | Any click on a link, button or image, named by where and what ("Kitty & Pip: Next: Cher Bomba"). A project's sheet is named by its title; the view-from-above controls are "Floor". Labels skip decorative and screen-reader-only text |
 | `section_view` | `section`, `order` | A place is first reached: a sheet lands (hero for Home, each project id, about), or Home's index / About's record scrolls into view on the sheet in focus |
 | `page_exit` | `last_section`, `sections_seen`, `seconds_on_page` | Tab hidden or page closed (sent as beacon; can repeat if they return) |
-| `project_open` | `project`, `position`, `group` (Complex interfaces / Accessibility / Creative work) | A project's sheet is landed on (row click, Next, from above, back/forward, or a deep link) |
+| `project_open` | `project`, `position`, `group` (Complex interfaces / Accessibility / Creative work) | A project's sheet is landed on (Go on its case, Next, from above, back/forward, or a deep link) |
 | `view_from_above` | `from` (sheet id) | The camera pulls all the way up (masthead button or Esc) |
 | `nav_click` | `section` | Masthead navigation |
 | `resume_open` | — | Résumé link |
@@ -149,7 +149,7 @@ as a bug, not a polish note.
 - **Keyboard and focus:** visible `:focus-visible` outlines using
   `--rmk-focus`. Toggles use real `<button>`s with `aria-pressed` (stills,
   video sound).
-- **Home's trophy case** (`src/components/TrophyCase`, set in `src/content/cases.ts`; 2026-12-29) replaced the showcase tiles and the text index: each project is one real `<button>` named by its visible plate (name and `what`); its picture is decorative there (`alt=""`), since the project sheet carries the full description. Clicks report as `ui_click` with section `Hero` or `Index`.
+- **Home's trophy case** (`src/components/TrophyCase`, set in `src/content/cases.ts`; 2026-12-29) replaced the showcase tiles and the text index: each project is one real `<button>` (`aria-expanded`) named by its visible plate (name and `what`). It brings up a card with the `tagline` and a **Go** button straight after it in tab order; Esc closes the card and returns focus. Go flies straight in, without the floor's wait; its picture is decorative there (`alt=""`), since the project sheet carries the full description. Clicks report as `ui_click` with section `Hero` or `Index`.
 - **Holographic foil** (`src/components/Foil`, WebGL): decorative, takes no input. The light follows scroll and pointer and never moves on its own; pictures print in once from CMYK dots over 1.5s, no strobe. Under reduced motion it is one still print. A project's page has foil only in the rim, never over a demo. A new project needs an entry in `cases.ts`.
 - **The logo's ticker line** reads its phrase from visually-hidden text, not an `aria-label` on the `<p>` (axe: aria-prohibited-attr, fixed 2026-11-16).
 - **Text:** 12px minimum (`--rmk-meta-size`, see `src/tokens/tokens.css`).

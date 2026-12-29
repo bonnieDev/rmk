@@ -34,7 +34,7 @@ export const cases: CaseSpec[] = [
   // accessibility
   { id: 'kinedic-bloom', size: 3, foil: 'dots' },
   { id: 'bounce-cal', size: 3, foil: 'dots', src: '/projects/bounce-cal/bounce-cal-bounce.jpg' },
-  { id: 'kinedic-tripwire', size: 6, foil: 'wire' },
+  { id: 'kinedic-tripwire', size: 6, foil: 'wire', src: '/projects/kinedic-tripwire/heist.jpg' },
   { id: 'tech-literacy-translated', size: 2, foil: 'weave', src: '/projects/tech-literacy-translated/cover.jpg', focus: '50% 20%' },
   { id: 'digital-decoder', size: 4, foil: 'weave', src: '/projects/cases/digital-decoder.jpg', focus: '50% 0%' },
   // creative work

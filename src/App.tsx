@@ -130,6 +130,9 @@ export default function App() {
 function HomeSheet({ live }: { live: boolean }) {
   const { go } = useFloor()
   const [hovered, setHovered] = useState<Project | null>(null)
+  // the case whose description is showing; it closes once you've gone in
+  const [openId, setOpenId] = useState<string | null>(null)
+  if (!live && openId) setOpenId(null)
   const pace = hovered ? 'hover' : 'slow'
   // The masthead's small mark stays out of the way while the big one is on
   // screen, and docks into the bar once the big one scrolls off.
@@ -212,7 +215,7 @@ function HomeSheet({ live }: { live: boolean }) {
           </p>
         </div>
 
-        <Case spec={lead} eager live={live} onPick={(id, el) => go(id, el)} onHover={setHovered} />
+        <Case spec={lead} eager live={live} openId={openId} onOpen={setOpenId} onPick={(id, el) => go(id, el, { direct: true })} onHover={setHovered} />
       </section>
 
       <section id="index" className="index" aria-labelledby="index-title">
@@ -230,7 +233,9 @@ function HomeSheet({ live }: { live: boolean }) {
               group={g.id}
               labelledBy={`index-${g.id}`}
               live={live}
-              onPick={(id, el) => go(id, el)}
+              openId={openId}
+              onOpen={setOpenId}
+              onPick={(id, el) => go(id, el, { direct: true })}
               onHover={setHovered}
             />
           </div>

@@ -140,6 +140,71 @@
   overflow-wrap: anywhere;
 }
 
+.maker__auction {
+  min-height: 56px;
+  padding: 0 24px;
+  border: 0;
+  border-radius: 0;
+  background: var(--rmk-amber);
+  font: 800 19px / 1.1 var(--rmk-font-body);
+  color: #06090f;
+  cursor: pointer;
+}
+
+.maker__auction:focus-visible {
+  outline: 3px solid var(--rmk-ink);
+  outline-offset: 3px;
+}
+
+.maker__controls > .maker__note {
+  margin: -8px 0 0;
+  font-size: 14px;
+  color: var(--rmk-ink-muted);
+}
+
+.maker__sale {
+  min-height: 150px;
+  margin-top: 18px;
+  padding: 14px 16px 16px;
+  background: #06090f;
+  color: var(--rmk-ink);
+}
+
+.maker__cert .maker__call {
+  font-size: 18px;
+  font-weight: 700;
+  color: var(--rmk-amber);
+}
+
+.maker__cert .maker__room {
+  margin-top: 14px;
+  padding-top: 12px;
+  border-top: 1px solid var(--rmk-ink-muted);
+}
+
+.maker__room a {
+  display: flex;
+  align-items: center;
+  min-height: 44px;
+  font-weight: 700;
+  color: var(--rmk-amber);
+  text-underline-offset: 4px;
+}
+
+.maker__room a:focus-visible {
+  outline: 3px solid var(--rmk-focus);
+  outline-offset: 2px;
+}
+
+.maker__cert .maker__bid {
+  margin: 4px 0 6px;
+  font-size: clamp(34px, 5vw, 56px);
+  font-weight: 800;
+  font-variant-numeric: tabular-nums;
+  line-height: 1.05;
+  overflow-wrap: anywhere;
+}
+
 @media (max-width: 640px) {
   .maker {
     grid-template-columns: minmax(0, 1fr);

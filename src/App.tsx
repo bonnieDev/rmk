@@ -134,8 +134,8 @@ function HomeSheet({ live }: { live: boolean }) {
   const [openId, setOpenId] = useState<string | null>(null)
   if (!live && openId) setOpenId(null)
   const pace = hovered ? 'hover' : 'slow'
-  // The masthead's small mark stays out of the way while the big one is on
-  // screen, and docks into the bar once the big one scrolls off.
+  // The masthead's small mark stays out of the way while Home's own is on
+  // screen, and docks into the bar once that one scrolls off.
   const heroMarkRef = useRef<HTMLDivElement>(null)
   useSheetLights(heroMarkRef, live)
   const [docked, setDocked] = useState(false)
@@ -186,7 +186,7 @@ function HomeSheet({ live }: { live: boolean }) {
               type="button"
               onClick={(e) => {
                 track('nav_click', { section: 'about' })
-                go('about', e.currentTarget)
+                go('about', e.currentTarget, { direct: true })
               }}
             >
               About
@@ -204,7 +204,7 @@ function HomeSheet({ live }: { live: boolean }) {
       <section className="hero" aria-labelledby="hero-title">
         <div className="hero__lead">
           <div ref={heroMarkRef} className="hero__mark">
-            <GenerativeRMKLogo seed="rmk" pace={pace} paused={!live} className="rmk-logo--heavy" />
+            <GenerativeRMKLogo seed="rmk" pace={pace} paused={!live} hideTicker className="rmk-logo--heavy" />
           </div>
           <h1 className="pov" id="hero-title" tabIndex={-1}>
             Visual designer, <em>systems builder.</em>

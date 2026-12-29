@@ -56,9 +56,10 @@ can't reach it.
 The RMK mark's accent cells drift slowly around the color wheel (one trip
 every 4 minutes, `src/components/GenerativeRMKLogo/drift.ts`); every mark
 reads the same clock. Under reduced motion it holds the starting amber. The
-rest of the site keeps its one amber accent. On Home the masthead's small mark
-stays hidden while the big one is on screen and docks into the bar once it
-scrolls off (2026-11-11).
+rest of the site keeps its one amber accent. On Home the mark sits above the
+headline at signature size, never huge, with no ticker line (Bonnie, 2026-12-29);
+the masthead's copy stays hidden while it is on screen and docks into the bar
+once it scrolls off.
 
 ## Words to keep off the site
 
@@ -151,7 +152,7 @@ as a bug, not a polish note.
   video sound).
 - **Home's trophy case** (`src/components/TrophyCase`, set in `src/content/cases.ts`; 2026-12-29) replaced the showcase tiles and the text index: each project is one real `<button>` (`aria-expanded`) named by its visible plate (name and `what`). It brings up a card with the `tagline` and a **Go** button straight after it in tab order; Esc closes the card and returns focus. Go, Next and Back fade straight in and never show the floor (`stepTo` in `Floor.tsx`); its picture is decorative there (`alt=""`), since the project sheet carries the full description. Clicks report as `ui_click` with section `Hero` or `Index`. The plates are frosted glass over the project's world, so the backdrop is darkened too: the plate's small text is #d3dce7 (not the usual muted grey) to keep 4.5:1 on the brightest world (the rice paper, 5.3:1). Amber edges mean touched, focused or open; the glass never scales.
 - **Worlds** (`src/components/World`, WebGL; 2026-12-29): every project lives in its own world with its own light source, set in `cases.ts` and drawn in `worlds.ts` from the pictures in Bonnie's Lightwire folder. Never use one twice; only Kitty & Pip gets the holographic sticker (`sticker.ts`), which prints in once from CMYK dots over 1.5s. Decorative, takes no input. The light follows scroll and pointer and never moves on its own; no strobe. Under reduced motion it is one still picture. A project's page has its world only in the rim, never over a demo. A new project needs an entry in `cases.ts` and a new world.
-- **The logo's ticker line** reads its phrase from visually-hidden text, not an `aria-label` on the `<p>` (axe: aria-prohibited-attr, fixed 2026-11-16).
+- **The logo's ticker line** (not shown on Home since 2026-12-29) reads its phrase from visually-hidden text, not an `aria-label` on the `<p>` (axe: aria-prohibited-attr, fixed 2026-11-16).
 - **Text:** 12px minimum (`--rmk-meta-size`, see `src/tokens/tokens.css`).
 - **Images:** every still has a descriptive `alt` in `projects.ts`, written to
   say what the image shows. Decorative canvases and glows are `aria-hidden`.

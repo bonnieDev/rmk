@@ -1,0 +1,40 @@
+.head-mark {
+  display: block;
+  width: auto;
+  height: 100%;
+  fill: var(--lw-void);
+}
+
+/* the stroke tucks under the ink, so no light shows between them */
+.head-mark__bolts {
+  fill: var(--rmk-go);
+  stroke: var(--rmk-go);
+  stroke-width: 3;
+}
+
+.head-mark__lids {
+  opacity: 0;
+}
+
+.head-mark__lids ellipse {
+  fill: var(--rabbit-ground);
+  stroke: var(--lw-void);
+  stroke-width: 9;
+}
+
+.head-mark__lids path {
+  fill: none;
+  stroke: var(--lw-void);
+  stroke-width: 9;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .head-mark__lids {
+    animation: head-blink 160ms step-end 1;
+  }
+}
+
+@keyframes head-blink {
+  from { opacity: 1; }
+  to { opacity: 0; }
+}

@@ -1,6 +1,6 @@
 import type { ReactNode } from 'react'
 import { useFloor } from '../Floor'
-import { SlicedMark } from '../SlicedMark'
+import { HeadMark } from '../HeadMark'
 import './SheetMast.css'
 
 interface SheetMastProps {
@@ -10,23 +10,21 @@ interface SheetMastProps {
   nav?: ReactNode
   /** Right side: a quiet line of metadata */
   meta: ReactNode
-  /** the sheet is in focus, so the mark can animate */
-  live?: boolean
 }
 
 /** The mark, cut into a solid slab at the head of every bar. It never shares it. */
-export function MastMark({ live = true, remakes }: { live?: boolean; remakes?: number }) {
+export function MastMark({ taps }: { taps?: number }) {
   return (
     <span className="masthead__slab">
       <span className="masthead__mark">
-        <SlicedMark paused={!live} remakes={remakes} />
+        <HeadMark taps={taps} />
       </span>
     </span>
   )
 }
 
 /** The bar across the top of every sheet: solid, with the mark's slab flush in its corner. */
-export function SheetMast({ left, nav, meta, live = true }: SheetMastProps) {
+export function SheetMast({ left, nav, meta }: SheetMastProps) {
   const { back, backLabel, overview } = useFloor()
   return (
     <header className="masthead">
@@ -34,7 +32,7 @@ export function SheetMast({ left, nav, meta, live = true }: SheetMastProps) {
         {left ?? (
           // the mark stays on and says plainly where it goes
           <button type="button" className="masthead__back" onClick={(e) => back(e.currentTarget)}>
-            <MastMark live={live} />
+            <MastMark />
             <span className="masthead__back-label">
               <span aria-hidden="true">← </span>Back <span className="masthead__back-to">to {backLabel}</span>
             </span>

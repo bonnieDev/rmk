@@ -77,16 +77,23 @@ can't reach it.
 
 ## The mark
 
-The RMK mark is **Sliced** (`src/components/SlicedMark`, 2026-12-29): three
-solid black letters cut on an angle, the middle slice knocked loose in amber. It
-keeps remaking itself (the cut lands somewhere new every 6 seconds, through six
-hand-picked cuts that all still read RMK) and tapping it on Home remakes it too.
-Under reduced motion it holds the first cut. It replaced the small-dot mark,
-which got lost at header size; that one is kept, unused, in
-`src/components/GenerativeRMKLogo`. The mark's one home is the header bar, on
-every page: in a solid white slab, flush with the corner and cut on the tabs'
-angle, on an opaque bar with a thick amber edge. Never hide it, put a second one on the page, or set
-anything else (the rabbit included) beside it (Bonnie, 2026-12-29).
+The mark is **Jagged Rabbit's head** (`src/components/HeadMark`, 2026-12-29): Bonnie's
+own drawing cut at the neck, black on pale steel, with the lightning in the ears lit
+cyan (`--rmk-go`). Bonnie: lettering isn't a mark. **Never red, yellow or amber with the
+rabbit**; those are nature's warning, and any color it takes is "go", the cool side. So the
+whole header is cool: cyan edge, cyan hover, cyan dot. The mark's one home is the header
+bar, on every page (`/walls/` has its own copy in `public/walls/index.html`), in a slab
+flush with the corner and cut on the tabs' angle. It holds still; tapping it on Home blinks
+it once (never under reduced motion). Never hide it, put a second one on the page or set
+anything beside it (Bonnie, 2026-12-29). `HEAD_PATH` in `src/components/Rabbit/art.ts` is the trace.
+
+**The browser tab** is one ear's lightning bolt, cyan on black (`favicon.svg`,
+`favicon-32.png`; Bonnie's idea). The home-screen icon (`apple-touch-icon.png`) and the
+link preview (`og-rabbit.jpg`) use the head. Change one, change all.
+
+RMK is still the web address, and its story is on About. Since the mark no longer spells
+anything, Home says **Bonnie Caroline Remeika** above the headline; keep it there. The two
+lettered marks, Sliced (`SlicedMark`) and small-dot (`GenerativeRMKLogo`), are kept, unused.
 
 **The name** (`src/components/NameOrigin`, on About, 2026-12-29): MKRMKMKR opens
 into MAKE REMAKE MAKER as you scroll, the vowels sliding in amber, beside the

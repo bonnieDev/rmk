@@ -133,8 +133,8 @@ function HomeSheet({ live }: { live: boolean }) {
   // the case whose description is showing; it closes once you've gone in
   const [openId, setOpenId] = useState<string | null>(null)
   if (!live && openId) setOpenId(null)
-  // tapping the mark remakes it, as well as going back to the top
-  const [remakes, setRemakes] = useState(0)
+  // tapping the mark makes it blink, as well as going back to the top
+  const [taps, setTaps] = useState(0)
   const leadRef = useRef<HTMLDivElement>(null)
   useSheetLights(leadRef, live)
   const liveCount = projects.filter((p) => p.status.live).length
@@ -157,11 +157,11 @@ function HomeSheet({ live }: { live: boolean }) {
             type="button"
             className="masthead__back"
             onClick={() => {
-              setRemakes((n) => n + 1)
+              setTaps((n) => n + 1)
               scrollTo('top')
             }}
           >
-            <MastMark live={live} remakes={remakes} />
+            <MastMark taps={taps} />
             <span className="visually-hidden">rmk.systems</span>
             <span className="visually-hidden">, back to top</span>
           </button>
@@ -192,6 +192,7 @@ function HomeSheet({ live }: { live: boolean }) {
 
       <section className="hero" aria-labelledby="hero-title">
         <div ref={leadRef} className="hero__lead">
+          <p className="pov-name">Bonnie Caroline Remeika</p>
           <h1 className="pov" id="hero-title" tabIndex={-1}>
             Visual designer, <em>systems builder.</em>
           </h1>
@@ -273,7 +274,7 @@ function AboutSheet({ live }: { live: boolean }) {
   useSheetLights(topRef, live)
   return (
     <>
-      <SheetMast meta="About · Record" live={live} />
+      <SheetMast meta="About · Record" />
 
       <section id="about" className="about" aria-labelledby="about-title">
         <h1 ref={topRef} className="psheet__title about__title" id="about-title" tabIndex={-1}>

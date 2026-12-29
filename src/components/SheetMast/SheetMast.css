@@ -12,7 +12,7 @@
   height: var(--mast-h);
   padding: 0 var(--rmk-sheet-pad) 0 0;
   background: var(--lw-surface);
-  border-bottom: 4px solid var(--lw-amber);
+  border-bottom: 4px solid var(--rmk-go);
 }
 
 .masthead__left {
@@ -42,15 +42,15 @@
   flex: none;
   align-items: center;
   height: calc(var(--mast-h) - 4px);
-  padding: 0 44px 0 var(--rmk-sheet-pad);
-  background: var(--lw-text);
+  padding: 0 34px 0 var(--rmk-sheet-pad);
+  background: var(--rabbit-ground);
   clip-path: polygon(0 0, calc(100% - 26px) 0, 100% 100%, 0 100%);
 }
 
 .masthead__mark {
   display: block;
   flex: none;
-  width: 150px;
+  height: calc(var(--mast-h) - 10px);
 }
 
 /* amber is too faint on white, so the slab gets a black ring of its own */
@@ -59,20 +59,8 @@
 }
 
 .masthead__back:focus-visible .masthead__slab {
-  background: linear-gradient(var(--lw-text), var(--lw-text)) 7px 7px / calc(100% - 14px) calc(100% - 14px) no-repeat
+  background: linear-gradient(var(--rabbit-ground), var(--rabbit-ground)) 7px 7px / calc(100% - 14px) calc(100% - 14px) no-repeat
     var(--lw-void);
-}
-
-.sliced-mark {
-  display: block;
-  width: 100%;
-  height: auto;
-  fill: var(--lw-void);
-}
-
-/* a shade deeper than the bar's amber, to hold on white */
-.sliced-mark__loose {
-  fill: #d97706;
 }
 
 .masthead__back-label {
@@ -95,7 +83,7 @@
 @media (hover: hover) {
   .masthead__back:hover .masthead__back-label,
   .masthead__back:hover .masthead__back-to {
-    color: var(--rmk-amber-2);
+    color: var(--rmk-go);
   }
 }
 
@@ -117,7 +105,7 @@
 }
 
 .masthead__nav button:hover {
-  color: var(--rmk-amber-2);
+  color: var(--rmk-go);
 }
 
 .masthead__state {
@@ -172,7 +160,7 @@
   }
 
   .masthead__slab {
-    padding-right: 32px;
+    padding-right: 26px;
     clip-path: polygon(0 0, calc(100% - 20px) 0, 100% 100%, 0 100%);
   }
 
@@ -181,7 +169,7 @@
   }
 
   .masthead__mark {
-    width: 104px;
+    height: calc(var(--mast-h) - 10px);
   }
 
   .masthead__back-label,

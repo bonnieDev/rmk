@@ -191,9 +191,12 @@ as a bug, not a polish note.
   order they spell the line (`src/content/glyphs.ts`). A new project needs a
   glyph, and the message has to be refitted to the new count.
 - **Jagged Rabbit** (idle screen, `src/components/Floor/JaggedRabbit.tsx`):
-  only on the floor, never on a page someone may be reading (Bonnie,
-  2026-12-29). The input that wakes it does nothing else, the live region
-  says it in words, and it holds still under reduced motion.
+  on Home and the view from above after 18s untouched, the pages where you
+  choose; never on a project or About, or while a case's description is open
+  (Bonnie, 2026-12-29). The input that wakes it does nothing else, the live
+  region says it in words, and it holds still under reduced motion. A small one
+  sits beside the mark in every header (`src/components/Rabbit`): one hop as
+  the page opens, then still; no hop under reduced motion.
 
 - **Color Dance demo** (2026-11-12): the color field and blue slider are
   keyboard sliders (arrows, Shift for bigger steps; slider also Page Up/Down,

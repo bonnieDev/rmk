@@ -1,4 +1,4 @@
-/* Lightwire's idle screen, on the floor only (see JaggedRabbit.tsx) */
+/* Lightwire's idle screen, on Home and the floor (see JaggedRabbit.tsx) */
 .rabbit {
   position: fixed;
   inset: 0;

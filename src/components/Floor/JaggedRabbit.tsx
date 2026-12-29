@@ -1,32 +1,10 @@
 import { useEffect, useRef, useState, type RefObject } from 'react'
 import { floor } from '../../content/floor'
+import { Rabbit } from '../Rabbit'
 import './JaggedRabbit.css'
 
-/** The rabbit, cut into facets. Each one steps through three states. */
-const FACETS = [
-  '146,58 114,40 100,6',
-  '146,58 100,6 130,24',
-  '158,52 140,20 142,0',
-  '158,52 142,0 164,22',
-  '142,62 158,52 150,88',
-  '158,52 178,62 150,88',
-  '178,62 187,76 173,90',
-  '178,62 173,90 150,88',
-  '142,62 150,88 108,76',
-  '150,88 150,116 108,76',
-  '108,76 150,116 88,104',
-  '108,76 62,70 88,104',
-  '62,70 30,98 88,104',
-  '30,98 46,134 88,104',
-  '46,134 102,132 88,104',
-  '102,132 150,116 88,104',
-  '30,98 14,84 4,96 14,110',
-  '150,116 190,128 180,138 134,121',
-  '46,134 14,158 28,162 78,133',
-]
-
 interface Props {
-  /** the visitor is choosing between sheets, and nothing is moving */
+  /** the visitor is choosing a project, and nothing is moving */
   armed: boolean
   /** true while the rabbit is up, so the floor ignores the press that wakes it */
   idleRef: RefObject<boolean>
@@ -34,8 +12,8 @@ interface Props {
 }
 
 /**
- * Lightwire's idle screen. Only where there is a choice to make (the floor),
- * never on a page someone may be reading. Any input clears it, and that input
+ * Lightwire's idle screen. Only where there is a choice to make (Home and the
+ * floor), never on a page someone may be reading, or over an open description. Any input clears it, and that input
  * does nothing else, so nobody opens a sheet they couldn't see.
  */
 export function JaggedRabbit({ armed, idleRef, onChange }: Props) {
@@ -60,7 +38,11 @@ export function JaggedRabbit({ armed, idleRef, onChange }: Props) {
     }
     const arm = () => {
       window.clearTimeout(timer)
-      timer = window.setTimeout(() => set(true), floor.idleMs)
+      timer = window.setTimeout(() => {
+        // a description is open: someone may be reading it
+        if (document.querySelector('.sheet.is-focus .case.is-open')) arm()
+        else set(true)
+      }, floor.idleMs)
     }
     const wake = () => {
       window.clearTimeout(wakeTimer)
@@ -126,11 +108,7 @@ export function JaggedRabbit({ armed, idleRef, onChange }: Props) {
   return (
     <div className="rabbit" aria-hidden="true">
       <div className="rabbit__frame">
-        <svg className="rabbit__svg" viewBox="0 -4 194 170">
-          {FACETS.map((points, i) => (
-            <polygon key={points} points={points} data-state={i % 3} />
-          ))}
-        </svg>
+        <Rabbit className="rabbit__svg" />
         <p className="rabbit__status">[IDLE_DETECTED: 18S // JAGGED_RABBIT_ACTIVE]</p>
         <p className="rabbit__hint">Move, tap or press any key to go back to choosing.</p>
       </div>

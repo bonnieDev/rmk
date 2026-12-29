@@ -1,6 +1,7 @@
 import type { ReactNode } from 'react'
 import { useFloor } from '../Floor'
 import { GenerativeRMKLogo } from '../GenerativeRMKLogo'
+import { Rabbit } from '../Rabbit'
 import './SheetMast.css'
 
 interface SheetMastProps {
@@ -14,12 +15,15 @@ interface SheetMastProps {
   live?: boolean
 }
 
-/** The chunky mark that sits in every masthead */
+/** The chunky mark in every masthead, and the rabbit, who hops in as a page opens */
 export function MastMark({ live = true, pace }: { live?: boolean; pace?: 'slow' | 'hover' }) {
   return (
-    <span className="masthead__mark">
-      <GenerativeRMKLogo seed="rmk" pace={pace} compact hideTicker decorative paused={!live} className="rmk-logo--heavy" />
-    </span>
+    <>
+      <span className="masthead__mark">
+        <GenerativeRMKLogo seed="rmk" pace={pace} compact hideTicker decorative paused={!live} className="rmk-logo--heavy" />
+      </span>
+      <Rabbit className={`masthead__rabbit${live ? ' is-in' : ''}`} />
+    </>
   )
 }
 

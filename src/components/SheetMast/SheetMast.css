@@ -56,6 +56,53 @@
   --rmk-mark-compact-max: 86px;
 }
 
+/* the jagged rabbit, beside the mark: one hop when the page opens, then still */
+.masthead__rabbit {
+  flex: none;
+  width: 46px;
+  overflow: visible;
+}
+
+.masthead__rabbit polygon {
+  fill: var(--lw-text);
+  stroke: var(--lw-void);
+  stroke-width: 2.5;
+  stroke-linejoin: round;
+}
+
+.masthead__rabbit [data-state='1'] {
+  fill: var(--lw-amber);
+}
+
+.masthead__rabbit [data-state='2'] {
+  fill: var(--lw-cyan);
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .masthead__rabbit.is-in {
+    animation: rabbit-hop 720ms 200ms var(--lw-ease) backwards;
+  }
+}
+
+@keyframes rabbit-hop {
+  0% {
+    opacity: 0;
+    transform: translate(-70px, 4px) rotate(-14deg);
+  }
+  30% {
+    opacity: 1;
+  }
+  50% {
+    transform: translate(-28px, -9px) rotate(-6deg);
+  }
+  85% {
+    transform: translate(0, 0) rotate(8deg);
+  }
+  100% {
+    transform: none;
+  }
+}
+
 /* small, so a thicker stroke keeps it chunky */
 .masthead__mark .rmk-mark__svg :is(rect, circle, path) {
   stroke-width: 2.6;
@@ -132,6 +179,19 @@
 
   .masthead__state {
     display: none;
+  }
+
+  .masthead__rabbit {
+    width: 38px;
+  }
+
+  /* the mark and the rabbit say it; the button keeps the name for screen readers */
+  .masthead__word {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
   }
 
   .masthead__mark {

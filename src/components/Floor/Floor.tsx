@@ -583,7 +583,7 @@ export function Floor({ sheets, onLand, onOverview }: FloorProps) {
           ) : null}
         </div>
         <JaggedRabbit
-          armed={resting}
+          armed={resting || (focusId === 'home' && !flying)}
           idleRef={idleRef}
           onChange={(idle) => setAnnounce(idle ? 'Paused. Press any key to go back to choosing a project.' : '')}
         />

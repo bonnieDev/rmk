@@ -58,7 +58,7 @@ can't reach it.
 The RMK mark's accent cells drift slowly around the color wheel (one trip
 every 4 minutes, `src/components/GenerativeRMKLogo/drift.ts`); every mark
 reads the same clock. Under reduced motion it holds the starting amber. The
-rest of the site keeps its one amber accent. On Home the mark sits above the
+rest of the site keeps its one amber accent. On Home and About the mark sits above the
 headline at signature size, never huge, with no ticker line (Bonnie, 2026-12-29);
 the masthead's copy stays hidden while it is on screen and docks into the bar
 once it scrolls off.

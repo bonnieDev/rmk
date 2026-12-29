@@ -1,4 +1,4 @@
-import { useCallback, useEffect, useMemo, useRef, useState } from 'react'
+import { useCallback, useEffect, useMemo, useRef, useState, type RefObject } from 'react'
 import { GenerativeRMKLogo } from './components/GenerativeRMKLogo'
 import { Floor, useFloor, type FloorSheet } from './components/Floor'
 import { ProjectSheet } from './components/ProjectSheet'
@@ -123,6 +123,27 @@ export default function App() {
   )
 }
 
+/**
+ * The masthead's small mark stays out of the way while the page's own is on
+ * screen, and docks into the bar once that one scrolls off.
+ */
+function useDock(ref: RefObject<HTMLDivElement | null>) {
+  const [docked, setDocked] = useState(false)
+  useEffect(() => {
+    const el = ref.current
+    const root = el?.closest<HTMLElement>('.sheet__scroll') ?? null
+    if (!el) return undefined
+    const io = new IntersectionObserver(([e]) => setDocked(!e.isIntersecting), {
+      root,
+      // the bar covers the top 56px
+      rootMargin: '-56px 0px 0px 0px',
+    })
+    io.observe(el)
+    return () => io.disconnect()
+  }, [ref])
+  return docked
+}
+
 /* =========================================================
    HOME — looks like an ordinary site. Nothing gives the floor away.
    ========================================================= */
@@ -134,23 +155,9 @@ function HomeSheet({ live }: { live: boolean }) {
   const [openId, setOpenId] = useState<string | null>(null)
   if (!live && openId) setOpenId(null)
   const pace = hovered ? 'hover' : 'slow'
-  // The masthead's small mark stays out of the way while Home's own is on
-  // screen, and docks into the bar once that one scrolls off.
   const heroMarkRef = useRef<HTMLDivElement>(null)
   useSheetLights(heroMarkRef, live)
-  const [docked, setDocked] = useState(false)
-  useEffect(() => {
-    const el = heroMarkRef.current
-    const root = el?.closest<HTMLElement>('.sheet__scroll') ?? null
-    if (!el) return undefined
-    const io = new IntersectionObserver(([e]) => setDocked(!e.isIntersecting), {
-      root,
-      // the bar covers the top 56px
-      rootMargin: '-56px 0px 0px 0px',
-    })
-    io.observe(el)
-    return () => io.disconnect()
-  }, [])
+  const docked = useDock(heroMarkRef)
   const liveCount = projects.filter((p) => p.status.live).length
 
   const scrollTo = (id: string) => {
@@ -169,7 +176,7 @@ function HomeSheet({ live }: { live: boolean }) {
           // Home is the top of the site: the mark takes you to the top of the page
           <button
             type="button"
-            className={`masthead__back masthead__back--home${docked ? ' is-docked' : ''}`}
+            className={`masthead__back masthead__back--dock${docked ? ' is-docked' : ''}`}
             onClick={() => scrollTo('top')}
           >
             <MastMark live={live} />
@@ -284,16 +291,23 @@ function HomeSheet({ live }: { live: boolean }) {
 
 function AboutSheet({ live }: { live: boolean }) {
   const { go, overview } = useFloor()
+  const markRef = useRef<HTMLDivElement>(null)
+  useSheetLights(markRef, live)
+  const docked = useDock(markRef)
   return (
     <>
-      <SheetMast meta="About · Record" live={live} />
+      <SheetMast meta="About · Record" live={live} docked={docked} />
 
       <section id="about" className="about" aria-labelledby="about-title">
-        <p className="psheet__kicker">
-          <b>About</b>
-        </p>
-        <h1 className="psheet__title" id="about-title" tabIndex={-1}>
-          Bonnie Caroline <em>Remeika</em>
+        <div className="hero__lead">
+          <div ref={markRef} className="hero__mark">
+            <GenerativeRMKLogo seed="rmk" paused={!live} hideTicker className="rmk-logo--heavy" />
+          </div>
+        </div>
+        <h1 className="psheet__title about__title" id="about-title" tabIndex={-1}>
+          <span className="psheet__name">Bonnie Caroline Remeika</span>
+          <span className="visually-hidden">: </span>
+          <span className="psheet__what">I make things that didn’t exist until I wanted them to.</span>
         </h1>
 
         <div className="prose-grid">
@@ -326,35 +340,24 @@ function AboutSheet({ live }: { live: boolean }) {
 
           <div className="prose">
             <p>
-              I’m a product designer and systems builder with roots in print, darkrooms, and the early web — the
-              first two I was taught, the last one nobody was teaching yet. I’ve spent a career remaking myself
-              at each edge of the field — boutique work, the first mobile web, and years inside regulated product
-              environments.
+              A color picker that gets up and dances. A skeleton who thinks she’s a pop star. Physics equations you
+              can wear. A planner for people who hate calendars.
             </p>
             <p>
-              That work is zero-tolerance by design. Live isn’t “close enough” — it has to match what was
-              approved, pixel for pixel. I nitpick at that scale on purpose: in compliance contexts, a wrong state
-              isn’t a polish note, it’s risk. I take the rules seriously because they exist for a reason, and the
-              craft has to be precise enough to honor them.
+              I started in print and darkrooms. Then the web showed up, and nobody was teaching it yet, so I taught
+              myself. I’ve been doing that for 25 years: find the edge of what I know, step over it, and learn the
+              rest on the way down.
             </p>
             <p>
-              Early client work taught me to learn a new trade for every job — car audio, pharma compliance,
-              sustainability certification — because you can’t convey a message you don’t understand, to an
-              audience you don’t understand.
+              A lot of those years went into work where a wrong pixel was a real risk. That’s where I got picky. I
+              still am.
             </p>
             <p>
-              I work on both sides of the line between design and engineering, and I don’t hand off in the middle.
-              Aether Command’s visual language and its deck.gl globe came from the same person. So did Listening
-              Room’s score and the code that picks the track, and Kinedic Drop’s mark and the displacement filter
-              that ripples the page. I prototype fast, pick up new tools when the work needs them, and keep the
-              experience honest while I’m deep in the technical problem.
+              Now I build with AI. I bring the idea, the eye and the standards, and I don’t stop until it’s right.
+              There’s no degree for this one either.
             </p>
-            <p>
-              What’s in front of me now is AI-native work: shipping code,
-              motion, worlds, and products. There’s still no degree for that. I recognize
-              the room.
-            </p>
-            <p className="prose__close">I’m in.</p>
+            <p>I design it. I build it. If I don’t know how yet, give me a minute.</p>
+            <p className="prose__close">Look closely. I don’t explain everything.</p>
           </div>
         </div>
       </section>

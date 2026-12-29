@@ -12,6 +12,8 @@ interface SheetMastProps {
   meta: ReactNode
   /** the sheet is in focus, so the mark can animate */
   live?: boolean
+  /** set when the page has a mark of its own: the bar's waits until this is true */
+  docked?: boolean
 }
 
 /** The chunky mark that sits in every masthead */
@@ -24,14 +26,14 @@ export function MastMark({ live = true }: { live?: boolean }) {
 }
 
 /** The bar across the top of every sheet: hairline, glass, no pill. */
-export function SheetMast({ left, nav, meta, live = true }: SheetMastProps) {
+export function SheetMast({ left, nav, meta, live = true, docked = true }: SheetMastProps) {
   const { back, backLabel, overview } = useFloor()
   return (
     <header className="masthead">
       <div className="masthead__left">
         {left ?? (
           // the mark stays on and says plainly where it goes
-          <button type="button" className="masthead__back" onClick={(e) => back(e.currentTarget)}>
+          <button type="button" className={`masthead__back masthead__back--dock${docked ? ' is-docked' : ''}`} onClick={(e) => back(e.currentTarget)}>
             <MastMark live={live} />
             <span className="masthead__back-label">
               <span aria-hidden="true">← </span>Back <span className="masthead__back-to">to {backLabel}</span>

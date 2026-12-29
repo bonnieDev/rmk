@@ -56,9 +56,9 @@
   --rmk-mark-compact-max: 86px;
 }
 
-/* On Home the big mark is the logo; the small one waits off to the side
+/* On Home and About the big mark is the logo; the small one waits off to the side
    and slides into the bar once the big one has scrolled away. */
-.masthead__back--home .masthead__mark {
+.masthead__back--dock .masthead__mark {
   width: 0;
   margin-right: -12px;
   opacity: 0;
@@ -68,14 +68,14 @@
     opacity 0.35s;
 }
 
-.masthead__back--home.is-docked .masthead__mark {
+.masthead__back--dock.is-docked .masthead__mark {
   width: 86px;
   margin-right: 0;
   opacity: 1;
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .masthead__back--home .masthead__mark {
+  .masthead__back--dock .masthead__mark {
     transition: none;
   }
 }
@@ -159,12 +159,12 @@
   }
 
   .masthead__mark,
-  .masthead__back--home.is-docked .masthead__mark {
+  .masthead__back--dock.is-docked .masthead__mark {
     width: 66px;
     --rmk-mark-compact-max: 66px;
   }
 
-  .masthead__back--home .masthead__mark {
+  .masthead__back--dock .masthead__mark {
     width: 0;
   }
 

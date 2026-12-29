@@ -359,6 +359,13 @@
   padding: clamp(40px, 7vh, 88px) var(--rmk-sheet-pad) 0;
 }
 
+/* the sentence, not a two-word title: wider, a step smaller */
+.about__title {
+  max-width: 20ch;
+  margin-top: 28px;
+  font-size: clamp(2.25rem, 6vw, 4.5rem);
+}
+
 .prose-grid {
   display: grid;
   grid-template-columns: clamp(200px, 22vw, 300px) minmax(0, 1fr);
@@ -416,7 +423,7 @@
 }
 
 .prose__close {
-  font: 500 var(--rmk-meta-size) / 1 var(--rmk-font-mono);
+  font: 500 var(--rmk-meta-size) / 1.6 var(--rmk-font-mono) !important;
   letter-spacing: var(--rmk-meta-track);
   text-transform: uppercase;
   color: var(--rmk-ink) !important;
@@ -607,10 +614,6 @@
     display: none;
   }
 
-  .prose-grid {
-    grid-template-columns: minmax(0, 1fr);
-  }
-
   .portrait img {
     max-width: 220px;
   }
@@ -619,4 +622,11 @@
 /* A name with its own capitals, like bareMETAL */
 .keep-case.keep-case {
   text-transform: none;
+}
+
+/* an upright iPad keeps the words beside the photo */
+@media (max-width: 640px) {
+  .prose-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
 }

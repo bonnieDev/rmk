@@ -47,7 +47,7 @@ export const floor = {
     { id: 'camel-symbolic-airlock', col: 4, row: 3, rotation: 2.1 },
 
     // the fifth row starts under the middle; three more fit beside them
-    { id: 'harelight', col: 2, row: 4, rotation: -1.1 },
+    { id: 'litsteel', col: 2, row: 4, rotation: -1.1 },
     { id: 'snbn', col: 3, row: 4, rotation: 1.4 },
   ] satisfies FloorSpot[],
   /** Jagged Rabbit: ms the floor waits, untouched, before the idle screen */

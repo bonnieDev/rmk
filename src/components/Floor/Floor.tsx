@@ -106,8 +106,8 @@ function fromHash(hash: string, ids: string[]): { id: string; anchor?: string } 
   if (!h) return { id: 'home' }
   if (h === 'index') return { id: 'home', anchor: 'index' }
   if (h === 'resume' || h === 'record') return { id: 'about', anchor: 'resume' }
-  // Harelight was called Lightwire until 2026-12-29; old links still land
-  const id = h.replace(/^work-/, '').replace(/^lightwire$/, 'harelight')
+  // Litsteel was Lightwire, then briefly Harelight; old links still land
+  const id = h.replace(/^work-/, '').replace(/^(lightwire|harelight)$/, 'litsteel')
   return ids.includes(id) ? { id } : { id: 'home' }
 }
 

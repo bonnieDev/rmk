@@ -151,11 +151,11 @@ without asking.
 | `view_from_above` | `from` (sheet id) | The camera pulls all the way up (masthead button or Esc) |
 | `nav_click` | `section` | Masthead navigation |
 | `resume_open` | — | Résumé link |
-| `contact_click` | `from` (manifest / record / footer / deals room / walls / `project: <id>` for a project's LinkedIn button, e.g. Tripwire's case-study request, Harelight's licensing) | Any "contact me on LinkedIn" link. LinkedIn is the only contact on the site: no email, no phone |
+| `contact_click` | `from` (manifest / record / footer / deals room / walls / `project: <id>` for a project's LinkedIn button, e.g. Tripwire's case-study request, Litsteel's licensing) | Any "contact me on LinkedIn" link. LinkedIn is the only contact on the site: no email, no phone |
 | `video_sound_on` | `video` | Sound toggled on |
 | `video_progress` | `video`, `percent` (25/50/75/100) | Watched with sound to that point |
 | `song_play` / `song_complete` | `demo`, `song_title` | Listening Room; Color Dance (a visitor's own song is always `own song`, never its name) |
-| `demo_interact` | `demo`, `action` | Decoder: `ring_drag`, `ring_keys`, `ring_buttons`, `type_message`, `race`. Kinedic drop: `replay`. Skull live (`skull-live.html`): `start`, `start_muted`, `song_pick`, `pause`, `resume`, `camera`, `shop`, `finish`, `section_<name>`. Bunny Anarcade (`bunny-anarcade.html`): `start`, `play_again`, `exit`, `shop`, `game_over` (never the score). Color Dance (`color-dance.html`): `start` (Turn on sound or Dance), `stop` (Cancel or Stop), `pick_color`, `pick_blue`, `palette`, `own_song` (never the file name). Harelight (`harelight.html`): `move_light`, `pick_theme`, `play_motion`. SNBN (`snbn-live.html`): `start`, `start_muted`, `sound_on`, `pause`, `resume`, `camera`, `open_product`, `add_to_cart` (never which product). Edition maker (on Harelight's page, `edition-maker`): `name`, `count`, `price`, `preset`, `auction` (never what was typed). Kinedic Bloom: none (the “Shaky hands?” button was removed 2026-11-11). Nothing Bloom notices about a visitor is ever sent (Use Policy) |
+| `demo_interact` | `demo`, `action` | Decoder: `ring_drag`, `ring_keys`, `ring_buttons`, `type_message`, `race`. Kinedic drop: `replay`. Skull live (`skull-live.html`): `start`, `start_muted`, `song_pick`, `pause`, `resume`, `camera`, `shop`, `finish`, `section_<name>`. Bunny Anarcade (`bunny-anarcade.html`): `start`, `play_again`, `exit`, `shop`, `game_over` (never the score). Color Dance (`color-dance.html`): `start` (Turn on sound or Dance), `stop` (Cancel or Stop), `pick_color`, `pick_blue`, `palette`, `own_song` (never the file name). Litsteel (`litsteel.html`): `move_light`, `pick_theme`, `play_motion`. SNBN (`snbn-live.html`): `start`, `start_muted`, `sound_on`, `pause`, `resume`, `camera`, `open_product`, `add_to_cart` (never which product). Edition maker (on Litsteel's page, `edition-maker`): `name`, `count`, `price`, `preset`, `auction` (never what was typed). Kinedic Bloom: none (the “Shaky hands?” button was removed 2026-11-11). Nothing Bloom notices about a visitor is ever sent (Use Policy) |
 
 Registered custom dimensions (Bonnie to confirm in GA): `part`, `control`, `section`, `project`, `group`,
 `video`, `percent`, `song_title`, `demo`, `action`, `last_section`, `from`.
@@ -213,7 +213,7 @@ as a bug, not a polish note.
   use `aria-pressed`, key changes from the buttons and both race results are
   announced, and its text passes contrast at 12px or larger (axe clean,
   2026-11-11).
-- **Contrast:** the Harelight palette (`--lw-*` in `src/tokens/tokens.css`) is
+- **Contrast:** the Litsteel palette (`--lw-*` in `src/tokens/tokens.css`) is
   checked on the ground #06090f: muted #94a3b8 is 7.8:1, amber #f59e0b 9.3:1.
 - **Lights** (`src/components/Lights`, 2026-12-29). **The flicker is locked:** Bonnie
   approved it as is, so don't change its look or timing. the lamp under the finger is
@@ -267,21 +267,23 @@ as a bug, not a polish note.
   end that stays) and splashes into a puddle on each, then comes back in full
   color. No splash under reduced motion.
 
-- **Harelight** was called Lightwire until 2026-12-29 (another website theme already sells
-  under that name). Old links still work: `#lightwire` and `/demos/lightwire.html`. Bonnie's
-  picture folder keeps its old name, and so do the `--lw-` tokens. **Jagged Rabbit is not
-  part of Harelight**: the rabbit is the site's mark; never put it on the theme or sell it with it.
-- **Harelight demo** (`public/demos/harelight.html`, 2026-12-29): a light the
+- **Litsteel** was called Lightwire until 2026-12-29 (another website theme already sells
+  under that name), and Harelight for a few minutes that day. Old links still work:
+  `#lightwire`, `#harelight` and both old demo pages. Bonnie's picture folder keeps its old
+  name, and so do the `--lw-` tokens. **No animals in its name** (Bonnie's rule), and
+  **Jagged Rabbit is not part of Litsteel**: the rabbit is the site's mark; never put it on
+  the theme or sell it with it.
+- **Litsteel demo** (`public/demos/litsteel.html`, 2026-12-29): a light the
   visitor moves by touch, mouse or two labeled sliders, so dragging is never the
   only way; the headline is real text and its shadows are hidden copies. Four
   lights (Amber, Cyan, Ember, Daylight) are the same page with different values
   for the same few CSS names. Axe clean in all four. The light moves in once on
   arrival, never again by itself; under reduced motion it starts in place and
   only follows a tap or the sliders. The demo never names a price. The
-  project page shows the planned numbered editions (`editions` in `projects.ts`, also used by bareMETAL for its Core and Singular Editions, headed by Bonnie's tagline, with real store prices that must match otherly.shop. Harelight's are
+  project page shows the planned numbered editions (`editions` in `projects.ts`, also used by bareMETAL for its Core and Singular Editions, headed by Bonnie's tagline, with real store prices that must match otherly.shop. Litsteel's are
   one of one, 10, 50) and says nothing is on sale yet: keep both until Bonnie
   says it's open. SNBN is priced differently, so no prices for it (Bonnie, 2026-12-29).
-- **Edition maker** (`src/components/EditionMaker`, on Harelight's page, 2026-12-29): headed by Bonnie's tagline for pricing, "Fair by design." Visitors make up their own edition. A labeled text field, slider and price field, three presets, and a certificate whose edition line is a polite status; its blocks are decorative. Nothing typed is saved or sent. **Take it to auction** runs a pretend sale for about nine seconds (it says it's pretend). Bonnie's rule: the first person puts down 10% to open it, and everyone who joins puts down 10% of their own bid, so deposits cascade; only the winner's is kept, toward the price: the calls are announced, not each bid, the same button skips to the end, and under reduced motion it goes straight to sold. No sound. Once sold, it invites people to Bonnie's private deals room (not open yet): the link is LinkedIn until the room has its own sign-up page.
+- **Edition maker** (`src/components/EditionMaker`, on Litsteel's page, 2026-12-29): headed by Bonnie's tagline for pricing, "Fair by design." Visitors make up their own edition. A labeled text field, slider and price field, three presets, and a certificate whose edition line is a polite status; its blocks are decorative. Nothing typed is saved or sent. **Take it to auction** runs a pretend sale for about nine seconds (it says it's pretend). Bonnie's rule: the first person puts down 10% to open it, and everyone who joins puts down 10% of their own bid, so deposits cascade; only the winner's is kept, toward the price: the calls are announced, not each bid, the same button skips to the end, and under reduced motion it goes straight to sold. No sound. Once sold, it invites people to Bonnie's private deals room (not open yet): the link is LinkedIn until the room has its own sign-up page.
 - **SNBN's book** (`companion` in `projects.ts`): only the title, cover and a
   line about it. Doctore Yeo and the book are what started SNBN; it's unfinished and
   Bonnie has no plans to publish it, so never say it's coming. Never quote the manuscript.

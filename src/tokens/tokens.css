@@ -1,10 +1,10 @@
 /**
- * RMK design tokens — Harelight: void ground, amber core, cyan edge, 0px / 1px
+ * RMK design tokens — Litsteel: void ground, amber core, cyan edge, 0px / 1px
  * CSS custom properties are the single source of truth.
  * Components read these; TS mirrors them for programmatic color picks.
  */
 :root {
-  /* --- Harelight palette and motion (the style guide's own names).
+  /* --- Litsteel palette and motion (the style guide's own names).
      Everything below maps the site's names onto these. --- */
   --lw-void: #020408;
   --lw-canvas: #06090f;
@@ -28,7 +28,7 @@
   --rmk-paper: #ffffff06;
   --rmk-ground-deep: #ffffff05;
 
-  /* --- Ink: Harelight has two, text and muted (muted is 7.7:1) --- */
+  /* --- Ink: Litsteel has two, text and muted (muted is 7.7:1) --- */
   --rmk-ink: var(--lw-text);
   --rmk-ink-2: var(--lw-text);
   --rmk-ink-muted: var(--lw-text-muted);

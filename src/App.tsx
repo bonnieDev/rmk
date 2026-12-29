@@ -1,5 +1,4 @@
-import { useCallback, useEffect, useMemo, useRef, useState, type RefObject } from 'react'
-import { GenerativeRMKLogo } from './components/GenerativeRMKLogo'
+import { useCallback, useEffect, useMemo, useRef, useState } from 'react'
 import { Floor, useFloor, type FloorSheet } from './components/Floor'
 import { ProjectSheet } from './components/ProjectSheet'
 import { MastMark, SheetMast } from './components/SheetMast'
@@ -123,27 +122,6 @@ export default function App() {
   )
 }
 
-/**
- * The masthead's small mark stays out of the way while the page's own is on
- * screen, and docks into the bar once that one scrolls off.
- */
-function useDock(ref: RefObject<HTMLDivElement | null>) {
-  const [docked, setDocked] = useState(false)
-  useEffect(() => {
-    const el = ref.current
-    const root = el?.closest<HTMLElement>('.sheet__scroll') ?? null
-    if (!el) return undefined
-    const io = new IntersectionObserver(([e]) => setDocked(!e.isIntersecting), {
-      root,
-      // the bar covers the top 56px
-      rootMargin: '-56px 0px 0px 0px',
-    })
-    io.observe(el)
-    return () => io.disconnect()
-  }, [ref])
-  return docked
-}
-
 /* =========================================================
    HOME — looks like an ordinary site. Nothing gives the floor away.
    ========================================================= */
@@ -155,9 +133,8 @@ function HomeSheet({ live }: { live: boolean }) {
   const [openId, setOpenId] = useState<string | null>(null)
   if (!live && openId) setOpenId(null)
   const pace = hovered ? 'hover' : 'slow'
-  const heroMarkRef = useRef<HTMLDivElement>(null)
-  useSheetLights(heroMarkRef, live)
-  const docked = useDock(heroMarkRef)
+  const leadRef = useRef<HTMLDivElement>(null)
+  useSheetLights(leadRef, live)
   const liveCount = projects.filter((p) => p.status.live).length
 
   const scrollTo = (id: string) => {
@@ -176,10 +153,10 @@ function HomeSheet({ live }: { live: boolean }) {
           // Home is the top of the site: the mark takes you to the top of the page
           <button
             type="button"
-            className={`masthead__back masthead__back--dock${docked ? ' is-docked' : ''}`}
+            className="masthead__back"
             onClick={() => scrollTo('top')}
           >
-            <MastMark live={live} />
+            <MastMark live={live} pace={pace} />
             <span className="masthead__word">rmk.systems</span>
             <span className="visually-hidden">, back to top</span>
           </button>
@@ -209,10 +186,7 @@ function HomeSheet({ live }: { live: boolean }) {
       />
 
       <section className="hero" aria-labelledby="hero-title">
-        <div className="hero__lead">
-          <div ref={heroMarkRef} className="hero__mark">
-            <GenerativeRMKLogo seed="rmk" pace={pace} paused={!live} hideTicker className="rmk-logo--heavy" />
-          </div>
+        <div ref={leadRef} className="hero__lead">
           <h1 className="pov" id="hero-title" tabIndex={-1}>
             Visual designer, <em>systems builder.</em>
           </h1>
@@ -291,20 +265,14 @@ function HomeSheet({ live }: { live: boolean }) {
 
 function AboutSheet({ live }: { live: boolean }) {
   const { go, overview } = useFloor()
-  const markRef = useRef<HTMLDivElement>(null)
-  useSheetLights(markRef, live)
-  const docked = useDock(markRef)
+  const topRef = useRef<HTMLHeadingElement>(null)
+  useSheetLights(topRef, live)
   return (
     <>
-      <SheetMast meta="About · Record" live={live} docked={docked} />
+      <SheetMast meta="About · Record" live={live} />
 
       <section id="about" className="about" aria-labelledby="about-title">
-        <div className="hero__lead">
-          <div ref={markRef} className="hero__mark">
-            <GenerativeRMKLogo seed="rmk" paused={!live} hideTicker className="rmk-logo--heavy" />
-          </div>
-        </div>
-        <h1 className="psheet__title about__title" id="about-title" tabIndex={-1}>
+        <h1 ref={topRef} className="psheet__title about__title" id="about-title" tabIndex={-1}>
           <span className="psheet__name">Bonnie Caroline Remeika</span>
           <span className="visually-hidden">: </span>
           <span className="psheet__what">I make things that didn’t exist until I wanted them to.</span>

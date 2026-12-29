@@ -56,30 +56,6 @@
   --rmk-mark-compact-max: 86px;
 }
 
-/* On Home and About the big mark is the logo; the small one waits off to the side
-   and slides into the bar once the big one has scrolled away. */
-.masthead__back--dock .masthead__mark {
-  width: 0;
-  margin-right: -12px;
-  opacity: 0;
-  transition:
-    width 0.35s var(--lw-ease),
-    margin-right 0.35s var(--lw-ease),
-    opacity 0.35s;
-}
-
-.masthead__back--dock.is-docked .masthead__mark {
-  width: 86px;
-  margin-right: 0;
-  opacity: 1;
-}
-
-@media (prefers-reduced-motion: reduce) {
-  .masthead__back--dock .masthead__mark {
-    transition: none;
-  }
-}
-
 /* small, so a thicker stroke keeps it chunky */
 .masthead__mark .rmk-mark__svg :is(rect, circle, path) {
   stroke-width: 2.6;
@@ -158,14 +134,9 @@
     display: none;
   }
 
-  .masthead__mark,
-  .masthead__back--dock.is-docked .masthead__mark {
+  .masthead__mark {
     width: 66px;
     --rmk-mark-compact-max: 66px;
-  }
-
-  .masthead__back--dock .masthead__mark {
-    width: 0;
   }
 
   /* on a phone the destination can wait; "Back" can't */

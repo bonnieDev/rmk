@@ -347,16 +347,19 @@ function AboutSheet({ live }: { live: boolean }) {
               terrifying when I was young. I did it anyway, and I never stopped.
             </p>
             <p>So talk straight with me. If some tiny thing seems off, say it. I won’t be offended. I want to know.</p>
+            <p>
+              And send me your specs. I’ll do anything I can to make it work inside them: the geometry, the physics,
+              whatever the rules of that world are.
+            </p>
           </div>
           <div className="prose">
             <p>
-              I’ll do the same for you. I’ll tell you when it’s not right, even if I can’t say why yet. We’ll find out
+              I’ll talk straight with you, too. I’ll tell you when it’s not right, even if I can’t say why yet. We’ll find out
               why together. When something is right, I’ll say so, and then nobody touches it.
             </p>
             <p>
-              I start with a spec, not a feeling, and I build everything around it. You’ll know what we’re making before
-              we begin. It may come with a folder of pictures, an old TV show, or the way a holographic sticker
-              catches the light, so you can see what I see.
+              I start with your spec, not a feeling. Then I’ll show you what I see. It might be a folder of pictures, an old TV show, or the way a
+              holographic sticker catches the light.
             </p>
             <p>
               I’ll ask to see it early. I think by looking, and I’d rather react to something real than talk about

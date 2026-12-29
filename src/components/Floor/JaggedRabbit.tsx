@@ -12,7 +12,7 @@ interface Props {
 }
 
 /**
- * Lightwire's idle screen. Only where there is a choice to make (Home and the
+ * The idle screen. Only where there is a choice to make (Home and the
  * floor), never on a page someone may be reading, or over an open description. Any input clears it, and that input
  * does nothing else, so nobody opens a sheet they couldn't see.
  */

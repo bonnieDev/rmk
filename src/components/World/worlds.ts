@@ -198,7 +198,7 @@ vec3 scene(vec2 p){ vec2 v=p-R*.5; float r=length(v), a=atan(v.y,v.x); float m=l
   float lb=mr*.15; c=mix(c,vec3(.012,.018,.03)+A*exp(-abs(r-lb)*.25)*.8,smoothstep(lb+1.,lb-1.,r)); return c+C*exp(-abs(v.y)/2.5)*exp(-abs(v.x)/(R.x*.3))*.35; }
 vec4 over(vec2 p){ return vec4(0.); }`,
 
-  /** Lightwire: a hot wire strung around the frame, on rough concrete (the amber tube, Kinematic Shadows) */
+  /** Harelight: a hot wire strung around the frame, on rough concrete (the amber tube, Kinematic Shadows) */
   filament: `
 vec3 scene(vec2 p){ vec4 h=uHole.z>0.?uHole:vec4(R*.14,R*.72); vec2 c=h.xy+h.zw*.5; float rim=max(6.,min(h.x,h.y)*.5);
   float d=abs(box(p,c,h.zw*.5+rim)+1.6*sin((p.x+p.y)*.09)); vec2 l=vec2(R.x*(.5+.9*T.y+.35*T.x),R.y*(.12+.3*abs(T.y)));

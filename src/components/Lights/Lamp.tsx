@@ -7,7 +7,7 @@ const REST_MS = 2500
 const FOLLOW = 0.2
 
 /**
- * Lightwire: a pool of amber light that follows a finger or the mouse over a
+ * Harelight: a pool of amber light that follows a finger or the mouse over a
  * sheet. Decorative: it takes no input, and there is none under reduced motion.
  */
 export function Lamp() {

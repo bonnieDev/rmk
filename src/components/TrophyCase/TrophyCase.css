@@ -18,17 +18,46 @@
 .case {
   /* how much foil shows around the picture */
   --rim: clamp(12px, 1.9vw, 26px);
+  /* foil left showing under the glass plate; a longer plate laps the picture */
+  --plate: 54px;
   position: relative;
   display: flex;
   flex-direction: column;
   width: 100%;
   height: 100%;
   border: 1px solid;
-  border-image: linear-gradient(128deg, #ffd699, var(--lw-amber) 16%, rgba(245, 158, 11, 0.3) 46%, var(--lw-cyan) 82%, #b8ecff) 1;
+  /* at rest the glass only catches cool light; amber means it's live */
+  border-image: linear-gradient(128deg, #b8ecff, rgba(56, 189, 248, 0.45) 18%, rgba(255, 255, 255, 0.14) 48%, rgba(56, 189, 248, 0.55) 86%, #b8ecff) 1;
   background: var(--lw-void);
+  box-shadow: 0 22px 44px -18px #000;
+}
+
+/* Touched, focused or open: the edge lights up. The glass itself never
+   grows or moves. */
+.case::after {
+  content: '';
+  position: absolute;
+  z-index: 3;
+  inset: -1px;
+  border: 1px solid var(--lw-amber);
   box-shadow:
-    0 22px 44px -18px #000,
-    0 0 26px -6px rgba(245, 158, 11, 0.3);
+    0 0 30px -4px rgba(245, 158, 11, 0.6),
+    inset 0 0 22px -6px rgba(245, 158, 11, 0.5);
+  opacity: 0;
+  transition: opacity var(--lw-t-snap) var(--lw-ease);
+  pointer-events: none;
+}
+
+.case.is-open::after,
+.case:active::after,
+.case:focus-within:has(:focus-visible)::after {
+  opacity: 1;
+}
+
+@media (hover: hover) {
+  .case:hover::after {
+    opacity: 1;
+  }
 }
 
 .case__open {
@@ -53,7 +82,7 @@
   max-height: 100%;
   overflow: auto;
   padding: 16px 14px 14px;
-  border-top: 1px solid var(--lw-amber);
+  border-top: 1px solid var(--lw-cyan);
   background: linear-gradient(180deg, #0f1520, var(--lw-void));
   box-shadow: 0 -10px 30px rgba(2, 4, 8, 0.7);
   animation: case-card 260ms var(--lw-ease);
@@ -107,7 +136,7 @@
   position: relative;
   flex: 1;
   display: block;
-  padding: var(--rim);
+  padding: var(--rim) var(--rim) calc(var(--rim) + var(--plate));
   /* shows where there's no WebGL */
   background: linear-gradient(120deg, #1a2230, #3c4658 40%, #1a2230 60%, #2c3546);
 }
@@ -161,15 +190,42 @@
 }
 
 .case__plate {
+  position: absolute;
+  inset: auto 0 0;
   display: flex;
   flex-wrap: wrap;
   align-items: baseline;
   justify-content: space-between;
   gap: 4px 20px;
   padding: 12px 14px 13px;
-  border-top: 1px solid var(--lw-border);
+  border-top: 1px solid var(--lw-cyan);
   background: linear-gradient(180deg, #0f1520, var(--lw-void));
 }
+
+/* Frosted glass, on the sheet you're reading only: from above there are
+   seventeen sheets on screen, and blurring them all would drag. The backdrop
+   is darkened as well as blurred, so text passes on any picture. */
+@supports (backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px)) {
+  .sheet.is-focus .case__plate,
+  .sheet.is-focus .case__card {
+    border-top-color: transparent;
+    background:
+      /* the line of light along the top edge */
+      linear-gradient(90deg, rgba(56, 189, 248, 0.35), #d5f4ff 22%, var(--lw-cyan) 60%, rgba(56, 189, 248, 0.25)) 0 0 / 100% 1px no-repeat border-box,
+      linear-gradient(180deg, rgba(184, 236, 255, 0.1), transparent 45%),
+      rgba(12, 18, 28, 0.58);
+    -webkit-backdrop-filter: blur(14px) saturate(1.7) brightness(0.5);
+    backdrop-filter: blur(14px) saturate(1.7) brightness(0.5);
+  }
+
+  .sheet.is-focus .case__card {
+    background-color: rgba(12, 18, 28, 0.72);
+  }
+}
+
+/* room under narrow cases, where the plate wraps */
+.shelves__cell--3 .case { --plate: 76px; }
+.shelves__cell--2 .case { --plate: 112px; }
 
 .case__name {
   margin: 0;
@@ -182,7 +238,7 @@
 .case__what {
   font-size: 14px;
   line-height: 1.35;
-  color: var(--rmk-ink-muted);
+  color: #d3dce7;
 }
 
 .case:hover .case__name,
@@ -200,6 +256,11 @@
 }
 
 @media (max-width: 620px) {
+  .case,
+  .shelves__cell .case {
+    --plate: 76px;
+  }
+
   .shelves__cell--4,
   .shelves__cell--3,
   .shelves__cell--2 {

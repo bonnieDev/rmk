@@ -305,7 +305,7 @@ function AboutSheet({ live }: { live: boolean }) {
               </div>
               <div>
                 <dt>Depth</dt>
-                <dd>Art direction · Brand · Motion · Audio · Generative AI · Front-end</dd>
+                <dd>Art direction · Brand · Motion · Audio · Generative AI · Front-end · Agile</dd>
               </div>
             </dl>
           </div>
@@ -363,6 +363,11 @@ function AboutSheet({ live }: { live: boolean }) {
             <p>
               I’ll ask to see it early. I think by looking, and I’d rather react to something real than talk about
               something perfect.
+            </p>
+            <p>
+              I was here for waterfall. When everyone started asking “are you waterfall or agile?”, I thought it was a
+              silly question. Then I was properly trained in agile, working with a team of great engineers, and it won
+              me over. It’s how I like to work: make a piece, show it, fix it, go again.
             </p>
             <p>I care about details most people will never notice. I put them there for the ones who will.</p>
             <p>I won’t hand you an idea and disappear. I design and I build, so I know what I’m asking for.</p>

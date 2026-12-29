@@ -305,7 +305,7 @@ function AboutSheet({ live }: { live: boolean }) {
               </div>
               <div>
                 <dt>Depth</dt>
-                <dd>Art direction · Brand · Motion · Audio · Generative AI · Front-end · Agile</dd>
+                <dd>Art direction · Brand · Motion · Audio · Generative AI · Front-end · Agile · Root cause analysis</dd>
               </div>
             </dl>
           </div>
@@ -317,7 +317,7 @@ function AboutSheet({ live }: { live: boolean }) {
             </p>
             <p>
               I started in print and darkrooms. Then the web showed up, and nobody was teaching it yet, so I taught
-              myself. I’ve spent 30 years like that: predict what’s coming next, put all my focus on it, and learn the
+              myself. I built my first website on Angelfire. I’ve spent 30 years like that: predict what’s coming next, put all my focus on it, and learn the
               rest on the way down.
             </p>
             <p>
@@ -368,6 +368,11 @@ function AboutSheet({ live }: { live: boolean }) {
               I was here for waterfall. When everyone started asking “are you waterfall or agile?”, I thought it was a
               silly question. Then I was properly trained in agile, working with a team of great engineers, and it won
               me over. It’s how I like to work: make a piece, show it, fix it, go again.
+            </p>
+            <p>
+              When something breaks, I ask why. Then I ask why again. I’m all about the five whys, and I’ve had a lot
+              of training in root cause analysis, so I fix the cause and not just the symptom. When something is new, I
+              go back to first principles: what do we know is true, and what can we build from there?
             </p>
             <p>I care about details most people will never notice. I put them there for the ones who will.</p>
             <p>I won’t hand you an idea and disappear. I design and I build, so I know what I’m asking for.</p>

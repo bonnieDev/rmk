@@ -16,6 +16,13 @@ toggle. A still can also be a `clip` (a silent mp4 hosted here, with a pause
 control; bareMETAL's customizer). bareMETAL pictures: check every equation
 against the real plate before publishing (AI renders garble them).
 
+**The plain version** (`src/content/plain.ts`, 2026-12-29): the build writes the site as
+plain HTML into `index.html`, for AI tools, search engines and anyone without JavaScript.
+The project list comes from `projects.ts` by itself; the short intro and About lines are
+in that file, so change them when Home or About changes. It uses the same person ID as
+**Cirkitree** (cirkitree.xyz, repo `bonnieDev/CIRKITREE.XYZ`), Bonnie's own wiki-style index
+for search results. The words-to-keep-off rules apply here too.
+
 ## Active feature: floor camera
 Read docs/FLOOR-CAMERA.md before touching the homepage, project pages, routing, or global styles.
 Keep its Decision log current (see "Staying in the loop").

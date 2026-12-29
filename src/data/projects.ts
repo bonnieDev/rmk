@@ -29,6 +29,12 @@ export interface ProjectStill {
    * `src` is then its thumbnail, and `alt` names the video.
    */
   video?: string
+  /**
+   * Optional silent clip hosted here (mp4). It loops by itself with the
+   * browser's own pause control; under reduced motion it waits for Play.
+   * `src` is its first picture, and `alt` says what happens in it.
+   */
+  clip?: string
 }
 
 export interface ProjectStatus {
@@ -52,6 +58,8 @@ export interface Project {
   group: ProjectGroup
   title: string
   titleEm?: string
+  /** The name is written in its own capitals (bareMETAL): the site's all-caps leave it alone */
+  keepCase?: boolean
   /** Catalog classification, e.g. ORIGINAL IP — rendered as `01 / ORIGINAL IP` */
   category: string
   /** What it is, in plain words. Shown big, with the name small above it */
@@ -146,6 +154,58 @@ export const projects: Project[] = [
     ],
     links: [{ href: 'https://www.ghostcrown.co/', label: 'Visit ghostcrown.co' }],
     logoPalette: { ink: BASE, accents: [MARK.cyan, MARK.blue, MARK.pale] },
+  },
+  {
+    id: 'bare-metal',
+    group: 'interfaces',
+    title: 'bareMETAL',
+    keepCase: true,
+    category: 'GENERATIVE DESIGN',
+    what: 'Real equations you can shape and wear',
+    tagline:
+      'Physics and math, drawn by code. Move a slider and the equation redraws itself; lock it, and that shape is yours alone.',
+    role: 'Concept · Art direction · Generative design · Interaction design · Front-end · Built with Gemini and Claude Code',
+    pipeline: ['JavaScript math engines', 'Print-ready SVG', 'SHA-256 edition IDs', 'Shopify OS 2.0 theme'],
+    status: { label: 'An Otherly collection', accent: 'yellow' },
+    year: '2026',
+    brief: {
+      problem:
+        'Most science shirts are jokes or decoration. I wanted plates an engineer or a physicist would wear because the math is right, and a way for anyone to make one that nobody else has.',
+      pipeline:
+        'Each plate sets a real equation beside the shape it describes: the Lorenz attractor, quantum states, Fourier series, entanglement, the Game of Life. Every one runs on its own JavaScript engine over a shared core, and draws print-ready vector art in the browser as the sliders move. In a Singular Edition the settings are hashed into an ID such as EIG-85B99E4C: the same settings always give the same ID, so two different editions can’t share one. The engines hold line weights and colors to what a press can print. It all sits in the Otherly theme, built to WCAG 2.2 AA.',
+      milestone:
+        'The first wave is MONAD, EIGENSTATE and ATTRACTOR, on apparel, posters and everyday objects.',
+    },
+    stills: [
+      {
+        src: '/projects/bare-metal/customizer.jpg',
+        clip: '/projects/bare-metal/customizer.mp4',
+        caption: 'Define your state',
+        alt: 'Silent screen recording of the Singular Edition page. The EIGENSTATE plate changes color, then its wireframe cube turns and rebuilds with each press of Randomize and each slider, and the equation and configuration ID under it change to match.',
+      },
+      {
+        src: '/projects/bare-metal/plates.jpg',
+        caption: 'Eight of the plates',
+        alt: 'Eight poster plates in navy, black, pink, olive and white: MONAD, EIGENSTATE, ATTRACTOR, GENERATED, SIMULATED, DECOMPOSED, NON-LOCAL and FOURIER, each a fine line drawing with its equation beside it.',
+      },
+      {
+        src: '/projects/bare-metal/attractor.jpg',
+        caption: 'ATTRACTOR',
+        alt: 'The ATTRACTOR plate: the two looping wings of the Lorenz attractor in chalk white on near-black, with its three equations in the lower left corner.',
+      },
+      {
+        src: '/projects/bare-metal/monad-steel.jpg',
+        caption: 'MONAD, pictured in steel',
+        alt: 'The MONAD plate engraved in a slab of heat-stained brushed steel against a concrete wall: a cube inside a six-pointed star, with the monad laws in the corners.',
+      },
+      {
+        src: '/projects/bare-metal/loft.jpg',
+        caption: 'The equation is universal',
+        alt: 'An industrial loft with windows of amber, green and blue glass, each pane etched with a geometric figure. Their colored light falls across the floor and a steel wall that reads Otherly bareMETAL, The equation is universal.',
+      },
+    ],
+    links: [{ href: 'https://otherly.shop/', label: 'Visit otherly.shop' }],
+    logoPalette: { ink: BASE, accents: [MARK.pale, MARK.cyan, MARK.copper] },
   },
   {
     id: 'lil-swaps',

@@ -28,6 +28,7 @@ export const lead: CaseSpec = {
 
 export const cases: CaseSpec[] = [
   // complex interfaces
+  { id: 'bare-metal', size: 6, world: 'loft', src: '/projects/bare-metal/monad-steel.jpg', focus: '50% 42%' },
   { id: 'lil-swaps', size: 3, world: 'canopy', src: '/projects/lil-swaps/lil-swaps-ui-vision.jpg' },
   { id: 'otherly', size: 3, world: 'scan', src: '/projects/skull-and-beau/ghoul-arrives.jpg', focus: '55% 50%' },
   { id: 'camel-symbolic-airlock', size: 6, world: 'forge', src: '/projects/camel-symbolic-airlock/logo.jpg' },

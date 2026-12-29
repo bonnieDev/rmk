@@ -51,6 +51,21 @@ export function ProjectMedia({ project }: { project: Project }) {
       ) : still?.video ? (
         // key: switching between gallery videos loads the new one fresh
         <StreamVideo key={still.video} src={still.video} title={`${fullTitle} — ${still.alt}`} sound />
+      ) : still?.clip ? (
+        // silent and looping, with the browser's own pause control (WCAG 2.2.2)
+        <video
+          key={still.clip}
+          className="entry__cover entry__cover--still"
+          src={still.clip}
+          poster={still.src}
+          aria-label={still.alt}
+          autoPlay={!window.matchMedia('(prefers-reduced-motion: reduce)').matches}
+          muted
+          loop
+          playsInline
+          controls
+          preload="metadata"
+        />
       ) : still ? (
         <img className="entry__cover entry__cover--still" src={still.src} alt={still.alt} decoding="async" />
       ) : project.cover ? (
@@ -69,7 +84,7 @@ export function ProjectMedia({ project }: { project: Project }) {
               type="button"
               className="entry__still-thumb"
               aria-pressed={i === stillIndex}
-              aria-label={`Show ${s.video ? 'video' : 'still'} ${i + 1}: ${s.caption}`}
+              aria-label={`Show ${s.video || s.clip ? 'video' : 'still'} ${i + 1}: ${s.caption}`}
               onClick={() => setStillIndex(i)}
             >
               <img src={s.src} alt="" loading="lazy" decoding="async" />

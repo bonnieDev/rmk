@@ -82,7 +82,7 @@ vec3 blocks(vec2 p){ float row=floor(p.y/7.); float big=floor(p.y/28.); float w=
 vec3 scene(vec2 p){ float b=bar(p); float pap=.03+.02*h1(floor(p)); vec3 k=blocks(p); return vec3(pap)*(1.+b*4.)+k*(.13+1.7*b)+vec3(.8,.95,1.)*exp(-abs(p.x/R.x-.5-T.y*1.25-T.x*.5)*R.x*.35)*.8; }
 vec4 over(vec2 p){ float x=p.x-R.x*(.5+T.y*1.25+T.x*.5); float b=bar(p); vec3 f=vec3(exp(-abs(x+5.)*.22),exp(-abs(x)*.22),exp(-abs(x-5.)*.22)); return vec4(f*.42+vec3(.7,.85,1.)*b*.07, .42*(1.-b)); }`,
 
-  /** CaMeL Symbolic Airlock: a furnace burning behind steel plates (bareMETAL) */
+  /** CaMeL Symbolic Airlock: a furnace burning behind steel plates (the bareMETAL picture in the Lightwire folder) */
   forge: `
 vec2 core(){ return R*vec2(.5+T.x*.4+T.y*.9,.5+T.y*.5); }
 float heat(vec2 p){ vec2 v=(p-core())/R; return exp(-dot(v,v)*5.); }
@@ -93,6 +93,18 @@ vec3 scene(vec2 p){ float row=floor(p.y/74.); vec2 sz=vec2(118.,74.); vec2 q=vec
   float riv=smoothstep(3.8,2.9,length(e-vec2(20.,11.))); a+=riv*vec3(.12); a*=.65+h*.8; a+=vec3(1.,.4,.08)*(exp(-max(d,0.)*.3)*1.1+exp(-max(d,0.)*.07)*.3)*h;
   vec3 fire=mix(vec3(.5,.06,.0),vec3(3.6,1.7,.45),h); return mix(a,fire*(.2+h*1.3)*(.55+.9*fbm(p*.09+T*6.)),smoothstep(.4,-.5,d))+vec3(1.,.55,.15)*sparks(p)*1.4*(.25+h); }
 vec4 over(vec2 p){ vec2 q=min(p-uHole.xy,uHole.xy+uHole.zw-p); float e=exp(-min(q.x,q.y)*.04); return vec4(vec3(1.,.42,.08)*(e*heat(p)*.75)+vec3(1.,.6,.2)*sparks(p)*.75, .12); }`,
+
+  /** bareMETAL: sun through a loft's windows, an equation etched in every pane (her loft picture) */
+  loft: `
+vec3 tint(vec2 id){ float h=h1(id+3.); return h<.34?vec3(1.,.5,.1):h<.58?vec3(.2,.42,.95):h<.78?vec3(.16,.62,.36):vec3(.82,.78,.74); }
+// one row of panes fills each rim, the rest share the space between: index, 0-1 across, size
+vec3 ax(float p, float a, float b, float L){ if(p<a) return vec3(0.,p/a,a); if(p>b) return vec3(99.,(p-b)/(L-b),L-b); float n=max(floor((b-a)/(a*1.15)+.5),1.), s=(b-a)/n, k=floor((p-a)/s); return vec3(k+1.,(p-a)/s-k,s); }
+float etch(vec2 q, float w, float h){ float r=length(q), a=atan(q.y,q.x), n=5.+floor(h*4.), s=6.2832/n; float d=min(abs(r-.33),abs(r-(.12+.1*h1(vec2(h,2.))))); float aa=mod(a,s)-s*.5; d=min(d,max(abs(r*sin(mod(a+s*.5,s)-s*.5)),r-.38)); d=min(d,abs(r*cos(aa)-.33*cos(s*.5)*(.72+.2*h))); if(h>.72) d=min(d,max(abs(q.y-.13*sin(q.x*26.)),abs(q.x)-.33)); return smoothstep(w,w*.35,d)+smoothstep(.05,.03,r); }
+vec3 scene(vec2 p){ vec4 f=uHole.z>0.?vec4(uHole.xy,uHole.xy+uHole.zw):vec4(56.,56.,R-56.); vec3 x=ax(p.x,f.x,f.z,R.x), y=ax(p.y,f.y,f.w,R.y); vec2 id=vec2(x.x,y.x), sz=vec2(x.z,y.z), q=vec2(x.y,y.y); vec2 e=min(q,1.-q)*sz; float d=min(e.x,e.y);
+  float sun=exp(-pow(length((p-R*vec2(.24+T.y*1.3+T.x*.5,.1))/R)*1.25,2.)); vec3 t=tint(id); float s=min(sz.x,sz.y); float dirt=.55+.8*fbm(p*.045+id*5.);
+  vec3 g=t*dirt*(.16+1.15*sun)+vec3(1.,.8,.55)*pow(sun,4.)*.4*dirt; g+=vec3(1.,.96,.88)*etch((q-.5)*sz/s,1.5/s,h1(id+8.))*(.16+.9*sun);
+  vec3 bar=vec3(.03,.028,.026)*(.6+fbm(p*.2))+vec3(1.,.7,.4)*smoothstep(1.,.0,abs(d-2.6))*.3*sun; return mix(bar,g,smoothstep(2.4,3.6,d)); }
+vec4 over(vec2 p){ vec2 q=p-uHole.xy; float h=uHole.w; vec2 g=vec2((q.x-q.y*.62)/h+T.y*1.5+T.x*.5,(q.y+q.x*.16)/h+T.y*.5)*vec2(4.6,3.1); vec2 id=floor(g), e=min(fract(g),1.-fract(g)); float pane=smoothstep(.02,.13,e.x)*smoothstep(.02,.13,e.y); float u=(q.x-q.y*.62)/uHole.z-.34-T.y*.9-T.x*.3; float band=exp(-u*u*11.); float dust=.8+.4*fbm(p*.02); return vec4(tint(id+20.)*pane*band*dust*.36+vec3(1.,.6,.25)*band*.035,.16*(1.-band*pane)); }`,
 
   /** Kinedic Bloom: a flower of lit gold wire, opening toward you (Ghost Crown) */
   crown: `

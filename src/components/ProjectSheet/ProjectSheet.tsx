@@ -53,7 +53,7 @@ export function ProjectSheet({ project, num, next, live }: ProjectSheetProps) {
         </p>
         <h1 className="psheet__title" id={titleId} tabIndex={-1}>
           <span className="psheet__name">
-            {project.title}
+            <span className={project.keepCase ? 'keep-case' : undefined}>{project.title}</span>
             {project.titleEm ? (
               <>
                 {' '}

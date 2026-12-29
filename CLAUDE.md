@@ -12,7 +12,9 @@ an entry in `projects.ts` and a spot in `floor.ts`, and a case in `src/content/c
 there. Bonnie's working files go in `caps/<project>/` (git-ignored) or the
 project's own folder; design briefs and references go in `docs/`. A project's `stills` can include videos (`video`: a Stream iframe
 src, with `src` as its thumbnail); they play in the gallery with a sound
-toggle.
+toggle. A still can also be a `clip` (a silent mp4 hosted here, with a pause
+control; bareMETAL's customizer). bareMETAL pictures: check every equation
+against the real plate before publishing (AI renders garble them).
 
 ## Active feature: floor camera
 Read docs/FLOOR-CAMERA.md before touching the homepage, project pages, routing, or global styles.

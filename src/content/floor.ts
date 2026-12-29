@@ -40,6 +40,7 @@ export const floor = {
 
     { id: 'color-dance', col: 0, row: 3, rotation: -1.4 },
     { id: 'tech-literacy-translated', col: 1, row: 3, rotation: 1.3 },
+    { id: 'bare-metal', col: 2, row: 3, rotation: 0.8 },
     // one column over, so the book's long label has open floor beside it
     { id: 'kinedic-drop', col: 3, row: 3, rotation: -1.9 },
     // right edge again, so its long label has open floor beside it

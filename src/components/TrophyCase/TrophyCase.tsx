@@ -72,7 +72,7 @@ export function Case({ spec, live, openId, onOpen, onPick, onHover, eager = fals
           <World world={spec.world} seed={i + 1} hole={spec.src ? '.case__bay' : undefined} gloss live={live} />
         </span>
         <span className="case__plate">
-          <span className="case__name">
+          <span className={`case__name${p.keepCase ? ' keep-case' : ''}`}>
             {fullTitleOf(p)}
           </span>
           <span className="visually-hidden">: </span>
@@ -81,7 +81,7 @@ export function Case({ spec, live, openId, onOpen, onPick, onHover, eager = fals
       </button>
       {open && (
         <div className="case__card" id={panelId}>
-          <p className="case__name" aria-hidden="true">
+          <p className={`case__name${p.keepCase ? ' keep-case' : ''}`} aria-hidden="true">
             {fullTitleOf(p)}
           </p>
           <p className="case__text">{p.tagline}</p>

@@ -570,3 +570,8 @@
     max-width: 220px;
   }
 }
+
+/* A name with its own capitals, like bareMETAL */
+.keep-case.keep-case {
+  text-transform: none;
+}

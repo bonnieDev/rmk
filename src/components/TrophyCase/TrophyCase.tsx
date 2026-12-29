@@ -38,6 +38,7 @@ export function Case({ spec, live, openId, onOpen, onPick, onHover, eager = fals
   return (
     <div
       className={`case${spec.src ? '' : ' case--type'}${open ? ' is-open' : ''}`}
+      data-case={p.id}
       onKeyDown={onKeyDown}
       onMouseEnter={() => onHover?.(p)}
       onMouseLeave={() => onHover?.(null)}

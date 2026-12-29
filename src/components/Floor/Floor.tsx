@@ -81,7 +81,7 @@ export const useFloor = () => useContext(FloorContext)
 interface FloorProps {
   sheets: FloorSheet[]
   /** A sheet was reached: on load, by a flight, or by back/forward */
-  onLand?: (id: string) => void
+  onLand?: (id: string, byRabbit?: boolean) => void
   /** The visitor pulled all the way up */
   onOverview?: (from: string) => void
 }
@@ -154,6 +154,10 @@ export function Floor({ sheets, onLand, onOverview }: FloorProps) {
   const [glimpse, setGlimpse] = useState<string | null>(null)
   /** the idle screen is up */
   const idleRef = useRef(false)
+  /** Jagged Rabbit is dragging the visitor in: not a project they chose */
+  const grabbedRef = useRef(false)
+  /** projects seen or already dragged into this visit, so he goes somewhere new */
+  const seenRef = useRef(new Set<string>())
   /** the roaming glide's frame (useRoam) */
   const momentumRef = useRef(0)
   const stopMomentum = () => cancelAnimationFrame(momentumRef.current)
@@ -235,6 +239,21 @@ export function Floor({ sheets, onLand, onOverview }: FloorProps) {
     await into.finished
   }
 
+  /** Out of the bottom of the rabbit hole: it's already dark, so the new page just rises */
+  const surface = async (c: Cam) => {
+    clearGuides(guidesRef.current!)
+    setPendingBoth(null)
+    setUp(false)
+    setCam(c)
+    await stageRef.current!.animate(
+      [
+        { opacity: 0, transform: 'scale(0.72)' },
+        { opacity: 1, transform: 'scale(1)' },
+      ],
+      { duration: 620, easing: 'cubic-bezier(0.2, 0.7, 0.2, 1)' },
+    ).finished
+  }
+
   const land = useCallback(
     (id: string, history: 'push' | 'none') => {
       const L = layoutRef.current
@@ -251,7 +270,10 @@ export function Floor({ sheets, onLand, onOverview }: FloorProps) {
       setLastId(id)
       setUp(false)
       setFlying(false)
-      setAnnounce(labelOf(id)?.label ?? '')
+      seenRef.current.add(id)
+      const byRabbit = grabbedRef.current
+      grabbedRef.current = false
+      setAnnounce(byRabbit ? `Down the rabbit hole. You are in ${labelOf(id)?.label}. Back returns you.` : (labelOf(id)?.label ?? ''))
       if (history === 'push' && prev !== id) {
         try {
           const entry: FloorHistory = { rmkDepth: (floorHistory()?.rmkDepth ?? 0) + 1, rmkPrev: prev }
@@ -264,7 +286,7 @@ export function Floor({ sheets, onLand, onOverview }: FloorProps) {
         // back / forward: the entry knows where it came from
         setBackTo(floorHistory()?.rmkPrev ?? null)
       }
-      onLandRef.current?.(id)
+      onLandRef.current?.(id, byRabbit)
     },
     [labelOf],
   )
@@ -291,6 +313,10 @@ export function Floor({ sheets, onLand, onOverview }: FloorProps) {
 
       if (reducedMotion()) {
         await fadeTo(focusCam(T))
+      } else if (grabbedRef.current) {
+        const scroller = sheetEl(toId)?.querySelector<HTMLElement>('.sheet__scroll')
+        if (scroller) scroller.scrollTop = 0
+        await surface(focusCam(T))
       } else if (quick && !upRef.current) {
         const scroller = sheetEl(toId)?.querySelector<HTMLElement>('.sheet__scroll')
         if (scroller) scroller.scrollTop = 0
@@ -464,6 +490,20 @@ export function Floor({ sheets, onLand, onOverview }: FloorProps) {
     }),
     [go, overview, backLabel],
   )
+  /** Somewhere they haven't been, if there's anywhere left */
+  const pickWorld = () => {
+    const all = ids.filter((id) => id !== 'home' && id !== 'about')
+    const fresh = all.filter((id) => !seenRef.current.has(id))
+    const from = fresh.length ? fresh : all
+    const id = from[Math.floor(Math.random() * from.length)]
+    return {
+      id,
+      el: () =>
+        upRef.current
+          ? document.querySelector(`.floor__hit[data-for="${id}"]`)
+          : (document.querySelector(`.sheet.is-focus [data-case="${id}"]`) ?? null),
+    }
+  }
   const L = layout
   const resting = up && !flying
 
@@ -586,7 +626,20 @@ export function Floor({ sheets, onLand, onOverview }: FloorProps) {
         <JaggedRabbit
           armed={resting || (focusId === 'home' && !flying)}
           idleRef={idleRef}
-          onChange={(idle) => setAnnounce(idle ? 'Paused. Press any key to go back to choosing a project.' : '')}
+          onChange={(idle) =>
+            setAnnounce(
+              idle === 'run'
+                ? 'Jagged Rabbit is coming to take you down a rabbit hole. Press any key to stay here.'
+                : idle
+                  ? 'Paused. Press any key to go back to choosing a project.'
+                  : '',
+            )
+          }
+          pick={pickWorld}
+          onGrab={(id) => {
+            grabbedRef.current = true
+            void go(id, null, 'push', true)
+          }}
         />
         <p className="visually-hidden" aria-live="polite">
           {announce}

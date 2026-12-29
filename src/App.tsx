@@ -91,10 +91,12 @@ export default function App() {
     [],
   )
 
-  const onLand = useCallback((id: string) => {
+  const onLand = useCallback((id: string, byRabbit = false) => {
     sectionReached(id === 'home' ? 'hero' : id)
     const i = projects.findIndex((p) => p.id === id)
-    if (i >= 0)
+    // dragged in by Jagged Rabbit: nobody chose it, so it isn't an open
+    if (i >= 0 && byRabbit) track('rabbit_grab', { project: fullTitleOf(projects[i]) })
+    else if (i >= 0)
       track('project_open', {
         project: fullTitleOf(projects[i]),
         position: i + 1,

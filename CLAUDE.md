@@ -148,6 +148,7 @@ without asking.
 | `section_view` | `section`, `order` | A place is first reached: a sheet lands (hero for Home, each project id, about), or Home's index / About's record scrolls into view on the sheet in focus |
 | `page_exit` | `last_section`, `sections_seen`, `seconds_on_page` | Tab hidden or page closed (sent as beacon; can repeat if they return) |
 | `project_open` | `project`, `position`, `group` (Complex interfaces / Accessibility / Creative work) | A project's sheet is landed on (Go on its case, Next, from above, back/forward, or a deep link) |
+| `rabbit_grab` | `project` | Jagged Rabbit dragged the visitor into a project (they didn't choose it, so no `project_open`) |
 | `view_from_above` | `from` (sheet id) | The camera pulls all the way up (masthead button or Esc) |
 | `nav_click` | `section` | Masthead navigation |
 | `resume_open` | — | Résumé link |
@@ -230,15 +231,23 @@ as a bug, not a polish note.
   the page's end, as real text so nobody has to catch the glimpse. In catalog
   order they spell the line (`src/content/glyphs.ts`). A new project needs a
   glyph, and the message has to be refitted to the new count.
-- **Jagged Rabbit** (idle screen, `src/components/Floor/JaggedRabbit.tsx`):
+- **Jagged Rabbit** (`src/components/Floor/JaggedRabbit.tsx`, his run in `RabbitRun.tsx`):
   on Home and the view from above after 18s untouched, the pages where you
-  choose; never on a project or About, or while a case's description is open
-  (Bonnie, 2026-12-29). The input that wakes it does nothing else, the live
-  region says it in words, and it holds still under reduced motion.
+  choose; never on a project or About, or while a case's description is open.
+  Bonnie's story for him (2026-12-29): the middle of the page buzzes, he comes out,
+  runs across, grabs the cursor and takes you **down a rabbit hole** into one of the
+  worlds (one you haven't seen yet). **He glitches; that's how he behaves**: he breaks on
+  slanted lightning cuts and skips ahead, with a cyan ghost. Never scan lines or a
+  red/blue split. At most three glitches a second (2.3.1).
+  Getting away: any press, key or wheel stops him at any point and does nothing else
+  (a mouse move only works before he's out). The live region says so in words. It is the
+  **still picture** (full screen, blinking), which never takes anyone anywhere, under
+  reduced motion, when the keyboard was used last, or after two escapes. Being dragged in
+  reports `rabbit_grab`, not `project_open`.
   It is **Bonnie's own drawing** (`src/components/Rabbit`, 2026-12-29): black on pale steel
-  (`--rabbit-ground`), full screen, with its name. **Never yellow or amber behind it**: to Bonnie
+  (`--rabbit-ground`), with its name on the still picture and a pale steel edge when he runs. **Never yellow or amber behind it**: to Bonnie
   red and yellow are nature's warning. If it ever takes a color, it's "go": the cool side only. Don't redraw it, soften its points or reverse it to white
-  on black (the eyes turn inside out). It blinks; no other motion.
+  on black (the eyes turn inside out).
 
 - **Color Dance demo** (2026-11-12): the color field and blue slider are
   keyboard sliders (arrows, Shift for bigger steps; slider also Page Up/Down,

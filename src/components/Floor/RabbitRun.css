@@ -1,0 +1,82 @@
+/* Jagged Rabbit's run (RabbitRun.tsx). It covers the page, so the press that
+   catches him does nothing else. Cool colors only: never red or amber. */
+.run {
+  position: fixed;
+  inset: 0;
+  z-index: 60;
+  overflow: hidden;
+}
+
+.run:has(.run__cursor[style*='opacity: 1']) {
+  cursor: none;
+}
+
+.run__sky {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+
+.run__crack,
+.run__trail {
+  fill: none;
+  stroke: var(--rmk-go);
+  stroke-linejoin: miter;
+  stroke-miterlimit: 8;
+}
+
+.run__crack { stroke-width: 4; }
+.run__trail { stroke-width: 7; }
+
+.run__rabbit,
+.run__cursor {
+  position: absolute;
+  top: 0;
+  left: 0;
+  opacity: 0;
+  transform-origin: 0 0;
+  will-change: transform;
+}
+
+.run__rabbit svg {
+  position: absolute;
+  /* the box around him has no size of its own; don't fit him to it */
+  max-width: none;
+  overflow: visible;
+}
+
+.run__paper {
+  fill: var(--rabbit-ground);
+  stroke: var(--rabbit-ground);
+  stroke-width: 40;
+  stroke-linejoin: miter;
+  stroke-miterlimit: 2;
+}
+
+.run__ink { fill: var(--lw-void); }
+
+.run__ghost {
+  fill: var(--rmk-go);
+  opacity: 0;
+}
+
+.run__cursor { overflow: visible; }
+
+.run__cursor path {
+  fill: var(--lw-void);
+  stroke: var(--rabbit-ground);
+  stroke-width: 3;
+  stroke-linejoin: miter;
+}
+
+/* the rabbit hole: black, torn, a cool edge; the walls alternate on the way down */
+.run__hole polygon {
+  fill: var(--lw-void);
+  stroke: var(--rmk-go);
+  stroke-width: 4;
+  stroke-miterlimit: 8;
+  vector-effect: non-scaling-stroke;
+}
+
+.run__hole polygon:nth-child(even) { fill: #0b1a2a; }

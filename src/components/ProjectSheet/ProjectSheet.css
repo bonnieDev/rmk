@@ -31,7 +31,7 @@
 .psheet__pip {
   width: 7px;
   height: 7px;
-  border-radius: 50%;
+  border-radius: 0;
   background: var(--rmk-ink-faint);
 }
 
@@ -46,14 +46,14 @@
   flex-direction: column;
   gap: 14px;
   margin-top: 18px;
-  max-width: 18ch;
-  font: 600 clamp(40px, 5.6vw, 92px) / 0.96 var(--rmk-font-display);
-  letter-spacing: -0.045em;
+  max-width: 28ch;
+  font: 600 var(--rmk-type-5) / 1.05 var(--rmk-font-display);
+  letter-spacing: var(--rmk-display-track);
   color: var(--rmk-ink);
 }
 
 .psheet__name {
-  font: 600 clamp(18px, 1.6vw, 24px) / 1.2 var(--rmk-font-display);
+  font: 600 var(--rmk-type-2) / 1.2 var(--rmk-font-display);
   letter-spacing: -0.01em;
   color: var(--rmk-amber-2);
 }
@@ -70,7 +70,7 @@
 .psheet__tag {
   margin-top: 22px;
   max-width: 52ch;
-  font-size: clamp(17px, 1.5vw, 21px);
+  font-size: var(--rmk-type-2);
   line-height: 1.5;
   color: var(--rmk-ink-2);
 }
@@ -92,8 +92,9 @@
   width: 100%;
   aspect-ratio: 16 / 10;
   object-fit: contain;
-  border-radius: 14px;
-  background: #000;
+  border-radius: 0;
+  background: var(--lw-void);
+  border: 1px solid var(--lw-border);
 }
 
 .psheet__poster--type {

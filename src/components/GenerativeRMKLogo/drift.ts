@@ -13,7 +13,7 @@ const PERIOD_MS = 240_000
 export const DRIFT_STEP_MS = 1500
 /** Start on the amber the site was built around */
 const START_HUE = 36
-const BASE = '#f3f2ef'
+const BASE = '#f8fafc'
 
 export function driftPalette(now = Date.now()): LogoPalette {
   const h = (START_HUE + (now / PERIOD_MS) * 360) % 360

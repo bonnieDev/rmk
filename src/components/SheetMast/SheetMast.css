@@ -9,7 +9,7 @@
   gap: var(--rmk-space-3);
   height: 56px;
   padding: 0 var(--rmk-sheet-pad);
-  background: #0c0c0dd9;
+  background: rgba(2, 4, 8, 0.88);
   backdrop-filter: blur(18px);
   -webkit-backdrop-filter: blur(18px);
   border-bottom: 1px solid var(--rmk-line);
@@ -62,8 +62,8 @@
   margin-right: -12px;
   opacity: 0;
   transition:
-    width 0.35s cubic-bezier(0.22, 0.61, 0.36, 1),
-    margin-right 0.35s cubic-bezier(0.22, 0.61, 0.36, 1),
+    width 0.35s var(--lw-ease),
+    margin-right 0.35s var(--lw-ease),
     opacity 0.35s;
 }
 

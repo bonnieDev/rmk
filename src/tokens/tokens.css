@@ -1,33 +1,46 @@
 /**
- * RMK design tokens — neutral ground, one amber accent
+ * RMK design tokens — Lightwire: void ground, amber core, cyan edge, 0px / 1px
  * CSS custom properties are the single source of truth.
  * Components read these; TS mirrors them for programmatic color picks.
  */
 :root {
-  /* --- Ground: near-black, slightly warm. Never pure #000 or #fff:
-     the work carries the color, not a navy wash. --- */
-  --rmk-ground: #0c0c0d;
-  --rmk-ground-raised: #18181a;
-  --rmk-floor: #141413;
+  /* --- Lightwire palette and motion (the style guide's own names).
+     Everything below maps the site's names onto these. --- */
+  --lw-void: #020408;
+  --lw-canvas: #06090f;
+  --lw-surface: #0b101a;
+  --lw-amber: #f59e0b;
+  --lw-cyan: #38bdf8;
+  --lw-border: rgba(255, 255, 255, 0.14);
+  --lw-border-active: rgba(245, 158, 11, 0.65);
+  --lw-text: #f8fafc;
+  --lw-text-muted: #94a3b8;
+  --lw-ease: cubic-bezier(0.33, 1, 0.68, 1);
+  --lw-t-main: 650ms;
+  --lw-t-snap: 140ms;
+
+  /* --- Ground --- */
+  --rmk-ground: var(--lw-canvas);
+  --rmk-ground-raised: var(--lw-surface);
+  --rmk-floor: var(--lw-void);
   --rmk-paper: #ffffff06;
   --rmk-ground-deep: #ffffff05;
 
-  /* --- Ink: four neutral steps. Faint is lifted from the brief's #6c6b68
-     so small labels still pass 4.5:1 on the ground (WCAG 1.4.3). --- */
-  --rmk-ink: #f3f2ef;
-  --rmk-ink-2: #d6d5d1;
-  --rmk-ink-muted: #a3a29e;
-  --rmk-ink-faint: #8c8b87;
+  /* --- Ink: Lightwire has two, text and muted (muted is 7.7:1) --- */
+  --rmk-ink: var(--lw-text);
+  --rmk-ink-2: var(--lw-text);
+  --rmk-ink-muted: var(--lw-text-muted);
+  --rmk-ink-faint: var(--lw-text-muted);
 
   /* --- Structure --- */
-  --rmk-line: #ffffff14;
-  --rmk-line-strong: #ffffff26;
+  --rmk-line: var(--lw-border);
+  --rmk-line-strong: var(--lw-border);
   --rmk-hair: 1px;
 
   /* --- One accent: amber (tiger soul). The old hue names all point at it
      so nothing anywhere can bring back a rainbow. --- */
-  --rmk-amber: #f2a93b;
-  --rmk-amber-2: #f7c271;
+  --rmk-amber: var(--lw-amber);
+  --rmk-amber-2: var(--lw-amber);
   --rmk-yellow: var(--rmk-amber);
   --rmk-yellow-deep: var(--rmk-amber-2);
   --rmk-coral: var(--rmk-amber);
@@ -50,33 +63,42 @@
   --rmk-mark-max: 620px;
   --rmk-mark-compact-max: 104px;
 
-  /* --- Typography: geometric grotesque + industrial mono. No serifs. --- */
-  --rmk-font-display: "Space Grotesk", Inter, "Helvetica Neue", Helvetica, Arial, sans-serif;
+  /* --- Typography. HAUS Sans has no web font on the site yet, so Space
+     Grotesk stands in until its files are added. --- */
+  --rmk-font-display: "HAUS Sans", "Industry Inc", "Space Grotesk", Inter, "Helvetica Neue", Helvetica, Arial, sans-serif;
   --rmk-font-body: Inter, -apple-system, BlinkMacSystemFont, "Helvetica Neue", Arial, sans-serif;
-  --rmk-font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
+  --rmk-font-mono: "Space Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
 
   /* Mono metadata voice — used verbatim across labels, ticks, tags */
   /* Floor for the mono metadata voice. Tracked uppercase at 10px was
      unreadable; 12px is the accessible minimum and the grid absorbs it. */
   --rmk-meta-size: 12px;
   --rmk-meta-track: 0.1em;
+  --rmk-display-track: 0.04em;
+
+  /* Modular scale */
+  --rmk-type-1: 1rem;
+  --rmk-type-2: 1.25rem;
+  --rmk-type-3: 1.5rem;
+  --rmk-type-4: 2rem;
+  --rmk-type-5: 2.5rem;
 
   /* --- Logo geometry --- */
   --rmk-remake-duration: 220ms;
-  --rmk-remake-ease: cubic-bezier(0.22, 0.61, 0.36, 1);
+  --rmk-remake-ease: var(--lw-ease);
 
   /* --- Layout frame --- */
   --rmk-max: 1380px;
   --rmk-gutter: clamp(16px, 3.4vw, 36px);
   /* side padding inside every sheet */
-  --rmk-sheet-pad: clamp(20px, 4vw, 56px);
+  --rmk-sheet-pad: clamp(16px, 4vw, 48px);
 
   /* --- Spacing scale --- */
   --rmk-space-1: 4px;
   --rmk-space-2: 8px;
   --rmk-space-3: 16px;
   --rmk-space-4: 24px;
-  --rmk-space-5: 40px;
-  --rmk-space-6: 64px;
-  --rmk-space-7: 96px;
+  --rmk-space-5: 32px;
+  --rmk-space-6: 48px;
+  --rmk-space-7: 64px;
 }

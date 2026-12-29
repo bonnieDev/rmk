@@ -42,8 +42,12 @@ export function Showcase({ onPick, onHover }: ShowcaseProps) {
                 decoding="async"
                 fetchPriority={i === 0 ? 'high' : 'auto'}
               />
+              <span className="showcase__glow" aria-hidden="true" />
               <span className="showcase__caption">
-                <span className="showcase__name">{fullTitleOf(t.project)}</span>
+                <span className="showcase__name">
+                  {fullTitleOf(t.project)}
+                  <span className="showcase__dot" aria-hidden="true" />
+                </span>
                 {i === 0 ? <span className="showcase__what">{t.project.what}</span> : null}
               </span>
             </button>

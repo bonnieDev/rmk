@@ -5,6 +5,7 @@ import { MastMark, SheetMast } from './components/SheetMast'
 import { fullTitleOf } from './components/ProjectMedia'
 import { Case, Shelves } from './components/TrophyCase'
 import { lead } from './content/cases'
+import { NameOrigin } from './components/NameOrigin'
 import { Rabbit } from './components/Rabbit'
 import { Lamp, useSheetLights } from './components/Lights'
 // Retired with the floor redesign (docs/FLOOR-CAMERA.md): the chalk
@@ -394,6 +395,8 @@ function AboutSheet({ live }: { live: boolean }) {
           </div>
         </div>
       </section>
+
+      <NameOrigin live={live} />
 
       <section id="resume" className="record-section" aria-labelledby="record-title">
         <p className="label">Record</p>

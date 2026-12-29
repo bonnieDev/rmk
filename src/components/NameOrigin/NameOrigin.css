@@ -1,0 +1,50 @@
+.origin {
+  padding-bottom: 0;
+}
+
+.origin__line {
+  --open-0: 1;
+  --open-1: 1;
+  --open-2: 1;
+  display: flex;
+  justify-content: space-between;
+  margin-top: 20px;
+  overflow: hidden;
+  font: 900 10.6vw / 0.86 var(--rmk-font-display);
+  font-stretch: 62%;
+  color: var(--rmk-ink);
+}
+
+.origin__word {
+  display: flex;
+}
+
+.origin__word--0 { --open: var(--open-0); }
+.origin__word--1 { --open: var(--open-1); }
+.origin__word--2 { --open: var(--open-2); }
+
+/* the vowels slide out from behind the consonants */
+.origin__vowel {
+  max-width: calc(var(--open) * 0.62em);
+  opacity: var(--open);
+  overflow: hidden;
+  color: var(--rmk-amber);
+}
+
+.origin__story {
+  display: grid;
+  gap: var(--rmk-space-4);
+  max-width: 44ch;
+  margin-top: clamp(24px, 4vh, 40px);
+  font-size: var(--rmk-type-2);
+  line-height: 1.45;
+  color: var(--rmk-ink);
+}
+
+/* a phone stacks the three words, as big as they'll go */
+@media (max-width: 640px) {
+  .origin__line {
+    flex-direction: column;
+    font-size: 27vw;
+  }
+}

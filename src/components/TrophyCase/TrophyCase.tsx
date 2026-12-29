@@ -69,6 +69,11 @@ export function Case({ spec, live, openId, onOpen, onPick, onHover, eager = fals
               </span>
             )}
           </span>
+          {/* the page itself says all of this in words */}
+          <span className="case__hud" aria-hidden="true">
+            <span className="case__dot" />
+            {String(i + 1).padStart(2, '0')} // {p.status.label}
+          </span>
           <World world={spec.world} seed={i + 1} hole={spec.src ? '.case__bay' : undefined} gloss live={live} />
         </span>
         <span className="case__plate">

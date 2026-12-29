@@ -66,6 +66,12 @@ every page: in a solid white slab, flush with the corner and cut on the tabs'
 angle, on an opaque bar with a thick amber edge. Never hide it, put a second one on the page, or set
 anything else (the rabbit included) beside it (Bonnie, 2026-12-29).
 
+**The name** (`src/components/NameOrigin`, on About, 2026-12-29): MKRMKMKR opens
+into MAKE REMAKE MAKER as you scroll, the vowels sliding in amber, beside the
+story Bonnie's dad told. It moves only with the scroll; under reduced motion it
+is already open; screen readers get it as the section's heading.
+Older family history stays off the site unless Bonnie asks.
+
 ## Words to keep off the site
 
 Never say **tremor** (or shaky hands, wobbly fingers, hand shaking) anywhere on the
@@ -155,7 +161,7 @@ as a bug, not a polish note.
 - **Keyboard and focus:** visible `:focus-visible` outlines using
   `--rmk-focus`. Toggles use real `<button>`s with `aria-pressed` (stills,
   video sound).
-- **Home's trophy case** (`src/components/TrophyCase`, set in `src/content/cases.ts`; 2026-12-29) replaced the showcase tiles and the text index: each project is one real `<button>` (`aria-expanded`) named by its visible plate (name and `what`). It brings up a card with the `tagline` and a **Go** button straight after it in tab order; Esc closes the card and returns focus. Go, Next and Back fade straight in and never show the floor (`stepTo` in `Floor.tsx`); its picture is decorative there (`alt=""`), since the project sheet carries the full description. Clicks report as `ui_click` with section `Hero` or `Index`. The plates are frosted glass over the project's world, so the backdrop is darkened too: the plate's small text is #d3dce7 (not the usual muted grey) to keep 4.5:1 on the brightest world (the rice paper, 5.3:1). Amber edges mean touched, focused or open; the glass never scales.
+- **Home's trophy case** (`src/components/TrophyCase`, set in `src/content/cases.ts`; 2026-12-29) replaced the showcase tiles and the text index: each project is one real `<button>` (`aria-expanded`) named by its visible plate (name and `what`). It brings up a card with the `tagline` and a **Go** button straight after it in tab order; Esc closes the card and returns focus. Go, Next and Back fade straight in and never show the floor (`stepTo` in `Floor.tsx`); its picture is decorative there (`alt=""`), since the project sheet carries the full description. Clicks report as `ui_click` with section `Hero` or `Index`. The readout strip in each case's corner (`02 // Playable build`, the project's own number and status) is decorative there; its dot goes cyan to amber on touch or focus. The plates are frosted glass over the project's world, so the backdrop is darkened too: the plate's small text is #d3dce7 (not the usual muted grey) to keep 4.5:1 on the brightest world (the rice paper, 5.3:1). Amber edges mean touched, focused or open; the glass never scales.
 - **Worlds** (`src/components/World`, WebGL; 2026-12-29): every project lives in its own world with its own light source, set in `cases.ts` and drawn in `worlds.ts` from the pictures in Bonnie's Lightwire folder. Never use one twice; only Kitty & Pip gets the holographic sticker (`sticker.ts`), which prints in once from CMYK dots over 1.5s. Decorative, takes no input. The light follows scroll and pointer and never moves on its own; no strobe. Under reduced motion it is one still picture. A project's page has its world only in the rim, never over a demo. A new project needs an entry in `cases.ts` and a new world.
 - **The logo's ticker line** (not shown on Home since 2026-12-29) reads its phrase from visually-hidden text, not an `aria-label` on the `<p>` (axe: aria-prohibited-attr, fixed 2026-11-16).
 - **Text:** 12px minimum (`--rmk-meta-size`, see `src/tokens/tokens.css`).

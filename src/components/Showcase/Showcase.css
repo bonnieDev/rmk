@@ -132,6 +132,14 @@
   color: var(--rmk-ink-2);
 }
 
+/* No hover to light them up on touch screens, so they start lit */
+@media (hover: none) {
+  .showcase__tile img {
+    opacity: 1;
+    filter: none;
+  }
+}
+
 @media (prefers-reduced-motion: reduce) {
   .showcase__tile img {
     transition: none;

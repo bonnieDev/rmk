@@ -90,7 +90,7 @@
 .pov {
   margin-top: 36px;
   max-width: 17ch;
-  font: 600 var(--rmk-type-5) / 1.05 var(--rmk-font-display);
+  font: 600 clamp(var(--rmk-type-5), 4.4vw, 4rem) / 1.05 var(--rmk-font-display);
   letter-spacing: var(--rmk-display-track);
   color: var(--rmk-ink);
 }
@@ -275,7 +275,7 @@
 }
 
 .row__t {
-  font: 600 var(--rmk-type-3) / 1.2 var(--rmk-font-display);
+  font: 600 clamp(var(--rmk-type-3), 2.2vw, var(--rmk-type-4)) / 1.15 var(--rmk-font-display);
   letter-spacing: 0;
   color: var(--rmk-ink);
 }

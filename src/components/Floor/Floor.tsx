@@ -27,6 +27,7 @@ import {
   type Cam,
   type Layout,
 } from './camera'
+import { JaggedRabbit } from './JaggedRabbit'
 import { useRoam } from './useRoam'
 import './Floor.css'
 
@@ -131,6 +132,8 @@ export function Floor({ sheets, onLand, onOverview }: FloorProps) {
   const hitFocusRef = useRef<string | null>(null)
   const upRef = useRef(false)
   const busyRef = useRef(false)
+  /** the idle screen is up */
+  const idleRef = useRef(false)
   /** the roaming glide's frame (useRoam) */
   const momentumRef = useRef(0)
   const stopMomentum = () => cancelAnimationFrame(momentumRef.current)
@@ -384,7 +387,7 @@ export function Floor({ sheets, onLand, onOverview }: FloorProps) {
     camRef,
     layoutRef,
     setCam,
-    canRoam: () => upRef.current && !busyRef.current,
+    canRoam: () => upRef.current && !busyRef.current && !idleRef.current,
     grabLineUp: () => {
       if (!grabRef.current) return false
       grabRef.current()
@@ -520,6 +523,11 @@ export function Floor({ sheets, onLand, onOverview }: FloorProps) {
             </button>
           ) : null}
         </div>
+        <JaggedRabbit
+          armed={resting}
+          idleRef={idleRef}
+          onChange={(idle) => setAnnounce(idle ? 'Paused. Press any key to go back to choosing a project.' : '')}
+        />
         <p className="visually-hidden" aria-live="polite">
           {announce}
         </p>

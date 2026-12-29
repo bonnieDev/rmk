@@ -46,8 +46,8 @@
   flex-direction: column;
   gap: 14px;
   margin-top: 18px;
-  max-width: 28ch;
-  font: 600 var(--rmk-type-5) / 1.05 var(--rmk-font-display);
+  max-width: 22ch;
+  font: 600 clamp(var(--rmk-type-5), 5vw, 5rem) / 1.05 var(--rmk-font-display);
   letter-spacing: var(--rmk-display-track);
   color: var(--rmk-ink);
 }

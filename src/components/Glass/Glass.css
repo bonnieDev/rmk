@@ -1,0 +1,69 @@
+/* =========================================================
+   GLASS — Planar Hologram Amber: stacked panes with lit edges.
+   Drawn only in the margin around the work, never over it.
+   ========================================================= */
+
+.glass {
+  /* how far the outer pane stands off the work */
+  --pane: clamp(9px, 1.5vw, 20px);
+  position: relative;
+}
+
+.glass > :not(.glass__panes) {
+  position: relative;
+}
+
+.glass__panes {
+  position: absolute;
+  inset: calc(var(--pane) * -1);
+  pointer-events: none;
+}
+
+/* marks where the work is, so the foil leaves it open */
+.glass__hole {
+  position: absolute;
+  inset: var(--pane);
+}
+
+.glass__pane {
+  position: absolute;
+  border: 1px solid;
+}
+
+/* the edge runs hot and cool along its length, like light carried in glass */
+.glass__pane--amber {
+  inset: 0;
+  border-image: linear-gradient(
+      118deg,
+      #ffd699,
+      var(--lw-amber) 14%,
+      rgba(245, 158, 11, 0.38) 42%,
+      var(--lw-amber) 72%,
+      #ffe2b3 86%,
+      var(--lw-amber)
+    )
+    1;
+  background: rgba(245, 158, 11, 0.025);
+  box-shadow:
+    0 0 26px rgba(245, 158, 11, 0.3),
+    inset 0 0 20px rgba(245, 158, 11, 0.16);
+}
+
+.glass__pane--cyan {
+  inset: calc(var(--pane) * 0.45);
+  border-image: linear-gradient(
+      62deg,
+      rgba(56, 189, 248, 0.15),
+      #b8ecff 22%,
+      rgba(56, 189, 248, 0.3) 48%,
+      var(--lw-cyan) 80%,
+      rgba(56, 189, 248, 0.2)
+    )
+    1;
+  box-shadow: 0 0 12px rgba(56, 189, 248, 0.2);
+}
+
+/* the foil between the panes (components/Foil) */
+.glass__panes .foil {
+  opacity: 0.85;
+}

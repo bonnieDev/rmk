@@ -26,8 +26,8 @@ export const tokens = {
     orbBlue: '#2563eb',
   },
   font: {
-    display: '"Space Grotesk", "Helvetica Neue", Helvetica, Arial, sans-serif',
-    body: '"Space Grotesk", "Helvetica Neue", Helvetica, Arial, sans-serif',
+    display: 'Archivo, "Helvetica Neue", Helvetica, Arial, sans-serif',
+    body: 'Inter, "Helvetica Neue", Helvetica, Arial, sans-serif',
     mono: '"JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, monospace',
   },
   motion: {

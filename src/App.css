@@ -89,10 +89,29 @@
 
 .pov {
   margin-top: 36px;
-  max-width: 17ch;
-  font: 600 clamp(var(--rmk-type-5), 4.4vw, 4rem) / 1.05 var(--rmk-font-display);
+  position: relative;
+  padding-left: clamp(22px, 2.6vw, 36px);
+  font: 800 clamp(3rem, 5vw, 4.5rem) / 0.96 var(--rmk-font-display);
+  font-stretch: var(--rmk-display-stretch);
   letter-spacing: var(--rmk-display-track);
+  text-transform: uppercase;
+  text-shadow: var(--lw-fringe);
   color: var(--rmk-ink);
+}
+
+/* the light tube on the wall */
+.pov::before {
+  content: '';
+  position: absolute;
+  left: 3px;
+  top: 0.04em;
+  bottom: 0.06em;
+  width: 5px;
+  background: linear-gradient(90deg, #ffb53d, #fff3d9 45%, #ffb53d);
+  box-shadow:
+    0 0 6px #ffb53d,
+    0 0 18px rgba(245, 158, 11, 0.8),
+    0 0 56px 6px rgba(245, 158, 11, 0.38);
 }
 
 .pov:focus {
@@ -100,6 +119,7 @@
 }
 
 .pov em {
+  display: block;
   font-style: normal;
   color: var(--rmk-amber);
 }
@@ -211,15 +231,18 @@
 
 /* The index runs in three parts: complex interfaces, accessibility, creative */
 .index__group-title {
-  margin: 0;
-  padding: 36px var(--rmk-sheet-pad) 12px;
-  border-top: 1px solid var(--rmk-line-strong);
+  /* a cut-corner tab, like the panel titles on a console */
+  width: fit-content;
+  margin: 40px 0 0 var(--rmk-sheet-pad);
+  padding: 7px 28px 7px 12px;
+  clip-path: polygon(0 0, calc(100% - 16px) 0, 100% 100%, 0 100%);
+  background: var(--rmk-amber);
   font-family: var(--rmk-font-mono);
   font-size: var(--rmk-meta-size);
-  font-weight: 500;
+  font-weight: 700;
   letter-spacing: var(--rmk-meta-track);
   text-transform: uppercase;
-  color: var(--rmk-amber);
+  color: var(--lw-void);
 }
 
 .row {
@@ -275,7 +298,8 @@
 }
 
 .row__t {
-  font: 600 clamp(var(--rmk-type-3), 2.2vw, var(--rmk-type-4)) / 1.15 var(--rmk-font-display);
+  font: 700 clamp(var(--rmk-type-3), 2.4vw, 2.125rem) / 1.1 var(--rmk-font-display);
+  font-stretch: var(--rmk-display-stretch);
   letter-spacing: 0;
   color: var(--rmk-ink);
 }
@@ -400,7 +424,10 @@
 
 .section__title {
   margin-top: 14px;
-  font: 600 var(--rmk-type-4) / 1.1 var(--rmk-font-display);
+  font: 800 var(--rmk-type-5) / 1 var(--rmk-font-display);
+  font-stretch: var(--rmk-display-stretch);
+  text-transform: uppercase;
+  text-shadow: var(--lw-fringe);
   letter-spacing: var(--rmk-display-track);
   color: var(--rmk-ink);
 }
@@ -514,6 +541,10 @@
 @media (max-width: 860px) {
   .hero {
     grid-template-columns: minmax(0, 1fr);
+  }
+
+  .pov {
+    font-size: clamp(2.125rem, 9.4vw, 5rem);
   }
 
   .row {

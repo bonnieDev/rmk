@@ -37,11 +37,13 @@
 /* --- Pictures: off, then a lamp warming up (one dip, no strobe) --- */
 
 [data-lit='0'] > img,
+.case[data-lit='0'] .case__stage,
 .entry__media[data-lit='0'] > * {
   opacity: 0.22;
 }
 
 [data-lit='1'] > img,
+.case[data-lit='1'] .case__stage,
 .entry__media[data-lit='1'] > * {
   animation: lw-lamp-on 900ms var(--lw-ease) var(--lit-delay, 0ms) backwards;
 }
@@ -65,17 +67,20 @@
 
 /* --- Index rows: a wire of light runs along the top, the row comes up --- */
 
-.row {
+.row,
+.case {
   position: relative;
 }
 
-.row::before {
+.row::before,
+.case::before {
   content: '';
   position: absolute;
   left: 0;
   right: 0;
   top: -1px;
   height: 1px;
+  z-index: 1;
   background: linear-gradient(90deg, transparent, var(--lw-amber) 30%, #fff3d6 50%, var(--lw-amber) 70%, transparent);
   box-shadow: 0 0 14px 1px rgba(245, 158, 11, 0.7);
   opacity: 0;
@@ -90,7 +95,8 @@
   animation: lw-row-on 700ms var(--lw-ease) calc(var(--lit-delay, 0ms) + 160ms) backwards;
 }
 
-.row[data-lit='1']::before {
+.row[data-lit='1']::before,
+.case[data-lit='1']::before {
   animation: lw-wire 1100ms var(--lw-ease) var(--lit-delay, 0ms) backwards;
 }
 

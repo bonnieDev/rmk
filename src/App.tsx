@@ -3,11 +3,13 @@ import { GenerativeRMKLogo } from './components/GenerativeRMKLogo'
 import { Floor, useFloor, type FloorSheet } from './components/Floor'
 import { ProjectSheet } from './components/ProjectSheet'
 import { MastMark, SheetMast } from './components/SheetMast'
-import { fullTitleOf, posterOf } from './components/ProjectMedia'
-import { Showcase } from './components/Showcase'
+import { fullTitleOf } from './components/ProjectMedia'
+import { Case, Shelves } from './components/TrophyCase'
+import { lead } from './content/cases'
 import { Lamp, useSheetLights } from './components/Lights'
 // Retired with the floor redesign (docs/FLOOR-CAMERA.md): the chalk
 // annotations, the changeover cue, the etched attractor and the shape field.
+// Showcase and the text index gave way to the trophy case (2026-12-29).
 // Their components stay in src/components if a place for them comes back.
 import { projectGroups, projects, type Project } from './data/projects'
 import { sectionReached, track, trackClicks, trackJourney } from './analytics'
@@ -22,13 +24,6 @@ const MANIFEST = [
   { key: 'Name', value: 'Bonnie Caroline Remeika' },
   { key: 'Practice', value: 'RMK Systems — independent' },
   { key: 'Location', value: 'Ravenna, Ohio · US' },
-] as const
-
-const DISCIPLINE = [
-  'Art Direction',
-  'Generative Video Pipelines',
-  'Enterprise UX Architecture',
-  'Original Worlds',
 ] as const
 
 /**
@@ -69,14 +64,6 @@ const RECORD = [
 ] as const
 
 const num = (i: number) => String(i + 1).padStart(2, '0')
-
-/** Up to three small pictures for an index row */
-function thumbsOf(p: Project): string[] {
-  const stills = (p.stills ?? []).map((s) => s.src).slice(0, 3)
-  if (stills.length) return stills
-  const poster = posterOf(p)
-  return poster ? [poster] : []
-}
 
 export default function App() {
   // The visitor's path, for Analytics → User explorer
@@ -225,7 +212,29 @@ function HomeSheet({ live }: { live: boolean }) {
           </p>
         </div>
 
-        <Showcase onPick={(id, el) => go(id, el)} onHover={setHovered} />
+        <Case spec={lead} eager live={live} onPick={(id, el) => go(id, el)} onHover={setHovered} />
+      </section>
+
+      <section id="index" className="index" aria-labelledby="index-title">
+        <div className="index__head">
+          <h2 className="label" id="index-title">
+            The work
+          </h2>
+        </div>
+        {projectGroups.map((g) => (
+          <div className="index__group" key={g.id}>
+            <h3 className="index__group-title" id={`index-${g.id}`}>
+              {g.label}
+            </h3>
+            <Shelves
+              group={g.id}
+              labelledBy={`index-${g.id}`}
+              live={live}
+              onPick={(id, el) => go(id, el)}
+              onHover={setHovered}
+            />
+          </div>
+        ))}
       </section>
 
       <section className="manifest-strip" aria-labelledby="manifest-title">
@@ -237,21 +246,6 @@ function HomeSheet({ live }: { live: boolean }) {
               <dd>{row.value}</dd>
             </div>
           ))}
-          <div className="manifest__row manifest__row--stack">
-            <dt>Discipline</dt>
-            <dd>
-              <ol className="discipline">
-                {DISCIPLINE.map((line, i) => (
-                  <li key={line}>
-                    <span className="discipline__n" aria-hidden="true">
-                      {num(i)}
-                    </span>
-                    {line}
-                  </li>
-                ))}
-              </ol>
-            </dd>
-          </div>
           <div className="manifest__row">
             <dt>Record</dt>
             <dd>25 years · 8 provisional patents</dd>
@@ -272,61 +266,6 @@ function HomeSheet({ live }: { live: boolean }) {
             </dd>
           </div>
         </dl>
-      </section>
-
-      <section id="index" className="index" aria-labelledby="index-title">
-        <div className="index__head">
-          <h2 className="label" id="index-title">
-            Index / Selected work
-          </h2>
-          <p className="label">{num(projects.length - 1)} entries · choose any project</p>
-        </div>
-        {projectGroups.map((g) => (
-          <div className="index__group" key={g.id}>
-            <h3 className="index__group-title" id={`index-${g.id}`}>
-              {g.label}
-            </h3>
-            <ol className="index__rows" aria-labelledby={`index-${g.id}`}>
-              {projects
-                .filter((p) => p.group === g.id)
-                .map((p) => (
-                  <li key={p.id}>
-                    <button
-                      type="button"
-                      className="row"
-                      onClick={(e) => go(p.id, e.currentTarget)}
-                      onMouseEnter={() => setHovered(p)}
-                      onMouseLeave={() => setHovered(null)}
-                      onFocus={() => setHovered(p)}
-                      onBlur={() => setHovered(null)}
-                    >
-                      <span className="row__n">{num(projects.indexOf(p))}</span>{' '}
-                      <span className="row__body">
-                        <span className="row__name">
-                          {p.title}
-                          {p.titleEm ? (
-                            <>
-                              {' '}
-                              <em>{p.titleEm}</em>
-                            </>
-                          ) : null}
-                        </span>
-                        <span className="visually-hidden">: </span>
-                        <span className="row__t">{p.what}</span>
-                      </span>{' '}
-                      <span className="row__c">{p.category}</span>
-                      <span className="row__thumbs" aria-hidden="true">
-                        {thumbsOf(p).map((src) => (
-                          <img key={src} src={src} alt="" loading="lazy" decoding="async" />
-                        ))}
-                        <span className="row__arrow">→</span>
-                      </span>
-                    </button>
-                  </li>
-                ))}
-            </ol>
-          </div>
-        ))}
       </section>
 
       <SiteFoot />

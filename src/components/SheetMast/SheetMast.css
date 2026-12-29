@@ -12,7 +12,8 @@
   background: rgba(2, 4, 8, 0.88);
   backdrop-filter: blur(18px);
   -webkit-backdrop-filter: blur(18px);
-  border-bottom: 1px solid var(--rmk-line);
+  border-bottom: 1px solid;
+  border-image: linear-gradient(90deg, var(--lw-amber), var(--lw-border) 30%, var(--lw-border) 75%, var(--lw-cyan)) 1;
 }
 
 .masthead__left {

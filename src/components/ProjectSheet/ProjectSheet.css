@@ -47,15 +47,22 @@
   gap: 14px;
   margin-top: 18px;
   max-width: 22ch;
-  font: 600 clamp(var(--rmk-type-5), 5vw, 5rem) / 1.05 var(--rmk-font-display);
+  font: 800 clamp(var(--rmk-type-5), 6vw, 5.5rem) / 0.96 var(--rmk-font-display);
+  font-stretch: var(--rmk-display-stretch);
   letter-spacing: var(--rmk-display-track);
+  text-transform: uppercase;
   color: var(--rmk-ink);
 }
 
 .psheet__name {
-  font: 600 var(--rmk-type-2) / 1.2 var(--rmk-font-display);
-  letter-spacing: -0.01em;
+  font: 700 var(--rmk-type-2) / 1.2 var(--rmk-font-display);
+  font-stretch: var(--rmk-display-stretch);
+  letter-spacing: 0.04em;
   color: var(--rmk-amber-2);
+}
+
+.psheet__what {
+  text-shadow: var(--lw-fringe);
 }
 
 .psheet__name em {
@@ -104,8 +111,10 @@
 }
 
 .psheet__poster--type span {
-  font: 700 clamp(40px, 6vw, 88px) / 1 var(--rmk-font-display);
-  letter-spacing: -0.05em;
+  font: 800 clamp(40px, 6vw, 88px) / 1 var(--rmk-font-display);
+  font-stretch: var(--rmk-display-stretch);
+  letter-spacing: var(--rmk-display-track);
+  text-transform: uppercase;
   color: var(--rmk-ink);
 }
 

@@ -1,0 +1,138 @@
+/* =========================================================
+   TROPHY CASE — the work on foil, behind glass, with a plate.
+   The light comes from components/Foil and components/Lights.
+   ========================================================= */
+
+.shelves {
+  display: grid;
+  grid-template-columns: repeat(6, minmax(0, 1fr));
+  gap: clamp(14px, 2vw, 28px);
+  padding: 18px var(--rmk-sheet-pad) 0;
+}
+
+.shelves__cell--6 { grid-column: span 6; }
+.shelves__cell--4 { grid-column: span 4; }
+.shelves__cell--3 { grid-column: span 3; }
+.shelves__cell--2 { grid-column: span 2; }
+
+.case {
+  /* how much foil shows around the picture */
+  --rim: clamp(12px, 1.9vw, 26px);
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+  height: 100%;
+  padding: 0;
+  border: 1px solid;
+  border-image: linear-gradient(128deg, #ffd699, var(--lw-amber) 16%, rgba(245, 158, 11, 0.3) 46%, var(--lw-cyan) 82%, #b8ecff) 1;
+  border-radius: 0;
+  background: var(--lw-void);
+  box-shadow:
+    0 22px 44px -18px #000,
+    0 0 26px -6px rgba(245, 158, 11, 0.3);
+  text-align: left;
+  cursor: pointer;
+}
+
+.case__stage {
+  position: relative;
+  flex: 1;
+  display: block;
+  padding: var(--rim);
+  /* shows where there's no WebGL */
+  background: linear-gradient(120deg, #1a2230, #3c4658 40%, #1a2230 60%, #2c3546);
+}
+
+.case__bay {
+  position: relative;
+  display: grid;
+  place-items: center;
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  background: var(--lw-void);
+  /* sunk into the foil */
+  box-shadow:
+    0 0 0 1px rgba(2, 4, 8, 0.9),
+    0 0 14px rgba(2, 4, 8, 0.8);
+}
+
+.shelves__cell--6 .case__bay { aspect-ratio: 16 / 8.5; }
+.shelves__cell--4 .case__bay { aspect-ratio: 16 / 11; }
+.shelves__cell--3 .case__bay { aspect-ratio: 4 / 3; }
+.shelves__cell--2 .case__bay { min-height: 100%; }
+.hero > .case .case__bay { aspect-ratio: 16 / 10.5; }
+
+.case__bay img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+/* The name as the exhibit: solid black behind it, so it reads on any foil */
+.case--type {
+  --rim: clamp(26px, 5vw, 72px);
+}
+
+.case__word {
+  padding: 0.3em;
+  max-width: 100%;
+  font: 900 clamp(1.75rem, 7vw, 5.5rem) / 0.88 var(--rmk-font-display);
+  font-stretch: 66%;
+  text-align: center;
+  text-transform: uppercase;
+  text-shadow: var(--lw-fringe);
+  color: var(--rmk-ink);
+}
+
+.shelves__cell--6 .case__word {
+  font-size: clamp(2.25rem, 16vw, 14rem);
+}
+
+.case__plate {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 4px 20px;
+  padding: 12px 14px 13px;
+  border-top: 1px solid var(--lw-border);
+  background: linear-gradient(180deg, #0f1520, var(--lw-void));
+}
+
+.case__name {
+  font: 800 clamp(1.25rem, 2.6vw, 1.875rem) / 1 var(--rmk-font-display);
+  font-stretch: var(--rmk-display-stretch);
+  text-transform: uppercase;
+  color: var(--rmk-ink);
+}
+
+.case__what {
+  font-size: 14px;
+  line-height: 1.35;
+  color: var(--rmk-ink-muted);
+}
+
+.case:hover .case__name,
+.case:focus-visible .case__name {
+  color: var(--rmk-amber);
+}
+
+.case:focus-visible {
+  outline: 3px solid var(--rmk-focus);
+  outline-offset: 4px;
+}
+
+@media (max-width: 620px) {
+  .shelves__cell--4,
+  .shelves__cell--3,
+  .shelves__cell--2 {
+    grid-column: span 6;
+  }
+
+  .shelves__cell--2 .case__bay { min-height: 0; aspect-ratio: 4 / 3; }
+  .shelves__cell .case__word { font-size: 15vw; }
+}

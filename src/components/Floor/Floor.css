@@ -56,7 +56,11 @@
 .sheet {
   position: absolute;
   overflow: hidden;
-  background: var(--rmk-ground);
+  /* brushed, scratched steel with one soft sheen from above */
+  background:
+    radial-gradient(ellipse 75% 50% at 62% 0%, rgba(148, 163, 184, 0.1), transparent 75%),
+    url('/steel.webp') 0 0 / 768px,
+    var(--rmk-ground);
   transform-origin: 50% 50%;
   /* lying flat under an overhead light; two layers, not the brief's three:
      the 120px blur cost about a quarter of the frame rate in flight */

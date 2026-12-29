@@ -5,7 +5,7 @@ minute). Projects are data in `src/data/projects.ts` (Bounce Cal stills use inve
 pages in `public/demos/`. The site is a floor of sheets seen through a camera
 (`src/components/Floor`, positions and timings in `src/content/floor.ts`):
 Home, one sheet per project (`ProjectSheet`), and About. A new project needs
-an entry in `projects.ts` and a spot in `floor.ts`. Anything with a live site gets it in `links`
+an entry in `projects.ts` and a spot in `floor.ts`, and a case in `src/content/cases.ts`. Anything with a live site gets it in `links`
 (shown as buttons right under the title; the first is the main one, in amber).
 
 `dist/` is build output and every build wipes it: never keep source files
@@ -149,7 +149,8 @@ as a bug, not a polish note.
 - **Keyboard and focus:** visible `:focus-visible` outlines using
   `--rmk-focus`. Toggles use real `<button>`s with `aria-pressed` (stills,
   video sound).
-- **Home's showcase tiles** (big pictures in the first view) are real `<button>`s named by their visible caption; the picture is decorative there (`alt=""`), since the project sheet carries the full description. Captions sit on a dark fade so they stay readable on any image. Clicks report as `ui_click` with section `Hero`.
+- **Home's trophy case** (`src/components/TrophyCase`, set in `src/content/cases.ts`; 2026-12-29) replaced the showcase tiles and the text index: each project is one real `<button>` named by its visible plate (name and `what`); its picture is decorative there (`alt=""`), since the project sheet carries the full description. Clicks report as `ui_click` with section `Hero` or `Index`.
+- **Holographic foil** (`src/components/Foil`, WebGL): decorative, takes no input. The light follows scroll and pointer and never moves on its own; pictures print in once from CMYK dots over 1.5s, no strobe. Under reduced motion it is one still print. A project's page has foil only in the rim, never over a demo. A new project needs an entry in `cases.ts`.
 - **The logo's ticker line** reads its phrase from visually-hidden text, not an `aria-label` on the `<p>` (axe: aria-prohibited-attr, fixed 2026-11-16).
 - **Text:** 12px minimum (`--rmk-meta-size`, see `src/tokens/tokens.css`).
 - **Images:** every still has a descriptive `alt` in `projects.ts`, written to
@@ -172,7 +173,8 @@ as a bug, not a polish note.
   2026-11-11).
 - **Contrast:** the Lightwire palette (`--lw-*` in `src/tokens/tokens.css`) is
   checked on the ground #06090f: muted #94a3b8 is 7.8:1, amber #f59e0b 9.3:1.
-- **Lights** (`src/components/Lights`, 2026-12-29): the lamp under the finger is
+- **Lights** (`src/components/Lights`, 2026-12-29). **The flicker is locked:** Bonnie
+  approved it as is, so don't change its look or timing. the lamp under the finger is
   decorative and takes no input; muted text under it stays about 5.8:1. Things
   dim only until they scroll into view (`data-lit`), a focused row is always at
   full brightness, and warming up is one dip, not a strobe (2.3.1). Under reduced

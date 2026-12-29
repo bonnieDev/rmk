@@ -1,7 +1,7 @@
 import { useEffect, type RefObject } from 'react'
 
 /** Go out again when they leave the screen, so they light up every time */
-const TILES = '.showcase__tile'
+const TILES = '.case'
 /** Light up once and stay on: text to read, and demos in use */
 const ONCE = '.row, .entry__media, .portrait'
 

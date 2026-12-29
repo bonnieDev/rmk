@@ -4,6 +4,8 @@ import { useFloor } from '../Floor'
 import { ProjectMedia, fullTitleOf, hasMedia, posterOf } from '../ProjectMedia'
 import { SheetMast } from '../SheetMast'
 import { useSheetLights } from '../Lights'
+import { GlassPanes } from '../Glass'
+import { foilOf } from '../../content/cases'
 import { track } from '../../analytics'
 import './ProjectSheet.css'
 
@@ -90,7 +92,8 @@ export function ProjectSheet({ project, num, next, live }: ProjectSheetProps) {
         ) : null}
 
         {hasMedia(project) ? (
-          <div className="psheet__media">
+          <div className="psheet__media glass">
+            <GlassPanes foil={foilOf(project.id)} seed={Number(num)} live={live} />
             {live ? (
               <ProjectMedia project={project} />
             ) : poster ? (

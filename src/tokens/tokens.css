@@ -37,8 +37,8 @@
   --rmk-line-strong: var(--lw-border);
   --rmk-hair: 1px;
 
-  /* --- One accent: amber (tiger soul). The old hue names all point at it
-     so nothing anywhere can bring back a rainbow. --- */
+  /* --- One accent: amber (tiger soul). The old hue names all point at it.
+     Split light belongs to the glass only (components/Glass). --- */
   --rmk-amber: var(--lw-amber);
   --rmk-amber-2: var(--lw-amber);
   --rmk-yellow: var(--rmk-amber);
@@ -63,9 +63,9 @@
   --rmk-mark-max: 620px;
   --rmk-mark-compact-max: 104px;
 
-  /* --- Typography. HAUS Sans has no web font on the site yet, so Space
-     Grotesk stands in until its files are added. --- */
-  --rmk-font-display: "HAUS Sans", "Industry Inc", "Space Grotesk", Inter, "Helvetica Neue", Helvetica, Arial, sans-serif;
+  /* --- Typography. HAUS Sans has no web font on the site yet, so 
+     condensed Archivo stands in until its files are added. --- */
+  --rmk-font-display: "HAUS Sans", "Industry Inc", Archivo, Inter, "Helvetica Neue", Helvetica, Arial, sans-serif;
   --rmk-font-body: Inter, -apple-system, BlinkMacSystemFont, "Helvetica Neue", Arial, sans-serif;
   --rmk-font-mono: "Space Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
 
@@ -74,7 +74,12 @@
      unreadable; 12px is the accessible minimum and the grid absorbs it. */
   --rmk-meta-size: 12px;
   --rmk-meta-track: 0.1em;
-  --rmk-display-track: 0.04em;
+  --rmk-display-track: -0.005em;
+  /* the heavy, narrow industrial cut; goes after any `font:` shorthand,
+     which resets it */
+  --rmk-display-stretch: 78%;
+  /* a hair of cyan and red either side, as if seen through the glass */
+  --lw-fringe: -1.5px 0 rgba(56, 189, 248, 0.6), 1.5px 0 rgba(255, 74, 48, 0.55);
 
   /* Modular scale */
   --rmk-type-1: 1rem;

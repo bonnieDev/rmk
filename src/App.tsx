@@ -335,6 +335,38 @@ function AboutSheet({ live }: { live: boolean }) {
         </div>
       </section>
 
+      <section className="record-section working" aria-labelledby="working-title">
+        <h2 className="section__title" id="working-title">
+          What it’s like to work with me
+        </h2>
+        <div className="working__grid">
+          <div className="working__lead">
+            <p>
+              I’ve been putting my work in front of people for 30 years. That’s 30 years of criticism. It was
+              terrifying when I was young. I did it anyway, and I never stopped.
+            </p>
+            <p>So talk straight with me. If some tiny thing seems off, say it. I won’t be offended. I want to know.</p>
+          </div>
+          <div className="prose">
+            <p>
+              I’ll do the same for you. I’ll tell you when it’s not right, even if I can’t say why yet. We’ll find out
+              why together. When something is right, I’ll say so, and then nobody touches it.
+            </p>
+            <p>
+              I start with a feeling, not a spec. It might come with a folder of pictures, an old TV show, or the way
+              a holographic sticker catches the light. Stay with me. It adds up.
+            </p>
+            <p>
+              I’ll ask to see it early. I think by looking, and I’d rather react to something real than talk about
+              something perfect.
+            </p>
+            <p>I care about details most people will never notice. I put them there for the ones who will.</p>
+            <p>I won’t hand you an idea and disappear. I design and I build, so I know what I’m asking for.</p>
+            <p>You’ll make something you didn’t know you could. That’s the part I like best.</p>
+          </div>
+        </div>
+      </section>
+
       <section id="resume" className="record-section" aria-labelledby="record-title">
         <p className="label">Record</p>
         <h2 className="section__title" id="record-title">

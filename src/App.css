@@ -428,6 +428,31 @@
   color: var(--rmk-ink);
 }
 
+.working {
+  padding-bottom: 0;
+}
+
+/* the promise, large, beside what it's like day to day */
+.working__grid {
+  display: grid;
+  grid-template-columns: minmax(0, 0.85fr) minmax(0, 1fr);
+  gap: clamp(24px, 5vw, 72px);
+  margin-top: 32px;
+}
+
+.working__lead {
+  display: flex;
+  flex-direction: column;
+  gap: var(--rmk-space-4);
+  align-self: start;
+  max-width: 34ch;
+  padding-left: 20px;
+  border-left: 4px solid var(--rmk-amber);
+  font-size: var(--rmk-type-2);
+  line-height: 1.45;
+  color: var(--rmk-ink);
+}
+
 .record {
   margin-top: 32px;
 }
@@ -609,6 +634,7 @@
 
 /* an upright iPad keeps the words beside the photo */
 @media (max-width: 640px) {
+  .working__grid,
   .prose-grid {
     grid-template-columns: minmax(0, 1fr);
   }

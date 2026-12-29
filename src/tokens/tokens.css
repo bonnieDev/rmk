@@ -10,6 +10,7 @@
   --lw-canvas: #06090f;
   --lw-surface: #0b101a;
   --lw-amber: #f59e0b;
+  --rabbit-ground: #dfe6ee; /* behind Jagged Rabbit; never yellow or amber */
   --lw-cyan: #38bdf8;
   --lw-border: rgba(255, 255, 255, 0.14);
   --lw-border-active: rgba(245, 158, 11, 0.65);

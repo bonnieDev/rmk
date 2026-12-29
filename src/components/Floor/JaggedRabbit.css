@@ -1,5 +1,6 @@
 /* The idle screen, on Home and the floor (see JaggedRabbit.tsx): the lights
-   come up amber and Jagged Rabbit is there, black ink, looking back. */
+   come up pale steel and Jagged Rabbit is there, black ink, looking back.
+   Never amber or yellow behind it (Bonnie): with black, that reads as a warning. */
 .rabbit {
   position: fixed;
   inset: 0;
@@ -11,7 +12,7 @@
   gap: 24px;
   padding: 24px;
   color: var(--lw-void);
-  background: var(--lw-amber);
+  background: var(--rabbit-ground);
 }
 
 /* The sheets stop drawing while the rabbit is up: painting all of them under it
@@ -34,7 +35,7 @@
 }
 
 .rabbit__lids ellipse {
-  fill: var(--lw-amber);
+  fill: var(--rabbit-ground);
   stroke: currentColor;
   stroke-width: 7;
 }

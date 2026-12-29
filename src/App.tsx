@@ -395,7 +395,7 @@ function AboutSheet({ live }: { live: boolean }) {
           <div className="tries__sheet">
             <img
               src="/about/rabbits.jpg"
-              alt="Fifteen versions of one rabbit: thin ink lines, a bold brush outline, tiger stripes, a running ink splash, a storybook tiger bunny, two rabbits hugging a glowing amber crystal, a single-line drawing, one built from nuts and bolts, one leaping in white stripes, one made of jagged shards, a folded-paper head, one carved in steel, and a steel one lit from inside. The last square holds the winner, Jagged Rabbit: the jagged shards in black on amber, now with big round cartoon eyes."
+              alt="Fifteen versions of one rabbit: thin ink lines, a bold brush outline, tiger stripes, a running ink splash, a storybook tiger bunny, two rabbits hugging a glowing amber crystal, a single-line drawing, one built from nuts and bolts, one leaping in white stripes, one made of jagged shards, a folded-paper head, one carved in steel, and a steel one lit from inside. The last square holds the winner, Jagged Rabbit: the jagged shards in black on pale steel, now with big round cartoon eyes."
               width={1200}
               height={960}
               loading="lazy"

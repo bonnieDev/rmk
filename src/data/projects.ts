@@ -185,7 +185,7 @@ export const projects: Project[] = [
       'Physics and math, drawn by code. Move a slider and the equation redraws itself; lock it, and that shape is yours alone.',
     role: 'Concept · Art direction · Generative design · Interaction design · Front-end · Built with Gemini and Claude Code',
     pipeline: ['JavaScript math engines', 'Print-ready SVG', 'SHA-256 edition IDs', 'Shopify OS 2.0 theme'],
-    status: { label: 'An Otherly collection', accent: 'yellow' },
+    status: { label: 'On sale at otherly.shop', accent: 'yellow', live: true },
     year: '2026',
     brief: {
       problem:
@@ -193,7 +193,7 @@ export const projects: Project[] = [
       pipeline:
         'Each plate sets a real equation beside the shape it describes: the Lorenz attractor, quantum states, Fourier series, entanglement, the Game of Life. Every one runs on its own JavaScript engine over a shared core, and draws print-ready vector art in the browser as the sliders move. In a Singular Edition the settings are hashed into an ID such as EIG-85B99E4C: the same settings always give the same ID, so two different editions can’t share one. The engines hold line weights and colors to what a press can print. It all sits in the Otherly theme, built to WCAG 2.2 AA.',
       milestone:
-        'The first wave is MONAD, EIGENSTATE and ATTRACTOR, on apparel, posters and everyday objects.',
+        'On sale now: eleven designs on tees, hoodies, mugs and brushed aluminum plates. Buy one as it is, or change the numbers and make a one-of-one.',
     },
     stills: [
       {
@@ -223,7 +223,10 @@ export const projects: Project[] = [
         alt: 'An industrial loft with windows of amber, green and blue glass, each pane etched with a geometric figure. Their colored light falls across the floor and a steel wall that reads Otherly bareMETAL, The equation is universal.',
       },
     ],
-    links: [{ href: 'https://otherly.shop/', label: 'Visit otherly.shop' }],
+    links: [
+      { href: 'https://otherly.shop/collections/the-bare-metal-series', label: 'Shop the collection' },
+      { href: 'https://otherly.shop/products/bare-metal-singular?design=attractor', label: 'Make your own' },
+    ],
     logoPalette: { ink: BASE, accents: [MARK.pale, MARK.cyan, MARK.copper] },
   },
   {

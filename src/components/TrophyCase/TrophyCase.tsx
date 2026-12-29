@@ -1,7 +1,7 @@
 import type { KeyboardEvent } from 'react'
 import { cases, type CaseSpec } from '../../content/cases'
 import { projects, type Project } from '../../data/projects'
-import { Foil } from '../Foil'
+import { World } from '../World'
 import { fullTitleOf } from '../ProjectMedia'
 import './TrophyCase.css'
 
@@ -18,7 +18,7 @@ interface CaseProps {
 }
 
 /**
- * One project behind glass: the picture on holographic foil, and a small plate
+ * One project behind glass: the picture in a lit world of its own, and a small plate
  * that says what it is. The case is a button named by its plate: it brings up
  * the description, and Go inside that opens the project.
  */
@@ -63,13 +63,13 @@ export function Case({ spec, live, openId, onOpen, onPick, onHover, eager = fals
                 decoding="async"
               />
             ) : (
-              // no picture: the name is the picture
+              // no picture: its world is the picture, with the name in it
               <span className="case__word" aria-hidden="true">
                 {p.title} {p.titleEm}
               </span>
             )}
           </span>
-          <Foil foil={spec.foil} seed={i + 1} hole=".case__bay" gloss={Boolean(spec.src)} live={live} />
+          <World world={spec.world} seed={i + 1} hole={spec.src ? '.case__bay' : undefined} gloss live={live} />
         </span>
         <span className="case__plate">
           <span className="case__name">

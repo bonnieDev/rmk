@@ -1,6 +1,6 @@
 /* =========================================================
-   TROPHY CASE — the work on foil, behind glass, with a plate.
-   The light comes from components/Foil and components/Lights.
+   TROPHY CASE — the work in its own lit world, behind glass, with a plate.
+   The light comes from components/World and components/Lights.
    ========================================================= */
 
 .shelves {
@@ -16,9 +16,9 @@
 .shelves__cell--2 { grid-column: span 2; }
 
 .case {
-  /* how much foil shows around the picture */
-  --rim: clamp(12px, 1.9vw, 26px);
-  /* foil left showing under the glass plate; a longer plate laps the picture */
+  /* how much of its world shows around the picture */
+  --rim: clamp(18px, 2.9vw, 38px);
+  /* the world left showing under the glass plate; a longer plate laps the picture */
   --plate: 54px;
   position: relative;
   display: flex;
@@ -74,7 +74,7 @@
   cursor: pointer;
 }
 
-/* The description: slides up over the plate, solid so it reads on any foil */
+/* The description: slides up over the plate, solid so it reads on any world */
 .case__card {
   position: absolute;
   z-index: 2;
@@ -149,7 +149,7 @@
   height: 100%;
   overflow: hidden;
   background: var(--lw-void);
-  /* sunk into the foil */
+  /* sunk into its world */
   box-shadow:
     0 0 0 1px rgba(2, 4, 8, 0.9),
     0 0 14px rgba(2, 4, 8, 0.8);
@@ -169,9 +169,11 @@
   object-fit: cover;
 }
 
-/* The name as the exhibit: solid black behind it, so it reads on any foil */
-.case--type {
-  --rim: clamp(26px, 5vw, 72px);
+/* No picture: the world fills the case and the name stands in it */
+.case--type .case__bay {
+  z-index: 1;
+  background: radial-gradient(ellipse at center, rgba(2, 4, 8, 0.62), transparent 68%);
+  box-shadow: none;
 }
 
 .case__word {
@@ -181,7 +183,9 @@
   font-stretch: 66%;
   text-align: center;
   text-transform: uppercase;
-  text-shadow: var(--lw-fringe);
+  text-shadow:
+    0 0 2px var(--lw-void),
+    0 2px 18px rgba(2, 4, 8, 0.9);
   color: var(--rmk-ink);
 }
 

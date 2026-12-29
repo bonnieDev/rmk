@@ -1,21 +1,22 @@
-import { FOILS, FRAG, VERT, type FoilName } from './shader'
+import { STICKER, VERT } from './sticker'
+import { worldFrag, type WorldName } from './worlds'
 
 /**
- * One WebGL context prints every foil on the page, then each result is copied
- * into that foil's own canvas. It draws only when something changed (a scroll,
+ * One WebGL context lights every world on the page, then each result is copied
+ * into that world's own canvas. It draws only when something changed (a scroll,
  * a finger, a picture developing), so a page at rest costs nothing.
  */
-export interface FoilItem {
+export interface WorldItem {
   canvas: HTMLCanvasElement
-  /** the picture area to leave open; null = foil all over */
+  /** the picture area to leave open; null = the world fills everything */
   hole: () => HTMLElement | null
   img?: HTMLImageElement | null
-  foil: FoilName
+  world: WorldName
   seed: number
   /** gloss and the print-in effect over the picture (not over live demos) */
   gloss: boolean
 }
-interface Item extends FoilItem {
+interface Item extends WorldItem {
   visible: boolean
   born: number
   tex: WebGLTexture | null
@@ -29,7 +30,10 @@ const MAX_TEX = 1024
 const items = new Set<Item>()
 let gl: WebGLRenderingContext | null | undefined
 let glCanvas: HTMLCanvasElement
-let u: Record<string, WebGLUniformLocation | null> = {}
+type Uniforms = Record<string, WebGLUniformLocation | null>
+let u: Uniforms = {}
+/** each world's program, built the first time it's needed; null = it failed */
+const programs = new Map<WorldName, { prog: WebGLProgram; u: Uniforms } | null>()
 let raf = 0
 const aim = { x: 0, y: 0 }
 const now = { x: 0, y: 0 }
@@ -42,39 +46,50 @@ function start(): boolean {
   glCanvas = document.createElement('canvas')
   gl = glCanvas.getContext('webgl', { premultipliedAlpha: true, alpha: true, antialias: false, preserveDrawingBuffer: true })
   if (!gl) return false
-  const g = gl
-  const prog = g.createProgram()!
-  for (const [type, src] of [
-    [g.VERTEX_SHADER, VERT],
-    [g.FRAGMENT_SHADER, FRAG],
-  ] as const) {
-    const s = g.createShader(type)!
-    g.shaderSource(s, src)
-    g.compileShader(s)
-    g.attachShader(prog, s)
-  }
-  g.linkProgram(prog)
-  if (!g.getProgramParameter(prog, g.LINK_STATUS)) {
-    gl = null
-    return false
-  }
-  g.useProgram(prog)
-  g.bindBuffer(g.ARRAY_BUFFER, g.createBuffer())
-  g.bufferData(g.ARRAY_BUFFER, new Float32Array([-1, -1, 3, -1, -1, 3]), g.STATIC_DRAW)
-  g.enableVertexAttribArray(0)
-  g.bindAttribLocation(prog, 0, 'a')
-  g.vertexAttribPointer(g.getAttribLocation(prog, 'a'), 2, g.FLOAT, false, 0, 0)
-  u = Object.fromEntries(
-    ['uR', 'uOrigin', 'uDpr', 'uTilt', 'uHole', 'uCover', 'uReveal', 'uTex', 'uGloss', 'uFoil', 'uSeed'].map((n) => [
-      n,
-      g.getUniformLocation(prog, n),
-    ]),
-  )
+  gl.bindBuffer(gl.ARRAY_BUFFER, gl.createBuffer())
+  gl.bufferData(gl.ARRAY_BUFFER, new Float32Array([-1, -1, 3, -1, -1, 3]), gl.STATIC_DRAW)
+  gl.enableVertexAttribArray(0)
+  gl.vertexAttribPointer(0, 2, gl.FLOAT, false, 0, 0)
   // the browser took the graphics memory back: the plain steel shows instead
   glCanvas.addEventListener('webglcontextlost', () => {
     gl = null
     items.forEach((it) => (it.canvas.width = 0))
   })
+  return true
+}
+
+function useWorld(g: WebGLRenderingContext, name: WorldName): boolean {
+  let p = programs.get(name)
+  if (p === undefined) {
+    const prog = g.createProgram()!
+    for (const [type, src] of [
+      [g.VERTEX_SHADER, VERT],
+      [g.FRAGMENT_SHADER, name === 'sticker' ? STICKER : worldFrag(name)],
+    ] as const) {
+      const s = g.createShader(type)!
+      g.shaderSource(s, src)
+      g.compileShader(s)
+      if (import.meta.env.DEV && !g.getShaderParameter(s, g.COMPILE_STATUS)) console.error(name, g.getShaderInfoLog(s))
+      g.attachShader(prog, s)
+    }
+    g.bindAttribLocation(prog, 0, 'a')
+    g.linkProgram(prog)
+    p = g.getProgramParameter(prog, g.LINK_STATUS)
+      ? {
+          prog,
+          u: Object.fromEntries(
+            ['uR', 'uOrigin', 'uDpr', 'uTilt', 'uHole', 'uCover', 'uReveal', 'uTex', 'uGloss', 'uSeed'].map((n) => [
+              n,
+              g.getUniformLocation(prog, n),
+            ]),
+          ),
+        }
+      : null
+    programs.set(name, p)
+  }
+  if (!p) return false
+  g.useProgram(p.prog)
+  u = p.u
   return true
 }
 
@@ -91,7 +106,7 @@ function texture(it: Item) {
   try {
     gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGB, gl.RGB, gl.UNSIGNED_BYTE, c)
   } catch {
-    // a picture from another site can't be read; it fades up from foil instead
+    // a picture from another site can't be read; it fades up from its world instead
     gl.deleteTexture(t)
     it.img = null
     return
@@ -111,9 +126,11 @@ function draw(it: Item, t: number): boolean {
   const w = canvas.offsetWidth
   const h = canvas.offsetHeight
   if (!w || !h) return false
-  texture(it)
+  if (!useWorld(gl, it.world)) return false
+  // only the sticker prints the picture itself
+  if (it.world === 'sticker') texture(it)
   // hold the first frame until the picture is here to print
-  if (it.img && !it.tex && !it.img.complete) it.born = t
+  if (it.img && !it.img.complete) it.born = t
   const reveal = calm || !it.gloss ? 1 : Math.min(1, (t - it.born) / DEVELOP_MS)
 
   const dpr = Math.min(window.devicePixelRatio || 1, MAX_DPR)
@@ -161,7 +178,6 @@ function draw(it: Item, t: number): boolean {
   gl.uniform1f(u.uReveal, reveal)
   gl.uniform1f(u.uTex, it.tex ? 1 : 0)
   gl.uniform1f(u.uGloss, it.gloss ? 1 : 0)
-  gl.uniform1i(u.uFoil, FOILS[it.foil])
   gl.uniform1f(u.uSeed, it.seed)
   gl.drawArrays(gl.TRIANGLES, 0, 3)
 
@@ -213,7 +229,7 @@ function listen() {
   window.addEventListener('touchmove', (e) => point(e.touches[0].clientX, e.touches[0].clientY), { passive: true })
 }
 
-export function addFoil(input: FoilItem): () => void {
+export function addWorld(input: WorldItem): () => void {
   if (!start()) return () => {}
   listen()
   const it: Item = { ...input, visible: false, born: 0, tex: null }

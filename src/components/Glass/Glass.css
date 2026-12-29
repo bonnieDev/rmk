@@ -19,7 +19,7 @@
   pointer-events: none;
 }
 
-/* marks where the work is, so the foil leaves it open */
+/* marks where the work is, so the world leaves it open */
 .glass__hole {
   position: absolute;
   inset: var(--pane);
@@ -63,7 +63,7 @@
   box-shadow: 0 0 12px rgba(56, 189, 248, 0.2);
 }
 
-/* the foil between the panes (components/Foil) */
-.glass__panes .foil {
+/* the world between the panes (components/World) */
+.glass__panes .world {
   opacity: 0.85;
 }

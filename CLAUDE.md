@@ -252,8 +252,12 @@ as a bug, not a polish note.
   lights (Amber, Cyan, Ember, Daylight) are the same page with different values
   for the same few CSS names. Axe clean in all four. The light moves in once on
   arrival, never again by itself; under reduced motion it starts in place and
-  only follows a tap or the sliders. The page never names a price, and never says it is
-  for sale yet: it's being packaged (Bonnie, 2026-12-29).
+  only follows a tap or the sliders. The demo never names a price. The
+  project page shows the planned numbered editions (`editions` in `projects.ts`:
+  one of one, 10, 50) and says nothing is on sale yet: keep both until Bonnie
+  says it's open. SNBN is priced differently, so no prices for it (Bonnie, 2026-12-29).
+- **SNBN's book** (`companion` in `projects.ts`): only the title, cover and a
+  line about it. Never quote the manuscript.
 
 - **SNBN demo** (2026-12-29): every line and sound is captioned and announced
   politely, with a transcript, Pause, and a flat Lite studio. Focus moves to

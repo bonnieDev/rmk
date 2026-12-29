@@ -122,6 +122,33 @@ export function ProjectSheet({ project, num, next, live }: ProjectSheetProps) {
           </div>
         </dl>
 
+        {project.companion ? (
+          <section className="psheet__book">
+            <img src={project.companion.src} alt={project.companion.alt} width={640} height={960} loading="lazy" decoding="async" />
+            <div>
+              <h2>{project.companion.heading}</h2>
+              <p>{project.companion.text}</p>
+            </div>
+          </section>
+        ) : null}
+
+        {project.editions ? (
+          <section className="psheet__editions">
+            <h2>{project.editions.heading}</h2>
+            <p>{project.editions.intro}</p>
+            <ul>
+              {project.editions.runs.map((run) => (
+                <li key={run.name}>
+                  <h3>{run.name}</h3>
+                  <p>{run.what}</p>
+                  <p className="psheet__price">{run.price}</p>
+                </li>
+              ))}
+            </ul>
+            <p className="psheet__note">{project.editions.note}</p>
+          </section>
+        ) : null}
+
         <dl className="psheet__spec">
           <div>
             <dt>Role</dt>

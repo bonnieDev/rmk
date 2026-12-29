@@ -37,6 +37,22 @@ export interface ProjectStill {
   clip?: string
 }
 
+/** How a piece of work is sold, in numbered runs like prints (Lightwire) */
+export interface ProjectEditions {
+  heading: string
+  intro: string
+  runs: { name: string; what: string; price: string }[]
+  note: string
+}
+
+/** Something that goes with the project, with its picture (SNBN's book) */
+export interface ProjectCompanion {
+  heading: string
+  text: string
+  src: string
+  alt: string
+}
+
 export interface ProjectStatus {
   label: string
   accent: ProjectAccent
@@ -72,6 +88,9 @@ export interface Project {
   /** Machine-readable year for <time datetime> */
   year: string
   brief: ProjectBrief
+  /** Extra sections under the brief */
+  editions?: ProjectEditions
+  companion?: ProjectCompanion
   logoPalette: LogoPalette
   /** Optional still cover image, shown in the expanded drawer */
   cover?: string
@@ -227,6 +246,12 @@ export const projects: Project[] = [
       milestone:
         'On the air at otherly.shop with real products. The one here shows the same products at today’s prices, with a pretend cart. The show is scripted today, and live AI hosts could plug into the same checks later. Next: slots for other indie makers.',
     },
+    companion: {
+      heading: 'There’s a book, too',
+      text: 'The show comes out of two years of building Skull & Beau’s world. Doctore Yeo, the expert on the old TV, even has his own self-help book. I’m writing “Don’t Eat the Sadness” entirely in his voice: eleven chapters of terrible advice, given with total confidence.',
+      src: '/projects/snbn/book.jpg',
+      alt: 'Book cover: Doctore Yeo in glowing pixel art, arms crossed in a black turtleneck, with blue glasses. It reads “Don’t Eat the Sadness, by Doctore Yeo, Ph.D. (Pretty Hilarious Dude)”.',
+    },
     cover: '/projects/snbn/cover.jpg',
     demoEmbed: '/demos/snbn-live.html',
     links: [{ href: 'https://otherly.shop/pages/snbn', label: 'Watch it on otherly.shop' }],
@@ -334,6 +359,17 @@ export const projects: Project[] = [
         'Every part reads from one short set of names: ground, light, edge, ink. Swap those and the page has a new light source, from amber to full daylight. The rules never move: square corners, one-pixel lines, spacing in steps of four, and one color that means “this is live.” The demo is ordinary HTML and CSS, so the headline and its shadows are real text. It works by touch or keyboard, and all four lights were checked against WCAG 2.2 AA.',
       milestone:
         'Running on rmk.systems now. Next I’m packaging it so other people can build on it. If you want it for your site, message me.',
+    },
+    editions: {
+      heading: 'Numbered, like prints',
+      intro:
+        'This is how I plan to sell themes. You’ll always know how many other sites can look like yours, and when an edition is gone, it’s gone.',
+      runs: [
+        { name: 'One of one', what: 'A world made for one company and never sold again.', price: 'From around $5,000' },
+        { name: 'Edition of 10', what: 'A small run, for a brand that wants something rare.', price: 'Around $1,500 each' },
+        { name: 'Edition of 50', what: 'The open door. Forty-nine other sites, and that’s all.', price: 'Around $500 each' },
+      ],
+      note: 'Each one comes with a numbered certificate. Nothing is on sale yet, and the prices are a first sketch.',
     },
     cover: '/projects/lightwire/cover.jpg',
     demoEmbed: '/demos/lightwire.html',

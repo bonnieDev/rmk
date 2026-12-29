@@ -111,6 +111,10 @@ function fromHash(hash: string, ids: string[]): { id: string; anchor?: string } 
   return ids.includes(id) ? { id } : { id: 'home' }
 }
 
+/** Refresh always goes back to Home (Bonnie). A link to a project, opened fresh, still lands there */
+const refreshed = () =>
+  (performance.getEntriesByType('navigation')[0] as PerformanceNavigationTiming | undefined)?.type === 'reload'
+
 const hashFor = (id: string) => (id === 'home' ? location.pathname + location.search : `#${id}`)
 
 /**
@@ -123,7 +127,7 @@ export function Floor({ sheets, onLand, onOverview }: FloorProps) {
     const { w, h } = pageSize()
     return computeLayout(w, h, ids)
   })
-  const [start] = useState(() => fromHash(location.hash, ids))
+  const [start] = useState(() => fromHash(refreshed() ? '' : location.hash, ids))
   const [focusId, setFocusId] = useState<string | null>(start.id)
   const [up, setUp] = useState(false)
   const [flying, setFlying] = useState(false)
@@ -386,12 +390,16 @@ export function Floor({ sheets, onLand, onOverview }: FloorProps) {
 
   // first paint: land on the address's sheet with no flight
   useLayoutEffect(() => {
-    // a reload keeps the trail; a fresh arrival starts one
-    const known = floorHistory()
+    // coming back from another page keeps the trail; a fresh arrival or a refresh starts one
+    const known = refreshed() ? null : floorHistory()
     if (known) setBackTo(known.rmkPrev)
     else {
       try {
-        window.history.replaceState({ rmkDepth: 0, rmkPrev: null } satisfies FloorHistory, '')
+        window.history.replaceState(
+          { rmkDepth: 0, rmkPrev: null } satisfies FloorHistory,
+          '',
+          refreshed() ? location.pathname + location.search : undefined,
+        )
       } catch {
         /* file:// and sandboxed frames */
       }

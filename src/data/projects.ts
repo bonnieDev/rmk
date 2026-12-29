@@ -43,6 +43,8 @@ export interface ProjectEditions {
   intro: string
   runs: { name: string; what: string; price: string }[]
   note: string
+  /** Adds the "make up your own" tool under it (Lightwire) */
+  maker?: boolean
 }
 
 /** Something that goes with the project, with its picture (SNBN's book) */
@@ -388,6 +390,7 @@ export const projects: Project[] = [
         { name: 'Edition of 50', what: 'The open door. Forty-nine other sites, and that’s all.', price: 'Around $500 each' },
       ],
       note: 'Each one comes with a numbered certificate. Nothing is on sale yet, and the prices are a first sketch.',
+      maker: true,
     },
     cover: '/projects/lightwire/cover.jpg',
     demoEmbed: '/demos/lightwire.html',

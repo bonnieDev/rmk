@@ -5,6 +5,7 @@ import { ProjectMedia, fullTitleOf, hasMedia, posterOf } from '../ProjectMedia'
 import { SheetMast } from '../SheetMast'
 import { useSheetLights } from '../Lights'
 import { GlassPanes } from '../Glass'
+import { EditionMaker } from '../EditionMaker'
 import { GlyphMark } from '../Glyph'
 import { worldOf } from '../../content/cases'
 import { track } from '../../analytics'
@@ -146,6 +147,7 @@ export function ProjectSheet({ project, num, next, live }: ProjectSheetProps) {
               ))}
             </ul>
             <p className="psheet__note">{project.editions.note}</p>
+            {project.editions.maker ? <EditionMaker /> : null}
           </section>
         ) : null}
 

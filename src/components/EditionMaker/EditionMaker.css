@@ -1,0 +1,147 @@
+.maker {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: clamp(24px, 4vw, 48px);
+  margin-top: 40px;
+}
+
+.maker__controls {
+  display: grid;
+  gap: 20px;
+  align-content: start;
+}
+
+.maker h3 {
+  margin: 0;
+  font-size: 26px;
+  font-weight: 800;
+  line-height: 1.1;
+}
+
+.maker__controls > p {
+  max-width: 46ch;
+  margin: -10px 0 0;
+  font-size: 16px;
+  line-height: 1.55;
+}
+
+.maker__field {
+  display: grid;
+  gap: 8px;
+}
+
+.maker__field label {
+  font-size: 15px;
+  font-weight: 600;
+}
+
+.maker__field input[type='text'] {
+  width: 100%;
+  min-height: 48px;
+  padding: 0 14px;
+  border: 1px solid var(--rmk-ink-muted);
+  border-radius: 0;
+  background: var(--rmk-ground);
+  font: 500 18px / 1 var(--rmk-font-body);
+  color: var(--rmk-ink);
+}
+
+.maker__field input::placeholder {
+  color: var(--rmk-ink-muted);
+  opacity: 1;
+}
+
+.maker__field input[type='range'] {
+  width: 100%;
+  height: 44px;
+  margin: 0;
+  accent-color: var(--rmk-amber);
+  cursor: pointer;
+  /* a sideways drag moves the slider; up and down still scrolls the page */
+  touch-action: pan-y;
+}
+
+.maker input:focus-visible {
+  outline: 3px solid var(--rmk-focus);
+  outline-offset: 2px;
+}
+
+.maker__presets {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.maker__presets .pill {
+  min-height: 44px;
+}
+
+.maker__presets .pill[aria-pressed='true'] {
+  border-color: var(--rmk-amber);
+  color: var(--rmk-amber);
+}
+
+.maker__cert {
+  display: flex;
+  flex-direction: column;
+  padding: 20px;
+  background: var(--rmk-amber);
+  color: #06090f;
+}
+
+.maker__blocks {
+  display: grid;
+  flex: 1;
+  grid-template-columns: repeat(var(--cols), minmax(0, 1fr));
+  gap: 4px;
+  min-height: 210px;
+}
+
+.maker__blocks span {
+  background: #06090f;
+}
+
+.maker__cert p {
+  margin: 0;
+  color: inherit;
+}
+
+.maker__cert .maker__name {
+  margin-top: 20px;
+  font-size: clamp(26px, 3.4vw, 38px);
+  font-weight: 800;
+  line-height: 1.05;
+  overflow-wrap: anywhere;
+}
+
+.maker__cert .maker__edition {
+  margin-top: 8px;
+  font-size: 18px;
+  font-weight: 600;
+}
+
+.maker__cert dl {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px;
+  margin: 18px 0 0;
+  padding-top: 14px;
+  border-top: 2px solid #06090f;
+}
+
+.maker__cert dt {
+  font-size: 14px;
+}
+
+.maker__cert dd {
+  margin: 2px 0 0;
+  font-size: 18px;
+  font-weight: 700;
+  overflow-wrap: anywhere;
+}
+
+@media (max-width: 640px) {
+  .maker {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}

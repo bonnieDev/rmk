@@ -16,7 +16,7 @@ type Phase = 'bidding' | 'once' | 'twice' | 'sold'
 
 interface Auction {
   /** the whole sale is decided up front, so it can be skipped to the end */
-  bids: { amount: number; paddle: number }[]
+  bids: { amount: number; paddle: number; deposit: number }[]
   at: number
   phase: Phase
 }
@@ -34,16 +34,20 @@ const round = (n: number) => {
   return Math.ceil(n / step) * step
 }
 
-/** A pretend sale: the asking price opens it, and nine bids carry it up */
+/** What it takes to get in: a tenth of the bid you join with */
+const DEPOSIT = 0.1
+
+/**
+ * A pretend sale. The first paddle opens at the asking price; each one after
+ * joins at a higher bid, so its deposit is higher too.
+ */
 function makeAuction(price: number): Auction {
   const bids: Auction['bids'] = []
-  let amount = round(Math.max(price, 10))
-  let paddle = 0
-  for (let i = 0; i < 9; i++) {
-    let next = paddle
-    while (next === paddle) next = 2 + Math.floor(Math.random() * 96)
-    paddle = next
-    bids.push({ amount, paddle })
+  const paddles = new Set<number>()
+  while (paddles.size < 9) paddles.add(2 + Math.floor(Math.random() * 96))
+  let amount = Math.max(price, 10)
+  for (const paddle of paddles) {
+    bids.push({ amount, paddle, deposit: Math.round(amount * DEPOSIT) })
     amount = round(amount * (1.12 + Math.random() * 0.4))
   }
   return { bids, at: 0, phase: 'bidding' }
@@ -181,7 +185,7 @@ export function EditionMaker() {
         <button type="button" className="maker__auction" onClick={sell}>
           {running ? 'Skip to the hammer' : auction ? 'Auction it again' : 'Take it to auction'}
         </button>
-        <p className="maker__note">It’s a pretend auction, and the bids are made up.</p>
+        <p className="maker__note">The first person puts down 10% of your price to open it. Everyone after that puts down 10% of their own bid to join, so waiting costs more. This one is pretend, and the bids are made up.</p>
         {/* each call is announced, not each bid */}
         <p className="visually-hidden" role="status">
           {auction && bid
@@ -193,6 +197,20 @@ export function EditionMaker() {
       </div>
 
       <div className="maker__cert">
+        {auction ? (
+          <ol className="maker__cascade" aria-label="Deposits put down, in order">
+            {auction.bids.map((b, i) => (
+              <li
+                key={b.paddle}
+                data-in={i <= auction.at || undefined}
+                aria-hidden={i > auction.at}
+                style={{ '--w': `${52 + i * 6}%` } as React.CSSProperties}
+              >
+                <span>Paddle {b.paddle}</span> <b>{usd(b.deposit)}</b>
+              </li>
+            ))}
+          </ol>
+        ) : (
         <div
           className="maker__blocks"
           aria-hidden="true"
@@ -202,6 +220,7 @@ export function EditionMaker() {
             <span key={i} />
           ))}
         </div>
+        )}
         <p className="maker__name">{name.trim() || 'Your best work'}</p>
         <p className="maker__edition" role="status">
           {edition}, {usd(price)}
@@ -213,8 +232,10 @@ export function EditionMaker() {
             <p className="maker__bid">{usd(bid.amount)}</p>
             <p>
               {auction.phase === 'sold'
-                ? `You asked for ${usd(price)}. Paddle ${bid.paddle} had other ideas.`
-                : `Paddle ${bid.paddle}, for No. 1 of ${count}`}
+                ? `You asked for ${usd(price)}. Paddle ${bid.paddle} had other ideas. Their ${usd(bid.deposit)} counts toward the price, and everyone else gets theirs back.`
+                : auction.at === 0
+                  ? `Paddle ${bid.paddle} put down ${usd(bid.deposit)} to open it.`
+                  : `Paddle ${bid.paddle} put down ${usd(bid.deposit)} to join.`}
             </p>
             {auction.phase === 'sold' ? (
               <p className="maker__room">

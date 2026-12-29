@@ -292,6 +292,31 @@ export const projects: Project[] = [
     logoPalette: { ink: BASE, accents: [MARK.cyan, MARK.copper, MARK.pale] },
   },
   {
+    id: 'lightwire',
+    group: 'interfaces',
+    title: 'Lightwire',
+    category: 'WEBSITE THEME',
+    what: 'A website theme that runs on light',
+    tagline:
+      'Dark steel, hard light and square corners. It’s the theme this whole site is built on, and the first one I’m getting ready to license.',
+    role: 'Concept · Art direction · Design system · Front-end · Built with Gemini and Claude Code',
+    pipeline: ['CSS tokens', 'React', 'WebGL light', 'WCAG 2.2 AA'],
+    status: { label: 'Running this site', accent: 'cyan', live: true },
+    year: '2026',
+    brief: {
+      problem:
+        'Most website themes are a layout with a color picker. Change the color and it’s still the same site. I wanted a theme where the light does the work, so changing one thing changes how the whole place feels.',
+      pipeline:
+        'Every part reads from one short set of names: ground, light, edge, ink. Swap those and the page has a new light source, from amber to full daylight. The rules never move: square corners, one-pixel lines, spacing in steps of four, and one color that means “this is live.” The demo is ordinary HTML and CSS, so the headline and its shadows are real text. It works by touch or keyboard, and all four lights were checked against WCAG 2.2 AA.',
+      milestone:
+        'Running on rmk.systems now. Next I’m packaging it so other people can build on it. If you want it for your site, message me.',
+    },
+    cover: '/projects/lightwire/cover.jpg',
+    demoEmbed: '/demos/lightwire.html',
+    links: [{ href: 'https://www.linkedin.com/in/rmksystems', label: 'Message me about licensing' }],
+    logoPalette: { ink: BASE, accents: [MARK.cyan, MARK.copper, MARK.pale] },
+  },
+  {
     id: 'camel-symbolic-airlock',
     group: 'interfaces',
     title: 'CaMeL Symbolic',

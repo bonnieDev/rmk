@@ -3,7 +3,7 @@
  * moves between them. Bonnie edits this file; components only read it.
  * See docs/FLOOR-CAMERA.md.
  *
- * Desktop is a 5 × 4 floor with Home in the middle of the top three rows. Her original 3 × 3 sits in
+ * Desktop is a 5 × 5 floor with Home in the middle of the top three rows. Her original 3 × 3 sits in
  * columns 1–3 unchanged; the outer columns hold the rest of the index.
  * Keep every rotation under 3°: curated, not a messy pile.
  */
@@ -16,7 +16,7 @@ export interface FloorSpot {
 }
 
 export const floor = {
-  grid: { cols: 5, rows: 4, gapX: 0.22, gapY: 0.3 },
+  grid: { cols: 5, rows: 5, gapX: 0.22, gapY: 0.3 },
   sheets: [
     // Complex interfaces and accessibility sit around Home; creative work on the outside
     { id: 'kitty-n-pip', col: 0, row: 0, rotation: -2.4 },
@@ -45,6 +45,9 @@ export const floor = {
     { id: 'kinedic-drop', col: 3, row: 3, rotation: -1.9 },
     // right edge again, so its long label has open floor beside it
     { id: 'camel-symbolic-airlock', col: 4, row: 3, rotation: 2.1 },
+
+    // the fifth row starts under the middle; four more fit beside it
+    { id: 'lightwire', col: 2, row: 4, rotation: -1.1 },
   ] satisfies FloorSpot[],
   /** Jagged Rabbit: ms the floor waits, untouched, before the idle screen */
   idleMs: 18000,

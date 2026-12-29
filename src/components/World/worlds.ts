@@ -198,6 +198,15 @@ vec3 scene(vec2 p){ vec2 v=p-R*.5; float r=length(v), a=atan(v.y,v.x); float m=l
   float lb=mr*.15; c=mix(c,vec3(.012,.018,.03)+A*exp(-abs(r-lb)*.25)*.8,smoothstep(lb+1.,lb-1.,r)); return c+C*exp(-abs(v.y)/2.5)*exp(-abs(v.x)/(R.x*.3))*.35; }
 vec4 over(vec2 p){ return vec4(0.); }`,
 
+  /** Lightwire: a hot wire strung around the frame, on rough concrete (the amber tube, Kinematic Shadows) */
+  filament: `
+vec3 scene(vec2 p){ vec4 h=uHole.z>0.?uHole:vec4(R*.14,R*.72); vec2 c=h.xy+h.zw*.5; float rim=max(6.,min(h.x,h.y)*.5);
+  float d=abs(box(p,c,h.zw*.5+rim)+1.6*sin((p.x+p.y)*.09)); vec2 l=vec2(R.x*(.5+.9*T.y+.35*T.x),R.y*(.12+.3*abs(T.y)));
+  float hot=.22+1.5*exp(-dot((p-l)/R,(p-l)/R)*7.); float con=.55+.6*fbm(p*.05)+.25*ns(p*.6); float pit=smoothstep(.8,.86,ns(p*.11));
+  vec3 A=vec3(1.,.55,.1); vec3 k=vec3(.028,.032,.042)*con*(1.-.6*pit); k+=A*con*(1.-.5*pit)*(exp(-d*.07)*.34+exp(-d*.018)*.1)*hot;
+  float knot=smoothstep(3.2,2.,length(vec2(mod(p.x+p.y,58.)-29.,d*1.6))); return k+mix(A,vec3(1.,.93,.78),hot*.6)*(exp(-d*d*.35)*1.7+exp(-d*.42)*.55)*hot+vec3(1.,.85,.6)*knot*hot*.5; }
+vec4 over(vec2 p){ return vec4(0.); }`,
+
   /** Frostbyte: cold light from inside the ice (the blue core) */
   ice: `
 vec3 scene(vec2 p){ vec2 l=R*vec2(.5+T.x*.5+T.y*.6,.55-T.y*.3); vec2 w=p+18.*vec2(fbm(p*.02),fbm(p*.02+5.)); vec3 a=cells(w*.013), b=cells(w*.034+3.); float r=length((p-l)/R); float core=exp(-r*r*5.5); float fa=h1(a.yz), fb=h1(b.yz+2.);

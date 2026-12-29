@@ -89,8 +89,11 @@ export function aerialCam(L: Layout, around: Placed | undefined, flat: boolean):
     const s = Math.min(1 / 1.5, L.H / (3 * L.H + 2 * L.H * floor.grid.gapY)) * 0.9
     return { cx: p.cx, cy: p.cy, s, rz: 0, tilt }
   }
-  const s = Math.min(L.W / L.spanW, L.H / L.spanH) * 0.86
-  return { cx: L.center.cx, cy: L.center.cy, s, rz: 0, tilt }
+  // room for the hint above, and for the last row's names and the buttons below
+  const top = Math.min(56, L.H * 0.08)
+  const bottom = Math.min(150, L.H * 0.2)
+  const s = Math.min((L.W / L.spanW) * 0.86, (L.H - top - bottom) / L.spanH)
+  return { cx: L.center.cx, cy: L.center.cy + (bottom - top) / 2 / s, s, rz: 0, tilt }
 }
 
 /** The pull-up: both the clicked row and the target in frame */

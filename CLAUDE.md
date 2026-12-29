@@ -121,11 +121,11 @@ without asking.
 | `view_from_above` | `from` (sheet id) | The camera pulls all the way up (masthead button or Esc) |
 | `nav_click` | `section` | Masthead navigation |
 | `resume_open` | — | Résumé link |
-| `contact_click` | `from` (manifest / record / footer / `project: <id>` for a project's LinkedIn button, e.g. Tripwire's case-study request) | Any "contact me on LinkedIn" link. LinkedIn is the only contact on the site: no email, no phone |
+| `contact_click` | `from` (manifest / record / footer / `project: <id>` for a project's LinkedIn button, e.g. Tripwire's case-study request, Lightwire's licensing) | Any "contact me on LinkedIn" link. LinkedIn is the only contact on the site: no email, no phone |
 | `video_sound_on` | `video` | Sound toggled on |
 | `video_progress` | `video`, `percent` (25/50/75/100) | Watched with sound to that point |
 | `song_play` / `song_complete` | `demo`, `song_title` | Listening Room; Color Dance (a visitor's own song is always `own song`, never its name) |
-| `demo_interact` | `demo`, `action` | Decoder: `ring_drag`, `ring_keys`, `ring_buttons`, `type_message`, `race`. Kinedic drop: `replay`. Skull live (`skull-live.html`): `start`, `start_muted`, `song_pick`, `pause`, `resume`, `camera`, `shop`, `finish`, `section_<name>`. Bunny Anarcade (`bunny-anarcade.html`): `start`, `play_again`, `exit`, `shop`, `game_over` (never the score). Color Dance (`color-dance.html`): `start` (Turn on sound or Dance), `stop` (Cancel or Stop), `pick_color`, `pick_blue`, `palette`, `own_song` (never the file name). Kinedic Bloom: none (the “Shaky hands?” button was removed 2026-11-11). Nothing Bloom notices about a visitor is ever sent (Use Policy) |
+| `demo_interact` | `demo`, `action` | Decoder: `ring_drag`, `ring_keys`, `ring_buttons`, `type_message`, `race`. Kinedic drop: `replay`. Skull live (`skull-live.html`): `start`, `start_muted`, `song_pick`, `pause`, `resume`, `camera`, `shop`, `finish`, `section_<name>`. Bunny Anarcade (`bunny-anarcade.html`): `start`, `play_again`, `exit`, `shop`, `game_over` (never the score). Color Dance (`color-dance.html`): `start` (Turn on sound or Dance), `stop` (Cancel or Stop), `pick_color`, `pick_blue`, `palette`, `own_song` (never the file name). Lightwire (`lightwire.html`): `move_light`, `pick_theme`, `play_motion`. Kinedic Bloom: none (the “Shaky hands?” button was removed 2026-11-11). Nothing Bloom notices about a visitor is ever sent (Use Policy) |
 
 Registered custom dimensions (Bonnie to confirm in GA): `part`, `control`, `section`, `project`, `group`,
 `video`, `percent`, `song_title`, `demo`, `action`, `last_section`, `from`.
@@ -232,6 +232,15 @@ as a bug, not a polish note.
   She finds bass drops when a song loads (6+ beats without low end, then low
   end that stays) and splashes into a puddle on each, then comes back in full
   color. No splash under reduced motion.
+
+- **Lightwire demo** (`public/demos/lightwire.html`, 2026-12-29): a light the
+  visitor moves by touch, mouse or two labeled sliders, so dragging is never the
+  only way; the headline is real text and its shadows are hidden copies. Four
+  lights (Amber, Cyan, Ember, Daylight) are the same page with different values
+  for the same few CSS names. Axe clean in all four. The light moves in once on
+  arrival, never again by itself; under reduced motion it starts in place and
+  only follows a tap or the sliders. The page never names a price, and never says it is
+  for sale yet: it's being packaged (Bonnie, 2026-12-29).
 
 ### Known gaps (not yet fixed)
 

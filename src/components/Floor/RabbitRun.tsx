@@ -1,5 +1,6 @@
 import { useEffect, useRef, type RefObject } from 'react'
 import { RABBIT_PATH } from '../Rabbit/art'
+import { Carrot, growCarrot } from './Carrot'
 import './RabbitRun.css'
 
 export interface Point {
@@ -10,8 +11,12 @@ export interface Point {
 interface Props {
   /** where the visitor's cursor (or last touch) was */
   cursor: Point | null
-  /** the case he's heading for: the hole opens there if it's on screen */
-  target: () => Element | null
+  /** the project whose hole he's taking you down */
+  target: string
+  /** he's got the carrot: the floor drops out. Resolves when the holes are there */
+  onDrop: (id: string, at: Point) => Promise<void>
+  /** he lands, or pushes off: the floor dips under him */
+  onLand: (x: number, y: number, amount: number) => void
   /** set once he's out: from here moving the mouse doesn't shake him off */
   outRef: RefObject<boolean>
   /** set by a press, a key or the wheel: he lets go and nothing opens */
@@ -19,8 +24,8 @@ interface Props {
   onDone: () => void
 }
 
-/** ms: the buzz, he comes out, looks at you, runs for the cursor, bites, drags it to the hole, and you fall in */
-const T = { buzz: 1700, out: 260, look: 420, dash: 780, bite: 420, drag: 1250, fall: 1300 }
+/** ms: the buzz, he comes out, looks at you, runs for the carrot, bites; then each hop, the crouch after it, and the last one, in */
+const T = { buzz: 900, out: 260, look: 420, dash: 780, bite: 420, hop: 560, crouch: 190, sink: 720 }
 /** a glitch every GAP ms, never more than three in a second (WCAG 2.3.1) */
 const GAP = 380
 const GLITCH = 120
@@ -35,20 +40,6 @@ const CUTS = [
   '-80,520 470,430 420,500 940,400 940,610 380,690 430,625 -80,720',
   '-80,720 430,625 380,690 940,610 940,940 -80,940',
 ]
-
-/** The rabbit hole's torn edge, about 1 across from the middle */
-const HOLE = [
-  [0, 1.08], [9, 0.72], [27, 0.86], [34, 0.66], [58, 0.98], [66, 0.74], [81, 0.8], [96, 0.64],
-  [118, 1.02], [124, 0.78], [149, 0.7], [163, 0.95], [171, 0.76], [188, 1.1], [197, 0.68], [221, 0.84],
-  [229, 0.62], [247, 0.94], [262, 0.7], [283, 0.88], [290, 0.66], [312, 1.04], [321, 0.75], [344, 0.7],
-]
-  .map(([deg, r]) => {
-    const a = (deg / 180) * Math.PI
-    return `${(Math.cos(a) * r).toFixed(3)},${(Math.sin(a) * r).toFixed(3)}`
-  })
-  .join(' ')
-/** the walls going past on the way down; odd, so the bottom is black */
-const RINGS = 5
 
 const clamp = (v: number, a: number, b: number) => Math.min(b, Math.max(a, v))
 const inOut = (t: number) => (t < 0.5 ? 2 * t * t : 1 - (-2 * t + 2) ** 2 / 2)
@@ -67,18 +58,17 @@ function bolt(a: Point, b: Point, t: number, teeth: number, size: number): Point
 
 /**
  * Jagged Rabbit's run (Bonnie): the middle of the page buzzes, he comes out of
- * it, glitches across, grabs the cursor and takes it down a rabbit hole, which
- * comes out in one of the worlds.
+ * it, glitches across and bites the carrot the cursor has turned into. The floor
+ * drops out, and he hops across the rabbit holes with it and jumps down one.
  * Decorative; the floor's live region says what's happening in words.
  */
-export function RabbitRun({ cursor, target, outRef, caughtRef, onDone }: Props) {
+export function RabbitRun({ cursor, target, outRef, caughtRef, onDrop, onLand, onDone }: Props) {
   const rabbitRef = useRef<HTMLDivElement>(null)
   const cursorRef = useRef<SVGSVGElement>(null)
   const crackRef = useRef<SVGPolylineElement>(null)
   const trailRef = useRef<SVGPolylineElement>(null)
-  const holeRef = useRef<SVGGElement>(null)
-  const latest = useRef({ cursor, target, onDone })
-  latest.current = { cursor, target, onDone }
+  const latest = useRef({ cursor, target, onDrop, onLand, onDone })
+  latest.current = { cursor, target, onDrop, onLand, onDone }
 
   useEffect(() => {
     const rabbit = rabbitRef.current!
@@ -86,7 +76,6 @@ export function RabbitRun({ cursor, target, outRef, caughtRef, onDone }: Props) 
     const crack = crackRef.current!
     const trailEl = trailRef.current!
     const cuts = [...rabbit.querySelectorAll<SVGGElement>('.run__cut')]
-    const rings = [...holeRef.current!.querySelectorAll<SVGPolygonElement>('polygon')]
     const ghost = rabbit.querySelector<SVGGElement>('.run__ghost')!
     const { innerWidth: W, innerHeight: H } = window
     const mid = { x: W / 2, y: H / 2 }
@@ -101,7 +90,11 @@ export function RabbitRun({ cursor, target, outRef, caughtRef, onDone }: Props) 
     let glitchAt = 0
     let crackAt = -1
     let face = 1
-    let end: Point | null = null
+    /** the holes he hops across, the last one being his */
+    let stops: Point[] | null = null
+    let dropping = false
+    let landed = 0
+    let hopAt = 0
     let trail: Point[] = []
 
     /** his mouth goes at x, y; face 1 is left, the way he's drawn */
@@ -109,8 +102,10 @@ export function RabbitRun({ cursor, target, outRef, caughtRef, onDone }: Props) 
       rabbit.style.transform = `translate(${p.x}px, ${p.y}px) rotate(${tilt}deg) scale(${face * scale}, ${scale})`
     }
     const putCursor = (p: Point, tilt = 0) => {
-      arrow.style.transform = `translate(${p.x}px, ${p.y}px) rotate(${tilt}deg)`
+      arrow.style.transform = `translate(${p.x}px, ${p.y}px) rotate(${tilt}deg) scale(var(--shrink, 1))`
     }
+    growCarrot(arrow, 1)
+    putCursor(cur)
     const drawTrail = (p: Point | null) => {
       if (p) trail.push(p)
       trail = trail.slice(-14)
@@ -127,6 +122,33 @@ export function RabbitRun({ cursor, target, outRef, caughtRef, onDone }: Props) 
       ghost.style.opacity = on ? '1' : '0'
     }
 
+    /** where his mouth is when he stands on a hole */
+    const hopSize = (size / BOX.w) * 0.72
+    const stand = (h: Point, f: number, low = 0): Point => ({
+      x: h.x - f * 400 * hopSize,
+      y: h.y - (400 - low) * hopSize,
+    })
+    /** two holes on the way, well apart, then the one he wants */
+    const plan = () => {
+      const seen = [...document.querySelectorAll<HTMLElement>('.hole')]
+        .map((el) => {
+          const r = el.querySelector('.hole__mouth')!.getBoundingClientRect()
+          return { id: el.dataset.for, x: r.left + r.width / 2, y: r.top + r.height / 2 }
+        })
+        .filter((h) => h.y > 90 && h.y < H - 90)
+      const last = seen.find((h) => h.id === latest.current.target) ?? { x: mid.x, y: mid.y }
+      const rest = seen.filter((h) => h !== last)
+      const way: Point[] = []
+      for (let i = 0; i < 2 && rest.length; i++) {
+        const from = way[0] ?? cur
+        const far = Math.min(W, H) * 0.3
+        const good = rest.filter((h) => !way.includes(h) && Math.min(Math.hypot(h.x - from.x, h.y - from.y), Math.hypot(h.x - last.x, h.y - last.y)) > far)
+        const any = good.length ? good : rest
+        way.push(any[Math.floor(Math.random() * any.length)])
+      }
+      return [...way, last]
+    }
+
     const frame = (now: number) => {
       // a hidden tab stops the clock instead of jumping ahead
       const dt = prev ? Math.min(50, now - prev) : 0
@@ -137,7 +159,6 @@ export function RabbitRun({ cursor, target, outRef, caughtRef, onDone }: Props) 
         crack.setAttribute('points', '')
         drawTrail(null)
         trailEl.setAttribute('points', '')
-        holeRef.current!.style.opacity = '0'
         return
       }
       t += dt
@@ -167,8 +188,6 @@ export function RabbitRun({ cursor, target, outRef, caughtRef, onDone }: Props) 
       if (!outRef.current) {
         outRef.current = true
         rabbit.style.opacity = '1'
-        arrow.style.opacity = '1'
-        putCursor(cur)
         face = cur.x < start.x ? 1 : -1
       }
       if (s - glitchAt > GAP) glitchAt = s
@@ -194,43 +213,59 @@ export function RabbitRun({ cursor, target, outRef, caughtRef, onDone }: Props) 
         drawTrail(cur)
         return put({ x: cur.x + shake, y: cur.y }, full, shake)
       }
-      s -= T.bite
-      if (!end) {
-        const r = latest.current.target()?.getBoundingClientRect()
-        const seen = r && r.bottom > 80 && r.top < H - 60 && r.right > 0 && r.left < W
-        end = seen
-          ? { x: r.left + r.width / 2, y: clamp(r.top + r.height / 2, 100, H - 80) }
-          : { x: W * (cur.x < mid.x ? 0.74 : 0.26), y: H * (cur.y < mid.y ? 0.7 : 0.34) }
-        face = end.x < cur.x ? 1 : -1
+      // got it: the page goes out from under both of them
+      if (!dropping) {
+        dropping = true
         trail = []
+        trailEl.setAttribute('points', '')
+        void latest.current.onDrop(latest.current.target, cur).then(() => {
+          stops = plan()
+          hopAt = t
+        })
       }
-      const raw = clamp(s / T.drag, 0, 1)
-      const k = clamp(inOut(raw) + (broken && raw < 0.8 ? 0.05 : 0), 0, 1)
-      const p = bolt(cur, end, k, 7, 40)
-      // the hole tears open ahead of him, lying flat; he shrinks as he goes in
-      const sink = 1 - 0.94 * clamp((raw - 0.72) / 0.28, 0, 1)
-      const fall = clamp((s - T.drag) / T.fall, 0, 1)
-      const open = clamp(raw / 0.35, 0, 1) * size * 0.62
-      const far = Math.hypot(W, H) * 1.7
-      rings.forEach((ring, i) => {
-        // the first is the mouth of the hole; the rest are its walls going by
-        const f = clamp((fall - i * 0.1) / 0.5, 0, 1) ** 2
-        const rad = (i ? 0 : open) + f * far
-        const flat = i ? 1 : 0.42 + 0.58 * Math.min(1, fall * 3)
-        const drift = Math.min(1, fall * 1.6)
-        const x = end!.x + (mid.x - end!.x) * drift
-        const y = end!.y + (mid.y - end!.y) * drift
-        ring.setAttribute('transform', `translate(${x} ${y}) rotate(${i * 37}) scale(${rad} ${rad * flat})`)
-      })
-      if (raw >= 1) {
+      if (!stops) return put({ x: cur.x, y: cur.y }, full, broken ? 3 : 0)
+      s = t - hopAt
+      const leg = T.hop + T.crouch
+      const n = Math.floor(s / leg)
+      if (n < stops.length) {
+        const to = stops[n]
+        const from = n ? stops[n - 1] : null
+        face = to.x < (from ?? cur).x ? 1 : -1
+        const a = from ? stand(from, face) : cur
+        const b = stand(to, face)
+        const k = clamp((s - n * leg) / T.hop, 0, 1)
+        const up = 70 + Math.hypot(b.x - a.x, b.y - a.y) * 0.28
+        const big = full + (hopSize - full) * (n ? 1 : k)
+        if (k >= 1 && landed <= n) {
+          landed = n + 1
+          latest.current.onLand(to.x, to.y, n === stops.length - 1 ? 1.5 : 1.1)
+        }
+        // he goes down with the floor when he lands
+        const low = k >= 1 ? Math.sin(((s - n * leg - T.hop) / T.crouch) * Math.PI) * 46 : 0
+        const p = { x: a.x + (b.x - a.x) * k, y: a.y + (b.y - a.y) * k - Math.sin(k * Math.PI) * up + low }
+        // high, but never out of the picture
+        p.y = Math.max(p.y, Math.min(b.y, 380 * big + 8))
+        putCursor(p, Math.sin(k * 9) * 16)
+        return put(p, big, (k - 0.5) * -24 * face * (k < 1 ? 1 : 0))
+      }
+      // and in
+      const k = clamp((s - stops.length * leg) / T.sink, 0, 1)
+      const hole = stops[stops.length - 1]
+      const from = stand(hole, face)
+      // headfirst: his nose goes to the middle of it, he tips up, and the rest follows
+      const nose = inOut(clamp(k / 0.55, 0, 1))
+      const gone = clamp((k - 0.35) / 0.65, 0, 1) ** 2
+      const p = {
+        x: from.x + (hole.x - from.x) * nose,
+        y: from.y + (hole.y - from.y) * nose - Math.sin(nose * Math.PI) * 50,
+      }
+      arrow.style.setProperty('--shrink', String(1 - 0.96 * gone))
+      putCursor(p, k * 120)
+      put(p, hopSize * (1 - 0.97 * gone), -78 * face * nose)
+      if (k >= 1) {
+        cancelAnimationFrame(raf)
         rabbit.style.opacity = '0'
         arrow.style.opacity = '0'
-        trailEl.setAttribute('points', '')
-      } else drawTrail(p)
-      putCursor(p, Math.sin(k * 30) * 14)
-      put(p, full * sink, Math.sin(k * 20) * 7)
-      if (fall >= 1) {
-        cancelAnimationFrame(raf)
         latest.current.onDone()
       }
     }
@@ -241,16 +276,8 @@ export function RabbitRun({ cursor, target, outRef, caughtRef, onDone }: Props) 
   return (
     <div className="run" aria-hidden="true">
       <svg className="run__sky">
-        <g className="run__hole" ref={holeRef}>
-          {Array.from({ length: RINGS }, (_, i) => (
-            <polygon key={i} points={HOLE} transform="scale(0)" />
-          ))}
-        </g>
         <polyline className="run__trail" ref={trailRef} />
         <polyline className="run__crack" ref={crackRef} />
-      </svg>
-      <svg className="run__cursor" ref={cursorRef} viewBox="0 0 28 40" width="28" height="40">
-        <path d="M2 2V31L9 25L14 37L20 34L15 23H25Z" />
       </svg>
       <div className="run__rabbit" ref={rabbitRef}>
         <svg
@@ -285,6 +312,7 @@ export function RabbitRun({ cursor, target, outRef, caughtRef, onDone }: Props) 
           ))}
         </svg>
       </div>
+      <Carrot ref={cursorRef} className="run__cursor" />
     </div>
   )
 }

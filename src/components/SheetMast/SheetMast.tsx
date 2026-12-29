@@ -31,7 +31,7 @@ export function SheetMast({ left, nav, meta }: SheetMastProps) {
       <div className="masthead__left">
         {left ?? (
           // the mark stays on and says plainly where it goes
-          <button type="button" className="masthead__back" onClick={(e) => back(e.currentTarget)}>
+          <button type="button" className="masthead__back" onClick={back}>
             <MastMark />
             <span className="masthead__back-label">
               <span aria-hidden="true">← </span>Back <span className="masthead__back-to">to {backLabel}</span>
@@ -41,7 +41,7 @@ export function SheetMast({ left, nav, meta }: SheetMastProps) {
       </div>
       <nav className="masthead__nav" aria-label="Primary">
         {nav ?? (
-          <button type="button" onClick={overview}>
+          <button type="button" onClick={() => overview()}>
             <span className="masthead__long">View from </span>above
           </button>
         )}

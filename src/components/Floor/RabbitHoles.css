@@ -1,0 +1,134 @@
+/* The view from above: rabbit holes (RabbitHoles.tsx, painted by holes.ts).
+   Cool colors only, like everything that belongs to Jagged Rabbit. */
+.holes {
+  position: absolute;
+  inset: 0;
+  overflow: hidden auto;
+  overscroll-behavior: contain;
+}
+
+/* the dark at the bottom */
+.holes::after {
+  content: '';
+  position: fixed;
+  inset: 0;
+  background: var(--lw-void);
+  opacity: var(--dark, 0);
+  pointer-events: none;
+}
+
+.holes__field { position: relative; }
+
+.holes__picture {
+  position: absolute;
+  left: 0;
+  top: 0;
+  max-width: none;
+}
+
+.hole {
+  position: absolute;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 4px;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: var(--rmk-ink);
+  cursor: pointer;
+  transition: opacity 0.3s;
+}
+
+.hole__mouth {
+  display: block;
+  flex: none;
+  border-radius: 50%;
+}
+
+.hole__name {
+  max-width: 100%;
+  min-height: 2.4em;
+  font: 500 13px / 1.2 var(--rmk-font-mono);
+  text-align: center;
+  text-wrap: balance;
+  overflow-wrap: anywhere;
+}
+
+.hole:hover .hole__name,
+.hole:focus-visible .hole__name { color: var(--rmk-go); }
+
+.hole:focus-visible {
+  outline: 2px solid var(--rmk-go);
+  outline-offset: 4px;
+}
+
+.holes.is-diving .hole,
+.hole:disabled { opacity: 0; }
+
+/* no WebGL: the pictures themselves, in round holes */
+.is-flat .hole__mouth {
+  background: var(--lw-void) center / cover;
+  box-shadow: inset 0 0 24px 12px var(--lw-void), 0 0 0 2px var(--rmk-go);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .hole { transition: none; }
+}
+
+/* --- the cursor growing into a carrot (Carrot.tsx) --- */
+.carrot {
+  overflow: visible;
+  --grown: 1;
+}
+
+.carrot__grow { transform: scale(calc(1 + 0.55 * var(--grown))); }
+
+.carrot__body {
+  /* the cursor is black; it pales as it ripens */
+  fill: color-mix(in srgb, var(--rabbit-ground) calc(var(--grown) * 100%), var(--lw-void));
+  stroke: color-mix(in srgb, var(--lw-void) calc(var(--grown) * 100%), var(--rabbit-ground));
+  stroke-width: 2;
+  stroke-linejoin: miter;
+}
+
+.carrot__leaves {
+  fill: var(--rmk-go);
+  stroke: var(--lw-void);
+  stroke-width: 1.2;
+}
+
+.carrot__ridges {
+  fill: none;
+  stroke: var(--lw-void);
+  stroke-width: 1.8;
+  opacity: calc((var(--grown) - 0.5) * 2);
+}
+
+.bait {
+  position: fixed;
+  left: 0;
+  top: 0;
+  z-index: 60;
+  pointer-events: none;
+}
+
+.bait__count {
+  position: absolute;
+  left: -46px;
+  top: -20px;
+  min-width: 34px;
+  padding: 4px 6px;
+  background: var(--lw-void);
+  border: 1px solid var(--rmk-go);
+  color: var(--rabbit-ground);
+  font: 600 20px/1.1 var(--rmk-font-mono);
+  text-align: center;
+}
+
+/* near the left or top edge the number moves to where there's room */
+.bait.is-left .bait__count { left: 64px; }
+.bait.is-top .bait__count { top: 8px; }
+
+.is-bait, .is-bait * { cursor: none !important; }

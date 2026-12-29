@@ -12,7 +12,7 @@ interface CaseProps {
   openId: string | null
   onOpen: (id: string | null) => void
   /** Go: into the project */
-  onPick: (id: string, from: HTMLElement) => void
+  onPick: (id: string) => void
   onHover?: (p: Project | null) => void
   eager?: boolean
 }
@@ -95,7 +95,7 @@ export function Case({ spec, live, openId, onOpen, onPick, onHover, eager = fals
             type="button"
             className="case__go"
             aria-label={`Go to ${fullTitleOf(p)}`}
-            onClick={(e) => onPick(p.id, e.currentTarget)}
+            onClick={() => onPick(p.id)}
           >
             Go <span aria-hidden="true">→</span>
           </button>

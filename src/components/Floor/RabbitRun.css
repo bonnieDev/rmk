@@ -5,9 +5,6 @@
   inset: 0;
   z-index: 60;
   overflow: hidden;
-}
-
-.run:has(.run__cursor[style*='opacity: 1']) {
   cursor: none;
 }
 
@@ -61,22 +58,5 @@
   opacity: 0;
 }
 
-.run__cursor { overflow: visible; }
-
-.run__cursor path {
-  fill: var(--lw-void);
-  stroke: var(--rabbit-ground);
-  stroke-width: 3;
-  stroke-linejoin: miter;
-}
-
-/* the rabbit hole: black, torn, a cool edge; the walls alternate on the way down */
-.run__hole polygon {
-  fill: var(--lw-void);
-  stroke: var(--rmk-go);
-  stroke-width: 4;
-  stroke-miterlimit: 8;
-  vector-effect: non-scaling-stroke;
-}
-
-.run__hole polygon:nth-child(even) { fill: #0b1a2a; }
+/* the carrot is already there; only he comes out of nowhere */
+.run__cursor { opacity: 1; }

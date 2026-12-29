@@ -1,6 +1,7 @@
 import { useEffect, useRef, useState, type RefObject } from 'react'
 import { floor } from '../../content/floor'
 import { Rabbit } from '../Rabbit'
+import { Carrot, growCarrot } from './Carrot'
 import { RabbitRun, type Point } from './RabbitRun'
 import './JaggedRabbit.css'
 
@@ -10,27 +11,69 @@ interface Props {
   /** true while the rabbit is up, so the floor ignores the press that wakes it */
   idleRef: RefObject<boolean>
   onChange: (idle: false | Idle) => void
-  /** he got the cursor: which project he drags it into, and where its case is */
-  pick: () => { id: string; el: () => Element | null }
+  /** which project he'll take them to */
+  pick: () => string
+  onDrop: (id: string, at: Point) => Promise<void>
+  onLand: (x: number, y: number, amount: number) => void
   onGrab: (id: string) => void
 }
 
-/** 'run': he comes and gets you. 'still': he's only there, looking back */
-export type Idle = 'run' | 'still'
+/** 'count': the cursor is turning into a carrot. 'run': he comes and gets you. 'still': he's only there, looking back */
+export type Idle = 'count' | 'run' | 'still'
 
 const reducedMotion = () => window.matchMedia('(prefers-reduced-motion: reduce)').matches
+
+/** The countdown: each second the cursor is a little more carrot */
+function Bait({ at }: { at: Point }) {
+  const [left, setLeft] = useState(floor.countdown)
+  const ref = useRef<SVGSVGElement>(null)
+  useEffect(() => {
+    document.documentElement.classList.add('is-bait')
+    let raf = 0
+    let start = 0
+    const frame = (now: number) => {
+      if (!ref.current) return
+      start ||= now
+      const s = (now - start) / 1000
+      const step = Math.min(floor.countdown - 1, Math.floor(s))
+      // it jumps ahead at the top of each second, then holds
+      const k = Math.min(1, (s - step) / 0.35)
+      growCarrot(ref.current, Math.min(1, (step + 1 - (1 - k) ** 3) / floor.countdown))
+      setLeft(floor.countdown - step)
+      raf = requestAnimationFrame(frame)
+    }
+    raf = requestAnimationFrame(frame)
+    return () => {
+      cancelAnimationFrame(raf)
+      document.documentElement.classList.remove('is-bait')
+    }
+  }, [])
+  const x = Math.min(Math.max(at.x, 24), window.innerWidth - 24)
+  const y = Math.min(Math.max(at.y, 24), window.innerHeight - 24)
+  return (
+    <div
+      className={`bait${x < 80 ? ' is-left' : ''}${y < 60 ? ' is-top' : ''}`}
+      style={{ transform: `translate(${x}px, ${y}px)` }}
+      aria-hidden="true"
+    >
+      <Carrot ref={ref} className="bait__carrot" />
+      <span className="bait__count">{left}</span>
+    </div>
+  )
+}
 
 /**
  * The idle screen. Only where there is a choice to make (Home and the
  * floor), never on a page someone may be reading, or over an open description.
- * He runs out, grabs the cursor and takes the visitor down a rabbit hole into a project. A press,
+ * The cursor counts down and grows into a carrot; he runs out, bites it and
+ * takes the visitor down a rabbit hole into a project. A press,
  * a key or the wheel gets away from him at any point, and does nothing else.
  * Whoever got away twice, uses a keyboard or asked for reduced motion gets the
  * still picture instead: it never takes anyone anywhere.
  */
-export function JaggedRabbit({ armed, idleRef, onChange, pick, onGrab }: Props) {
+export function JaggedRabbit({ armed, idleRef, onChange, pick, onDrop, onLand, onGrab }: Props) {
   const [idle, setIdle] = useState<false | Idle>(false)
-  const [run, setRun] = useState<{ cursor: Point | null; id: string; el: () => Element | null } | null>(null)
+  const [run, setRun] = useState<{ cursor: Point; id: string } | null>(null)
   const outRef = useRef(false)
   const caughtRef = useRef(false)
   const escapesRef = useRef(0)
@@ -54,22 +97,31 @@ export function JaggedRabbit({ armed, idleRef, onChange, pick, onGrab }: Props) 
     const set = (v: false | Idle) => {
       if (mode === v) return
       mode = v
-      idleRef.current = Boolean(v)
+      // while it's only counting, a press still does what it always does
+      idleRef.current = v === 'run' || v === 'still'
       if (v === 'run') {
         outRef.current = false
         caughtRef.current = false
-        setRun({ cursor: lastRef.current.at, ...pickRef.current() })
+      }
+      if (v === 'count') {
+        const { innerWidth: w, innerHeight: h } = window
+        setRun({ cursor: lastRef.current.at ?? { x: w * 0.72, y: h * 0.6 }, id: pickRef.current() })
       }
       setIdle(v)
       onChangeRef.current(v)
     }
     const arm = () => {
       window.clearTimeout(timer)
+      if (mode === 'count') set(false)
+      // a description is open: someone may be reading it
+      const busy = () => document.hidden || document.querySelector('.sheet.is-focus .case.is-open')
+      const count = floor.countdown * 1000
       timer = window.setTimeout(() => {
-        // a description is open: someone may be reading it
-        if (document.hidden || document.querySelector('.sheet.is-focus .case.is-open')) arm()
-        else set(reducedMotion() || lastRef.current.keys || escapesRef.current > 1 ? 'still' : 'run')
-      }, floor.idleMs)
+        if (busy()) return arm()
+        const still = reducedMotion() || lastRef.current.keys || escapesRef.current > 1
+        if (!still) set('count')
+        timer = window.setTimeout(() => (busy() ? arm() : set(still ? 'still' : 'run')), count)
+      }, floor.idleMs - count)
     }
     /** got away: he lets go at once */
     const escape = () => {
@@ -147,13 +199,16 @@ export function JaggedRabbit({ armed, idleRef, onChange, pick, onGrab }: Props) 
   }, [armed, idleRef])
 
   if (!idle) return null
+  if (idle === 'count' && run) return <Bait at={run.cursor} />
   if (idle === 'run' && run)
     return (
       <RabbitRun
         cursor={run.cursor}
-        target={run.el}
+        target={run.id}
         outRef={outRef}
         caughtRef={caughtRef}
+        onDrop={onDrop}
+        onLand={onLand}
         onDone={() => onGrab(run.id)}
       />
     )

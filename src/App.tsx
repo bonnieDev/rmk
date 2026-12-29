@@ -76,17 +76,16 @@ export default function App() {
 
   const sheets = useMemo<FloorSheet[]>(
     () => [
-      { id: 'home', num: '00', label: 'Index', render: (live: boolean) => <HomeSheet live={live} /> },
+      { id: 'home', label: 'Index', render: (live: boolean) => <HomeSheet live={live} /> },
       ...projects.map((p, i) => ({
         id: p.id,
-        num: num(i),
         label: fullTitleOf(p),
         what: p.what,
         render: (live: boolean) => (
           <ProjectSheet project={p} num={num(i)} next={projects[(i + 1) % projects.length]} live={live} />
         ),
       })),
-      { id: 'about', num: '—', label: 'About', render: (live: boolean) => <AboutSheet live={live} /> },
+      { id: 'about', label: 'About', render: (live: boolean) => <AboutSheet live={live} /> },
     ],
     [],
   )
@@ -175,9 +174,9 @@ function HomeSheet({ live }: { live: boolean }) {
             </button>
             <button
               type="button"
-              onClick={(e) => {
+              onClick={() => {
                 track('nav_click', { section: 'about' })
-                go('about', e.currentTarget, { direct: true })
+                go('about')
               }}
             >
               About
@@ -204,7 +203,7 @@ function HomeSheet({ live }: { live: boolean }) {
           </p>
         </div>
 
-        <Case spec={lead} eager live={live} openId={openId} onOpen={setOpenId} onPick={(id, el) => go(id, el, { direct: true })} />
+        <Case spec={lead} eager live={live} openId={openId} onOpen={setOpenId} onPick={go} />
       </section>
 
       <section id="index" className="index" aria-labelledby="index-title">
@@ -224,7 +223,7 @@ function HomeSheet({ live }: { live: boolean }) {
               live={live}
               openId={openId}
               onOpen={setOpenId}
-              onPick={(id, el) => go(id, el, { direct: true })}
+              onPick={go}
             />
           </div>
         ))}
@@ -459,10 +458,10 @@ function AboutSheet({ live }: { live: boolean }) {
         </div>
 
         <nav className="psheet__nav" aria-label="Next">
-          <button type="button" className="pill" onClick={(e) => go('home', e.currentTarget, { direct: true })}>
+          <button type="button" className="pill" onClick={() => go('home')}>
             <span aria-hidden="true">← </span>Index
           </button>
-          <button type="button" className="pill pill--amber" onClick={overview}>
+          <button type="button" className="pill pill--amber" onClick={() => overview()}>
             View from above
           </button>
         </nav>

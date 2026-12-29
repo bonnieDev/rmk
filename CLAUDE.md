@@ -2,10 +2,10 @@
 
 Bonnie's portfolio. Vite + React, deployed by pushing `main` (live in about a
 minute). Projects are data in `src/data/projects.ts` (Bounce Cal stills use invented sample data only, never her real plan; Tripwire is a short public entry with no mechanism, demo or results, and its `?key=` link never goes on the site), in three index groups shown in this order: complex interfaces, accessibility, creative work (`group`, labels in `projectGroups`; set for USDS, 2026-11); live demos are static
-pages in `public/demos/`. The site is a floor of sheets seen through a camera
-(`src/components/Floor`, positions and timings in `src/content/floor.ts`):
-Home, one sheet per project (`ProjectSheet`), and About. A new project needs
-an entry in `projects.ts` and a spot in `floor.ts`, and a case in `src/content/cases.ts`. Anything with a live site gets it in `links`
+pages in `public/demos/`. The site is one page at a time (`src/components/Floor`,
+timings in `src/content/floor.ts`): Home, one sheet per project (`ProjectSheet`),
+and About. Under them all are the rabbit holes, which are the view from above. A new project needs
+an entry in `projects.ts` and a case in `src/content/cases.ts` (its picture there also swirls in its hole; holes place themselves). Anything with a live site gets it in `links`
 (shown as buttons right under the title; the first is the main one, in amber).
 
 `dist/` is build output and every build wipes it: never keep source files
@@ -23,7 +23,7 @@ in that file, so change them when Home or About changes. It uses the same person
 **Cirkitree** (cirkitree.xyz, repo `bonnieDev/CIRKITREE.XYZ`), Bonnie's own wiki-style index
 for search results. The words-to-keep-off rules apply here too.
 
-## Active feature: floor camera
+## Active feature: the floor and the rabbit holes
 Read docs/FLOOR-CAMERA.md before touching the homepage, project pages, routing, or global styles.
 Keep its Decision log current (see "Staying in the loop").
 
@@ -150,13 +150,13 @@ without asking.
 
 | Event | Parameters | Fires when |
 |---|---|---|
-| `ui_click` | `part`, `section`, `control` | Any click on a link, button or image, named by where and what ("Kitty & Pip: Next: Cher Bomba"). A project's sheet is named by its title; the view-from-above controls are "Floor". Labels skip decorative and screen-reader-only text |
+| `ui_click` | `part`, `section`, `control` | Any click on a link, button or image, named by where and what ("Kitty & Pip: Next: Cher Bomba"). A project's sheet is named by its title; the rabbit holes and their controls are "Floor". Labels skip decorative and screen-reader-only text |
 | `ui_click` on `/walls/` | `part` (`Walls`), `section` (the piece, or `Page`), `control` | Buy buttons ("Buy black 28 × 40 in"), Shop the series, Tear sheets |
 | `section_view` | `section`, `order` | A place is first reached: a sheet lands (hero for Home, each project id, about), or Home's index / About's record scrolls into view on the sheet in focus |
 | `page_exit` | `last_section`, `sections_seen`, `seconds_on_page` | Tab hidden or page closed (sent as beacon; can repeat if they return) |
 | `project_open` | `project`, `position`, `group` (Complex interfaces / Accessibility / Creative work) | A project's sheet is landed on (Go on its case, Next, from above, back/forward, or a deep link) |
 | `rabbit_grab` | `project` | Jagged Rabbit dragged the visitor into a project (they didn't choose it, so no `project_open`) |
-| `view_from_above` | `from` (sheet id) | The camera pulls all the way up (masthead button or Esc) |
+| `view_from_above` | `from` (sheet id) | The rabbit holes are opened (masthead button or Esc); not when Jagged Rabbit drops the floor |
 | `nav_click` | `section` | Masthead navigation |
 | `resume_open` | — | Résumé link |
 | `contact_click` | `from` (manifest / record / footer / deals room / walls / `project: <id>` for a project's LinkedIn button, e.g. Tripwire's case-study request, Litsteel's licensing) | Any "contact me on LinkedIn" link. LinkedIn is the only contact on the site: no email, no phone |
@@ -185,18 +185,19 @@ as a bug, not a polish note.
 
 - **Skip link** to `#main`; `<html lang="en">`.
 - **Reduced motion:** every animation has a `prefers-reduced-motion`
-  fallback (logo, the Kinedic drop and ripple). The floor camera never flies:
-  a 240ms cross-fade lands on the sheet, and the view from above is flat (no
-  tilt). New motion must ship with one, usually showing the finished state.
+  fallback (logo, the Kinedic drop and ripple). The floor never drops:
+  a 240ms cross-fade lands on the sheet, and the rabbit holes hold still. New motion must ship with one, usually showing the finished state.
 - **The floor:** only the sheet in focus is reachable; the rest are `inert`
-  and `aria-hidden`. Every flight starts from a real `<button>`; on landing
-  the sheet's `h1` takes focus and a polite live region says its name. From
-  above, each sheet is a labeled button ("Open Kitty & Pip") and focus starts
-  on the sheet you came from. Esc toggles in and out. The skip link focuses
-  the current sheet's heading.
+  and `aria-hidden`. On arriving, the sheet's `h1` takes focus and a polite live
+  region says its name. The skip link focuses the current sheet's heading.
+- **Rabbit holes** (`RabbitHoles.tsx`, painted by `holes.ts`; Bonnie, 2026-12-29): the
+  view from above is a steel floor of swirling holes, one per project plus About, each with its case's picture
+  going down it. Every hole is a real `<button>` named by its visible name; touching or
+  focusing one unwinds its picture. The floor drops out on the way in, and you fall down the one you
+  choose. Esc toggles in and out, and focus starts on the project you came from.
+  **Hold still** stops the swirling (2.2.2). Under reduced motion they're a still picture and it cross-fades.
+  Without WebGL the holes are plain round pictures. Cool colors only on anything that isn't a project's picture.
 - **Refresh always goes to Home** (Bonnie, 2026-12-29); a project's own link, opened fresh, still lands on the project.
-- **Roaming** (drag, fling, zoom, tap) is pointer-only on top of that: the
-  keyboard path above stays complete. Momentum is off under reduced motion.
 - **Keyboard and focus:** visible `:focus-visible` outlines using
   `--rmk-focus`. Toggles use real `<button>`s with `aria-pressed` (stills,
   video sound).
@@ -242,13 +243,17 @@ as a bug, not a polish note.
 - **Jagged Rabbit** (`src/components/Floor/JaggedRabbit.tsx`, his run in `RabbitRun.tsx`):
   on Home and the view from above after 18s untouched, the pages where you
   choose; never on a project or About, or while a case's description is open.
-  Bonnie's story for him (2026-12-29): the middle of the page buzzes, he comes out,
-  runs across, grabs the cursor and takes you **down a rabbit hole** into one of the
-  worlds (one you haven't seen yet). **He glitches; that's how he behaves**: he breaks on
+  Bonnie's story for him (2026-12-29): in the last 6 seconds of the wait **the cursor counts down and
+  grows into a carrot** (`Carrot.tsx`). At full carrot he comes out and bites it, **the floor drops out**,
+  and he hops across the rabbit holes with it, **the whole floor dipping where he lands** (`dip` in `holes.ts`,
+  1.7s like the Kinedic Drop's ripple), and dives headfirst down one (a project you haven't seen yet).
+  The carrot is pale steel with cyan leaves, never orange: he only wears cool colors.
+  **He glitches; that's how he behaves**: he breaks on
   slanted lightning cuts and skips ahead, with a cyan ghost. Never scan lines or a
   red/blue split. At most three glitches a second (2.3.1).
-  Getting away: any press, key or wheel stops him at any point and does nothing else
-  (a mouse move only works before he's out). The live region says so in words. It is the
+  Getting away: during the countdown any move, press or key calls it off, and a press still does what it
+  normally does. After that any press, key or wheel stops him and does nothing else; if the floor has
+  already dropped out, they stay with the holes and choose for themselves. The live region says so in words. It is the
   **still picture** (full screen, blinking), which never takes anyone anywhere, under
   reduced motion, when the keyboard was used last, or after two escapes. Being dragged in
   reports `rabbit_grab`, not `project_open`.
@@ -323,11 +328,7 @@ as a bug, not a polish note.
   Cher Bomba is music-led, so at minimum a text description is needed.
 - **Demos in general** were built as standalone pages. Audit each one for
   keyboard access, labels and contrast before calling it done.
-- **Safari:** the floor passed in Playwright's WebKit 18 at Mac and iPhone 14
-  sizes (2026-11-11: pull-up, guides, keyboard and tap landing, view from
-  above, no errors). Still to do on a real iPhone and in real Safari.
-- **Text on the floor** (the names under each sheet and the guide readout)
-  is decorative and hidden from screen readers; the same names are on the
-  labeled sheet buttons.
+- **Safari:** the rabbit holes and Jagged Rabbit's run have only been tested in
+  Chromium (2026-12-29). Still to do in real Safari, on an iPad and an iPhone.
 
 When you fix a gap, move it to "already does".

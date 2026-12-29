@@ -243,6 +243,7 @@ export const projects: Project[] = [
     links: [
       { href: 'https://otherly.shop/collections/the-bare-metal-series', label: 'Shop the collection' },
       { href: 'https://otherly.shop/products/bare-metal-singular?design=attractor', label: 'Make your own' },
+      { href: '/walls/', label: 'For interiors' },
     ],
     logoPalette: { ink: BASE, accents: [MARK.pale, MARK.cyan, MARK.copper] },
   },

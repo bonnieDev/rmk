@@ -44,6 +44,15 @@ starts it).
 changing the game there, run `npm run build` in that folder and copy the
 three files again. The page around it is `public/demos/bunny-anarcade.html`.
 
+`public/walls/` is **rmk.systems/walls/** (2026-12-29): bareMETAL on brushed
+aluminum, for interior designers and hotels. One static page, linked from
+bareMETAL's "For interiors" button, with the tear sheets as a PDF. Prices and
+variant links are written in by hand (Shopify won't let the page read them), so
+when a price changes in the store, change it here and in the PDF: 12 × 16
+$76.38, 18 × 24 $110.24, 28 × 40 $194.69, checked 2026-12-29. In the store,
+"Design Option 1" is black and "Design Option 2" is brushed silver. The rooms
+are 3D renderings and the page says so. No custom work is offered.
+
 ### Kinedic Bloom hosting
 
 rmk.systems is where all of Bonnie's sites load Kinedic Bloom from, because the
@@ -128,13 +137,14 @@ without asking.
 | Event | Parameters | Fires when |
 |---|---|---|
 | `ui_click` | `part`, `section`, `control` | Any click on a link, button or image, named by where and what ("Kitty & Pip: Next: Cher Bomba"). A project's sheet is named by its title; the view-from-above controls are "Floor". Labels skip decorative and screen-reader-only text |
+| `ui_click` on `/walls/` | `part` (`Walls`), `section` (the piece, or `Page`), `control` | Buy buttons ("Buy black 28 × 40 in"), Shop the series, Tear sheets |
 | `section_view` | `section`, `order` | A place is first reached: a sheet lands (hero for Home, each project id, about), or Home's index / About's record scrolls into view on the sheet in focus |
 | `page_exit` | `last_section`, `sections_seen`, `seconds_on_page` | Tab hidden or page closed (sent as beacon; can repeat if they return) |
 | `project_open` | `project`, `position`, `group` (Complex interfaces / Accessibility / Creative work) | A project's sheet is landed on (Go on its case, Next, from above, back/forward, or a deep link) |
 | `view_from_above` | `from` (sheet id) | The camera pulls all the way up (masthead button or Esc) |
 | `nav_click` | `section` | Masthead navigation |
 | `resume_open` | — | Résumé link |
-| `contact_click` | `from` (manifest / record / footer / deals room / `project: <id>` for a project's LinkedIn button, e.g. Tripwire's case-study request, Lightwire's licensing) | Any "contact me on LinkedIn" link. LinkedIn is the only contact on the site: no email, no phone |
+| `contact_click` | `from` (manifest / record / footer / deals room / walls / `project: <id>` for a project's LinkedIn button, e.g. Tripwire's case-study request, Lightwire's licensing) | Any "contact me on LinkedIn" link. LinkedIn is the only contact on the site: no email, no phone |
 | `video_sound_on` | `video` | Sound toggled on |
 | `video_progress` | `video`, `percent` (25/50/75/100) | Watched with sound to that point |
 | `song_play` / `song_complete` | `demo`, `song_title` | Listening Room; Color Dance (a visitor's own song is always `own song`, never its name) |

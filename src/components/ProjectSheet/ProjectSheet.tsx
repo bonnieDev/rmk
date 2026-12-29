@@ -142,7 +142,7 @@ export function ProjectSheet({ project, num, next, live }: ProjectSheetProps) {
           <button type="button" className="pill" onClick={(e) => go('home', e.currentTarget, { direct: true })}>
             <span aria-hidden="true">← </span>Index
           </button>
-          <button type="button" className="pill pill--amber" onClick={(e) => go(next.id, e.currentTarget)}>
+          <button type="button" className="pill pill--amber" onClick={(e) => go(next.id, e.currentTarget, { direct: true })}>
             Next: {fullTitleOf(next)}
             <span aria-hidden="true"> →</span>
           </button>

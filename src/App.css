@@ -494,23 +494,9 @@
   bottom: 0;
   width: 25%;
   height: 25%;
-  padding: 3%;
-  outline: 2px solid var(--rmk-amber);
-  outline-offset: -2px;
-}
-
-.tries__pick polygon {
-  fill: var(--lw-surface);
-  stroke: var(--lw-text-muted);
-  stroke-width: 1.5;
-}
-
-.tries__pick [data-state='1'] {
-  fill: var(--lw-amber);
-}
-
-.tries__pick [data-state='2'] {
-  fill: var(--lw-cyan);
+  padding: 1.5%;
+  color: var(--lw-void);
+  background: var(--lw-amber);
 }
 
 .record {

@@ -228,6 +228,9 @@ as a bug, not a polish note.
   choose; never on a project or About, or while a case's description is open
   (Bonnie, 2026-12-29). The input that wakes it does nothing else, the live
   region says it in words, and it holds still under reduced motion.
+  It is **Bonnie's own drawing** (`src/components/Rabbit`, 2026-12-29): black on amber,
+  full screen, with its name. Don't redraw it, soften its points or reverse it to white
+  on black (the eyes turn inside out). It blinks; no other motion.
 
 - **Color Dance demo** (2026-11-12): the color field and blue slider are
   keyboard sliders (arrows, Shift for bigger steps; slider also Page Up/Down,

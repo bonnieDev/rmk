@@ -1,33 +1,33 @@
-/** The rabbit, cut into facets. Each one steps through three states. */
-const FACETS = [
-  '146,58 114,40 100,6',
-  '146,58 100,6 130,24',
-  '158,52 140,20 142,0',
-  '158,52 142,0 164,22',
-  '142,62 158,52 150,88',
-  '158,52 178,62 150,88',
-  '178,62 187,76 173,90',
-  '178,62 173,90 150,88',
-  '142,62 150,88 108,76',
-  '150,88 150,116 108,76',
-  '108,76 150,116 88,104',
-  '108,76 62,70 88,104',
-  '62,70 30,98 88,104',
-  '30,98 46,134 88,104',
-  '46,134 102,132 88,104',
-  '102,132 150,116 88,104',
-  '30,98 14,84 4,96 14,110',
-  '150,116 190,128 180,138 134,121',
-  '46,134 14,158 28,162 78,133',
-]
+import { NAME_PATH, RABBIT_PATH } from './art'
 
-/** The jagged rabbit. Decorative: whatever holds it says what it means. */
-export function Rabbit({ className }: { className?: string }) {
+interface Props {
+  className?: string
+  /** set the name under the rabbit, as it was drawn */
+  named?: boolean
+  /** blink now and then (never under reduced motion; see JaggedRabbit.css) */
+  blinks?: boolean
+}
+
+/**
+ * Jagged Rabbit, Bonnie's drawing. Black ink on a light ground only: reversed
+ * out, the eyes turn inside out. Decorative: whatever holds it says what it means.
+ */
+export function Rabbit({ className, named = false, blinks = false }: Props) {
   return (
-    <svg className={className} viewBox="0 -4 194 170" aria-hidden="true">
-      {FACETS.map((points, i) => (
-        <polygon key={points} points={points} data-state={i % 3} />
-      ))}
+    <svg className={className} viewBox={named ? '0 0 860 966' : '0 0 860 872'} aria-hidden="true">
+      <g fill="#fff">
+        <ellipse cx="123" cy="381" rx="27" ry="48" transform="rotate(14 123 381)" />
+        <ellipse cx="53" cy="372" rx="17" ry="36" transform="rotate(14 53 373)" />
+      </g>
+      <path d={RABBIT_PATH} fillRule="evenodd" />
+      {blinks ? (
+        <g className="rabbit__lids">
+          <ellipse cx="123" cy="381" rx="29" ry="48" transform="rotate(14 123 381)" />
+          <ellipse cx="53" cy="374" rx="19" ry="40" transform="rotate(14 53 373)" />
+          <path d="M94 385Q122 408 152 382M35 376Q50 392 71 374" />
+        </g>
+      ) : null}
+      {named ? <path d={NAME_PATH} fillRule="evenodd" transform="translate(50 880)" /> : null}
     </svg>
   )
 }

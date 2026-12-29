@@ -1,13 +1,17 @@
-/* Lightwire's idle screen, on Home and the floor (see JaggedRabbit.tsx) */
+/* The idle screen, on Home and the floor (see JaggedRabbit.tsx): the lights
+   come up amber and Jagged Rabbit is there, black ink, looking back. */
 .rabbit {
   position: fixed;
   inset: 0;
   z-index: 60;
-  display: grid;
-  place-items: center;
-  padding: 16px;
-  background: rgba(2, 4, 8, 0.92);
-  border: 1px solid var(--lw-amber);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 24px;
+  padding: 24px;
+  color: var(--lw-void);
+  background: var(--lw-amber);
 }
 
 /* The sheets stop drawing while the rabbit is up: painting all of them under it
@@ -17,68 +21,52 @@
   opacity: 0;
 }
 
-.rabbit__frame {
-  max-width: 100%;
-  padding: 32px;
-  border: 1px solid var(--lw-cyan);
-  background: var(--lw-void);
+.rabbit__svg {
+  flex: 0 1 auto;
+  min-height: 0;
+  width: min(820px, 100%);
+  height: auto;
+  max-height: 84vh;
+}
+
+.rabbit__lids {
+  opacity: 0;
+}
+
+.rabbit__lids ellipse {
+  fill: var(--lw-amber);
+  stroke: currentColor;
+  stroke-width: 7;
+}
+
+.rabbit__lids path {
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 7;
+  stroke-linecap: round;
+}
+
+.rabbit__hint {
+  font: 600 14px/1.5 var(--rmk-font-mono);
   text-align: center;
 }
 
-.rabbit__svg {
-  width: min(320px, 100%);
-  margin: 0 auto 24px;
-}
-
-/* three states: off, amber, cyan. Under reduced motion they hold still. */
-.rabbit__svg polygon {
-  fill: var(--lw-surface);
-  stroke: var(--lw-text-muted);
-  stroke-width: 1;
-  stroke-linejoin: miter;
-}
-
-.rabbit__svg [data-state='1'] {
-  fill: var(--lw-amber);
-}
-
-.rabbit__svg [data-state='2'] {
-  fill: var(--lw-cyan);
-}
-
+/* one slow fade up, and a blink every few seconds */
 @media (prefers-reduced-motion: no-preference) {
-  .rabbit__svg polygon {
-    animation: rabbit-trinary 5.4s var(--lw-ease) infinite;
+  .rabbit {
+    animation: rabbit-up 1.2s var(--lw-ease) both;
   }
 
-  .rabbit__svg [data-state='1'] {
-    animation-delay: -1.8s;
-  }
-
-  .rabbit__svg [data-state='2'] {
-    animation-delay: -3.6s;
+  .rabbit__lids {
+    animation: rabbit-blink 5.2s step-end 1.6s infinite;
   }
 }
 
-@keyframes rabbit-trinary {
-  0%, 21% { fill: var(--lw-surface); }
-  33%, 54% { fill: var(--lw-amber); }
-  67%, 88% { fill: var(--lw-cyan); }
-  100% { fill: var(--lw-surface); }
+@keyframes rabbit-up {
+  from { opacity: 0; }
 }
 
-.rabbit__status,
-.rabbit__hint {
-  font: 400 var(--rmk-meta-size) / 1.5 var(--rmk-font-mono);
-  letter-spacing: 0.08em;
-  overflow-wrap: anywhere;
-}
-
-.rabbit__status {
-  color: var(--lw-amber);
-}
-
-.rabbit__hint {
-  margin-top: 8px;
-  color: var(--lw-text-muted);
+@keyframes rabbit-blink {
+  0% { opacity: 1; }
+  2.8% { opacity: 0; }
 }

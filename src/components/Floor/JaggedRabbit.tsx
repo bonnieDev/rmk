@@ -107,11 +107,8 @@ export function JaggedRabbit({ armed, idleRef, onChange }: Props) {
   // hidden from screen readers: the floor's live region says it in words
   return (
     <div className="rabbit" aria-hidden="true">
-      <div className="rabbit__frame">
-        <Rabbit className="rabbit__svg" />
-        <p className="rabbit__status">[IDLE_DETECTED: 18S // JAGGED_RABBIT_ACTIVE]</p>
-        <p className="rabbit__hint">Move, tap or press any key to go back to choosing.</p>
-      </div>
+      <Rabbit className="rabbit__svg" named blinks />
+      <p className="rabbit__hint">Move, tap or press any key to go back to choosing.</p>
     </div>
   )
 }

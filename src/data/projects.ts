@@ -247,8 +247,8 @@ export const projects: Project[] = [
         'On the air at otherly.shop with real products. The one here shows the same products at today’s prices, with a pretend cart. The show is scripted today, and live AI hosts could plug into the same checks later. Next: slots for other indie makers.',
     },
     companion: {
-      heading: 'There’s a book, too',
-      text: 'The show comes out of two years of building Skull & Beau’s world. Doctore Yeo, the expert on the old TV, even has his own self-help book. I’m writing “Don’t Eat the Sadness” entirely in his voice: eleven chapters of terrible advice, given with total confidence.',
+      heading: 'It started with him',
+      text: 'Doctore Yeo came first. He’s a self-help expert with no expertise, and I started writing a whole book in his voice: “Don’t Eat the Sadness.” The book isn’t finished, but the whole network grew out of him.',
       src: '/projects/snbn/book.jpg',
       alt: 'Book cover: Doctore Yeo in glowing pixel art, arms crossed in a black turtleneck, with blue glasses. It reads “Don’t Eat the Sadness, by Doctore Yeo, Ph.D. (Pretty Hilarious Dude)”.',
     },

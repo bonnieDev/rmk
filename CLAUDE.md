@@ -257,7 +257,8 @@ as a bug, not a polish note.
   one of one, 10, 50) and says nothing is on sale yet: keep both until Bonnie
   says it's open. SNBN is priced differently, so no prices for it (Bonnie, 2026-12-29).
 - **SNBN's book** (`companion` in `projects.ts`): only the title, cover and a
-  line about it. Never quote the manuscript.
+  line about it. Doctore Yeo and the book are what started SNBN; it's unfinished and
+  Bonnie has no plans to publish it, so never say it's coming. Never quote the manuscript.
 
 - **SNBN demo** (2026-12-29): every line and sound is captioned and announced
   politely, with a transcript, Pause, and a flat Lite studio. Focus moves to

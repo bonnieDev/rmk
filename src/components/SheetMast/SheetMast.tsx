@@ -1,6 +1,6 @@
 import type { ReactNode } from 'react'
 import { useFloor } from '../Floor'
-import { GenerativeRMKLogo } from '../GenerativeRMKLogo'
+import { SlicedMark } from '../SlicedMark'
 import './SheetMast.css'
 
 interface SheetMastProps {
@@ -15,11 +15,11 @@ interface SheetMastProps {
 }
 
 /** The mark, cut into a solid slab at the head of every bar. It never shares it. */
-export function MastMark({ live = true, pace, remakes }: { live?: boolean; pace?: 'slow' | 'hover'; remakes?: number }) {
+export function MastMark({ live = true, remakes }: { live?: boolean; remakes?: number }) {
   return (
     <span className="masthead__slab">
       <span className="masthead__mark">
-        <GenerativeRMKLogo seed="rmk" pace={pace} remakes={remakes} onLight compact hideTicker decorative paused={!live} />
+        <SlicedMark paused={!live} remakes={remakes} />
       </span>
     </span>
   )

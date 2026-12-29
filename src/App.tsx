@@ -11,7 +11,7 @@ import { Lamp, useSheetLights } from './components/Lights'
 // annotations, the changeover cue, the etched attractor and the shape field.
 // Showcase and the text index gave way to the trophy case (2026-12-29).
 // Their components stay in src/components if a place for them comes back.
-import { projectGroups, projects, type Project } from './data/projects'
+import { projectGroups, projects } from './data/projects'
 import { sectionReached, track, trackClicks, trackJourney } from './analytics'
 import { listenForDemoSound } from './sound'
 import './App.css'
@@ -129,13 +129,11 @@ export default function App() {
 
 function HomeSheet({ live }: { live: boolean }) {
   const { go } = useFloor()
-  const [hovered, setHovered] = useState<Project | null>(null)
   // the case whose description is showing; it closes once you've gone in
   const [openId, setOpenId] = useState<string | null>(null)
   if (!live && openId) setOpenId(null)
   // tapping the mark remakes it, as well as going back to the top
   const [remakes, setRemakes] = useState(0)
-  const pace = hovered ? 'hover' : 'slow'
   const leadRef = useRef<HTMLDivElement>(null)
   useSheetLights(leadRef, live)
   const liveCount = projects.filter((p) => p.status.live).length
@@ -162,7 +160,7 @@ function HomeSheet({ live }: { live: boolean }) {
               scrollTo('top')
             }}
           >
-            <MastMark live={live} pace={pace} remakes={remakes} />
+            <MastMark live={live} remakes={remakes} />
             <span className="visually-hidden">rmk.systems</span>
             <span className="visually-hidden">, back to top</span>
           </button>
@@ -202,7 +200,7 @@ function HomeSheet({ live }: { live: boolean }) {
           </p>
         </div>
 
-        <Case spec={lead} eager live={live} openId={openId} onOpen={setOpenId} onPick={(id, el) => go(id, el, { direct: true })} onHover={setHovered} />
+        <Case spec={lead} eager live={live} openId={openId} onOpen={setOpenId} onPick={(id, el) => go(id, el, { direct: true })} />
       </section>
 
       <section id="index" className="index" aria-labelledby="index-title">
@@ -223,7 +221,6 @@ function HomeSheet({ live }: { live: boolean }) {
               openId={openId}
               onOpen={setOpenId}
               onPick={(id, el) => go(id, el, { direct: true })}
-              onHover={setHovered}
             />
           </div>
         ))}
@@ -348,8 +345,9 @@ function AboutSheet({ live }: { live: boolean }) {
             </p>
             <p>So talk straight with me. If some tiny thing seems off, say it. I won’t be offended. I want to know.</p>
             <p>
-              And send me your specs. I’ll do anything I can to make it work inside them: the geometry, the physics,
-              whatever the rules of that world are.
+              And send me your specs. There’s a line I love: “There are no boring projects, there are only boring
+              executions.” Every spec is a challenge. The geometry, the physics, whatever the rules of that world are:
+              what can we make in there?
             </p>
           </div>
           <div className="prose">

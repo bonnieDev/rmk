@@ -55,14 +55,15 @@ can't reach it.
 
 ## The mark
 
-The RMK mark's accent cells drift slowly around the color wheel (one trip
-every 4 minutes, `src/components/GenerativeRMKLogo/drift.ts`); every mark
-reads the same clock. Under reduced motion it holds the starting amber. The
-rest of the site keeps its one amber accent. The mark's one home
-is the header bar, on every page: void-black cells in a solid white slab, flush
-with the corner and cut on the tabs' angle, on an opaque bar with a thick amber
-edge (`onLight` in the logo). It keeps remaking itself there, and tapping it on
-Home remakes it too. Never hide it, put a second one on the page, or set
+The RMK mark is **Sliced** (`src/components/SlicedMark`, 2026-12-29): three
+solid black letters cut on an angle, the middle slice knocked loose in amber. It
+keeps remaking itself (the cut lands somewhere new every 6 seconds, through six
+hand-picked cuts that all still read RMK) and tapping it on Home remakes it too.
+Under reduced motion it holds the first cut. It replaced the small-dot mark,
+which got lost at header size; that one is kept, unused, in
+`src/components/GenerativeRMKLogo`. The mark's one home is the header bar, on
+every page: in a solid white slab, flush with the corner and cut on the tabs'
+angle, on an opaque bar with a thick amber edge. Never hide it, put a second one on the page, or set
 anything else (the rabbit included) beside it (Bonnie, 2026-12-29).
 
 ## Words to keep off the site

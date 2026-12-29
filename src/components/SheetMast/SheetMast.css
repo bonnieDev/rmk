@@ -4,7 +4,8 @@
   top: 0;
   z-index: 20;
   display: grid;
-  grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr);
+  /* the way back is never cut short; the metadata gives way first */
+  grid-template-columns: minmax(max-content, 1fr) auto minmax(0, 1fr);
   align-items: center;
   gap: var(--rmk-space-3);
   --mast-h: 72px;
@@ -49,8 +50,7 @@
 .masthead__mark {
   display: block;
   flex: none;
-  width: 124px;
-  --rmk-mark-compact-max: 124px;
+  width: 150px;
 }
 
 /* amber is too faint on white, so the slab gets a black ring of its own */
@@ -63,13 +63,16 @@
     var(--lw-void);
 }
 
-/* small, so a thicker stroke keeps it chunky */
-.masthead__mark .rmk-mark__svg :is(rect, circle, path) {
-  stroke-width: 2.6;
+.sliced-mark {
+  display: block;
+  width: 100%;
+  height: auto;
+  fill: var(--lw-void);
 }
 
-.masthead__mark .rmk-mark {
-  cursor: inherit;
+/* a shade deeper than the bar's amber, to hold on white */
+.sliced-mark__loose {
+  fill: #d97706;
 }
 
 .masthead__back-label {
@@ -156,7 +159,7 @@
 
 @media (max-width: 720px) {
   .masthead {
-    grid-template-columns: minmax(0, 1fr) auto;
+    grid-template-columns: minmax(max-content, 1fr) auto;
     --mast-h: 60px;
   }
 
@@ -178,8 +181,7 @@
   }
 
   .masthead__mark {
-    width: 92px;
-    --rmk-mark-compact-max: 92px;
+    width: 104px;
   }
 
   .masthead__back-label,

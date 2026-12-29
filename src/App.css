@@ -453,6 +453,66 @@
   color: var(--rmk-ink);
 }
 
+/* fifteen tries on one sheet; the one that won is drawn live in the last square */
+.tries {
+  display: grid;
+  grid-template-columns: minmax(0, 0.85fr) minmax(0, 1fr);
+  gap: clamp(24px, 5vw, 72px);
+  align-items: center;
+  margin-top: clamp(48px, 7vh, 80px);
+}
+
+.tries__text {
+  display: flex;
+  flex-direction: column;
+  gap: var(--rmk-space-4);
+  max-width: 48ch;
+  line-height: 1.6;
+}
+
+.tries__title {
+  font: 800 var(--rmk-type-3) / 1.1 var(--rmk-font-display);
+  font-stretch: var(--rmk-display-stretch);
+  text-transform: uppercase;
+  color: var(--rmk-amber);
+}
+
+.tries__sheet {
+  position: relative;
+  max-width: 720px;
+}
+
+.tries__sheet img {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+.tries__pick {
+  position: absolute;
+  right: 0;
+  bottom: 0;
+  width: 25%;
+  height: 25%;
+  padding: 3%;
+  outline: 2px solid var(--rmk-amber);
+  outline-offset: -2px;
+}
+
+.tries__pick polygon {
+  fill: var(--lw-surface);
+  stroke: var(--lw-text-muted);
+  stroke-width: 1.5;
+}
+
+.tries__pick [data-state='1'] {
+  fill: var(--lw-amber);
+}
+
+.tries__pick [data-state='2'] {
+  fill: var(--lw-cyan);
+}
+
 .record {
   margin-top: 32px;
 }
@@ -635,6 +695,7 @@
 /* an upright iPad keeps the words beside the photo */
 @media (max-width: 640px) {
   .working__grid,
+  .tries,
   .prose-grid {
     grid-template-columns: minmax(0, 1fr);
   }

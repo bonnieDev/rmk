@@ -5,6 +5,7 @@ import { MastMark, SheetMast } from './components/SheetMast'
 import { fullTitleOf } from './components/ProjectMedia'
 import { Case, Shelves } from './components/TrophyCase'
 import { lead } from './content/cases'
+import { Rabbit } from './components/Rabbit'
 import { Lamp, useSheetLights } from './components/Lights'
 // Retired with the floor redesign (docs/FLOOR-CAMERA.md): the chalk
 // annotations, the changeover cue, the etched attractor and the shape field.
@@ -239,7 +240,7 @@ function HomeSheet({ live }: { live: boolean }) {
           ))}
           <div className="manifest__row">
             <dt>Record</dt>
-            <dd>25 years · 8 provisional patents</dd>
+            <dd>30 years · 8 provisional patents</dd>
           </div>
           <div className="manifest__row">
             <dt>Contact</dt>
@@ -318,7 +319,7 @@ function AboutSheet({ live }: { live: boolean }) {
             </p>
             <p>
               I started in print and darkrooms. Then the web showed up, and nobody was teaching it yet, so I taught
-              myself. I’ve been doing that for 25 years: find the edge of what I know, step over it, and learn the
+              myself. I’ve spent 30 years like that: predict what’s coming next, put all my focus on it, and learn the
               rest on the way down.
             </p>
             <p>
@@ -363,6 +364,31 @@ function AboutSheet({ live }: { live: boolean }) {
             <p>I care about details most people will never notice. I put them there for the ones who will.</p>
             <p>I won’t hand you an idea and disappear. I design and I build, so I know what I’m asking for.</p>
             <p>You’ll make something you didn’t know you could. That’s the part I like best.</p>
+          </div>
+        </div>
+
+        <div className="tries">
+          <div className="tries__text">
+            <h3 className="tries__title">One rabbit, a lot of tries</h3>
+            <p>
+              I love working with AI because I can iterate so fast. This is me working out what one rabbit should look
+              like, testing it every way I could think of.
+            </p>
+            <p>
+              When you have to make every version by hand, you can get stuck here for a year. Now I get to try them
+              all, and spend my time deciding.
+            </p>
+          </div>
+          <div className="tries__sheet">
+            <img
+              src="/about/rabbits.jpg"
+              alt="Fifteen versions of one rabbit: thin ink lines, a bold brush outline, tiger stripes, a running ink splash, a storybook tiger bunny, two rabbits hugging a glowing amber crystal, a single-line drawing, one built from nuts and bolts, one leaping in white stripes, one made of jagged shards, a folded-paper head, one carved in steel, and a steel one lit from inside. The last square holds the winner, a leaping rabbit cut from amber, blue and dark triangles."
+              width={1200}
+              height={960}
+              loading="lazy"
+              decoding="async"
+            />
+            <Rabbit className="tries__pick" />
           </div>
         </div>
       </section>

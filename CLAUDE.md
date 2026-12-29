@@ -170,8 +170,12 @@ as a bug, not a polish note.
   use `aria-pressed`, key changes from the buttons and both race results are
   announced, and its text passes contrast at 12px or larger (axe clean,
   2026-11-11).
-- **Contrast:** the palette is checked: faint labels #8c8b87 are 5.7:1 on
-  the ground, muted 7.7:1, amber 9.8:1.
+- **Contrast:** the Lightwire palette (`--lw-*` in `src/tokens/tokens.css`) is
+  checked on the ground #06090f: muted #94a3b8 is 7.8:1, amber #f59e0b 9.3:1.
+- **Jagged Rabbit** (idle screen, `src/components/Floor/JaggedRabbit.tsx`):
+  only on the floor, never on a page someone may be reading (Bonnie,
+  2026-12-29). The input that wakes it does nothing else, the live region
+  says it in words, and it holds still under reduced motion.
 
 - **Color Dance demo** (2026-11-12): the color field and blue slider are
   keyboard sliders (arrows, Shift for bigger steps; slider also Page Up/Down,

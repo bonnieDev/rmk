@@ -111,8 +111,8 @@ export function EditionMaker() {
   return (
     <div className="maker">
       <div className="maker__controls">
-        <h3>Now make up your own</h3>
-        <p>Name anything you make. You don’t have to charge the way everybody else does. Decide how many will ever exist and what each one is worth, or let the room decide.</p>
+        <h3>Fair by design.</h3>
+        <p>Don’t like how something is priced? Change it. Name anything you make, decide how many will ever exist and what each one is worth, or let the room decide.</p>
 
         <div className="maker__field">
           <label htmlFor={`${id}-name`}>What is it?</label>

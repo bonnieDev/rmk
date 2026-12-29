@@ -49,7 +49,7 @@ export const floor = {
   idleMs: 18000,
   /** milliseconds */
   // no line-up hold: after the pull-up the camera waits for the visitor
-  timing: { pullUp: 1250, dive: 1350, aerial: 1500, back: 900 },
+  timing: { pullUp: 1250, dive: 1350, aerial: 1500, stepOut: 190, stepIn: 340 },
   /** perspective in px, tilts in degrees */
   camera: { perspective: 2200, pullTilt: 16, aerialTilt: 14 },
   /**

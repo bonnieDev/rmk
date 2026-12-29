@@ -47,8 +47,8 @@ interface FloorApi {
   /**
    * Fly to a sheet. Pass the clicked element so the guide starts there.
    * From a flat page this reveals the floor, lines the sheet up and waits for
-   * the visitor to choose it; `direct` (going back, going home) hops straight
-   * there instead.
+   * the visitor to choose it; `direct` (Go, Next, going back, going home)
+   * steps straight in, and the floor never shows.
    */
   go: (id: string, origin?: Element | null, opts?: { direct?: boolean }) => void
   /** Pull all the way up */
@@ -206,6 +206,30 @@ export function Floor({ sheets, onLand, onOverview }: FloorProps) {
     world.getAnimations().forEach((a) => a.cancel())
   }
 
+  /** Straight in: this page comes forward and fades, the next one settles */
+  const stepTo = async (c: Cam) => {
+    const stage = stageRef.current!
+    const { stepOut, stepIn } = floor.timing
+    const out = stage.animate(
+      [
+        { opacity: 1, transform: 'scale(1)' },
+        { opacity: 0, transform: 'scale(1.05)' },
+      ],
+      { duration: stepOut, easing: 'ease-in', fill: 'forwards' },
+    )
+    await out.finished
+    setCam(c)
+    const into = stage.animate(
+      [
+        { opacity: 0, transform: 'scale(0.965)' },
+        { opacity: 1, transform: 'scale(1)' },
+      ],
+      { duration: stepIn, easing: 'cubic-bezier(0.2, 0.7, 0.2, 1)' },
+    )
+    out.cancel()
+    await into.finished
+  }
+
   const land = useCallback(
     (id: string, history: 'push' | 'none') => {
       const L = layoutRef.current
@@ -262,6 +286,10 @@ export function Floor({ sheets, onLand, onOverview }: FloorProps) {
 
       if (reducedMotion()) {
         await fadeTo(focusCam(T))
+      } else if (quick && !upRef.current) {
+        const scroller = sheetEl(toId)?.querySelector<HTMLElement>('.sheet__scroll')
+        if (scroller) scroller.scrollTop = 0
+        await stepTo(focusCam(T))
       } else if (upRef.current) {
         // already above, and the visitor chose this sheet: line it up (unless
         // it already is), then dive
@@ -276,32 +304,24 @@ export function Floor({ sheets, onLand, onOverview }: FloorProps) {
       } else {
         const mid = midCam(L, from, origin0 ?? T, T)
         setUp(true)
-        if (quick) {
-          // back / forward: a short hop, no guides
-          await flight(worldRef.current!, L, camRef.current, mid, floor.timing.back * 0.45 * scale(), easeOut)
-          setCam(mid)
-          setUp(false)
-          await flight(worldRef.current!, L, mid, focusCam(T), floor.timing.back * 0.55 * scale(), easeInOut)
-        } else {
-          // 1. pull up: the page was lying on a floor all along
-          await flight(worldRef.current!, L, camRef.current, mid, floor.timing.pullUp * scale(), easeOut)
-          setCam(mid)
-          // 2. the lines line it up, and the camera waits. The visitor is in
-          // control on the floor: choose this sheet to go in (beat 3), choose
-          // another, or drag around. Nothing dives on its own.
-          drawGuides(guidesRef.current!, L, from, T, mid.s, `${labelOf(toId)?.num} ${labelOf(toId)?.label}`)
-          setPendingBoth(toId)
-          upRef.current = true
-          busyRef.current = false
-          setFlying(false)
-          setAnnounce(
-            `Floor view. ${labelOf(toId)?.label} is lined up: choose it to open it, or choose another sheet.`,
-          )
-          // keyboard goes to the lined-up sheet, so Enter goes in (focused
-          // once the floor buttons have rendered, see the effect below)
-          hitFocusRef.current = toId
-          return
-        }
+        // 1. pull up: the page was lying on a floor all along
+        await flight(worldRef.current!, L, camRef.current, mid, floor.timing.pullUp * scale(), easeOut)
+        setCam(mid)
+        // 2. the lines line it up, and the camera waits. The visitor is in
+        // control on the floor: choose this sheet to go in (beat 3), choose
+        // another, or drag around. Nothing dives on its own.
+        drawGuides(guidesRef.current!, L, from, T, mid.s, `${labelOf(toId)?.num} ${labelOf(toId)?.label}`)
+        setPendingBoth(toId)
+        upRef.current = true
+        busyRef.current = false
+        setFlying(false)
+        setAnnounce(
+          `Floor view. ${labelOf(toId)?.label} is lined up: choose it to open it, or choose another sheet.`,
+        )
+        // keyboard goes to the lined-up sheet, so Enter goes in (focused
+        // once the floor buttons have rendered, see the effect below)
+        hitFocusRef.current = toId
+        return
       }
       land(toId, history)
     },

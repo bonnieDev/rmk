@@ -30,8 +30,11 @@ by the **same bundle** as Skull's stage: it loads `skull-live/snbn.js`,
 `snbn.css` and the shared character art, plus its own art, music and voices in
 `public/demos/snbn-live/`. After copying a new build, check both demos; a new
 recorded line also needs its file in `snbn-live/voice/` and its name in the list
-in the page. It uses the bundle's demo catalog and pretend cart, so nothing in it
-has a price. The show waits, paused, behind a start card, and sound only comes on
+in the page. When it opens it reads the products off otherly.shop/pages/snbn
+(Shopify allows it), so the line-up, prices and stock are the store's own and
+never saved here; if the store doesn't answer in 5 seconds it uses the bundle's
+demo catalog, which has no prices. The cart is pretend either way and says so.
+It shows every vendor as Otherly and skips a product whose text names a supplier. The show waits, paused, behind a start card, and sound only comes on
 from Start with sound or its own Sound button (on the store, any first click
 starts it).
 

@@ -31,7 +31,7 @@ export const cases: CaseSpec[] = [
   { id: 'bare-metal', size: 6, world: 'loft', src: '/projects/bare-metal/monad-steel.jpg', focus: '50% 42%' },
   { id: 'snbn', size: 6, world: 'broadcast', src: '/projects/snbn/cover.jpg', focus: '50% 45%' },
   { id: 'lil-swaps', size: 3, world: 'canopy', src: '/projects/lil-swaps/lil-swaps-ui-vision.jpg' },
-  { id: 'otherly', size: 3, world: 'scan', src: '/projects/skull-and-beau/night-shop.jpg' },
+  { id: 'otherly', size: 3, world: 'scan', src: '/projects/otherly/collections.jpg', focus: '50% 100%' },
   { id: 'lightwire', size: 6, world: 'filament', src: '/projects/lightwire/cover.jpg' },
   { id: 'camel-symbolic-airlock', size: 6, world: 'forge', src: '/projects/camel-symbolic-airlock/logo.jpg' },
   // accessibility

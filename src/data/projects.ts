@@ -225,7 +225,7 @@ export const projects: Project[] = [
       pipeline:
         'A director program runs the studio. Walk in, open a product or add one to the cart, and that becomes an event with a priority. The director picks a scene, checks every action against a short list of allowed ones, and lines them up so nobody talks over anybody. Open a product and the hosts drop what they’re doing to talk about it. Prices and stock come from the store at the moment they’re said. When a line has no recording, the Marketing Ghoul possesses the host and your device reads it out. The characters can’t buy anything; only your own click can. It has captions, a transcript, a pause button, and a flat version for phones that can’t run the 3D set.',
       milestone:
-        'On the air at otherly.shop with real products. The one here has demo products and a pretend cart. The show is scripted today, and live AI hosts could plug into the same checks later. Next: slots for other indie makers.',
+        'On the air at otherly.shop with real products. The one here shows the same products at today’s prices, with a pretend cart. The show is scripted today, and live AI hosts could plug into the same checks later. Next: slots for other indie makers.',
     },
     cover: '/projects/snbn/cover.jpg',
     demoEmbed: '/demos/snbn-live.html',
@@ -294,14 +294,14 @@ export const projects: Project[] = [
     },
     stills: [
       {
-        src: '/projects/skull-and-beau/possessed.jpg',
-        caption: 'Skull, possessed',
-        alt: 'SNBN in grey night-vision footage marked CAM 2 · NIGHT: Skull, possessed by the Marketing Ghoul, beside a Heart Webs crewneck on the studio screen, captioned “Behold. The Heart Webs Crewneck Sweatshirt. I invented this. Spiritually.”',
+        src: '/projects/otherly/collections.jpg',
+        caption: 'The collections',
+        alt: 'The Collections page on otherly.shop, white type on black: a black backpack, skeleton-lace leggings worn on a city street, a cropped Bunny Anarchy hoodie and a cap with a pink rabbit mark.',
       },
       {
-        src: '/projects/skull-and-beau/ghoul-arrives.jpg',
-        caption: 'The Marketing Ghoul arrives',
-        alt: 'The SNBN studio in color: a green MARKETING GHOUL card with a cursed pixel sunshine face flashes over Skull as her bow starts to spin, with Beau in his purple beret at the desk.',
+        src: '/projects/otherly/product.jpg',
+        caption: 'A product page',
+        alt: 'The True Black Poltergeist T-Shirt on otherly.shop: a black tee with a glitching pixel ghost, size buttons, a large white Add to cart button and three suggested products beside it.',
       },
       {
         src: '/projects/skull-and-beau/night-shop.jpg',

@@ -354,8 +354,9 @@ function AboutSheet({ live }: { live: boolean }) {
               why together. When something is right, I’ll say so, and then nobody touches it.
             </p>
             <p>
-              I start with a feeling, not a spec. It might come with a folder of pictures, an old TV show, or the way
-              a holographic sticker catches the light. Stay with me. It adds up.
+              I start with a spec, not a feeling, and I build everything around it. You’ll know what we’re making before
+              we begin. It may come with a folder of pictures, an old TV show, or the way a holographic sticker
+              catches the light, so you can see what I see.
             </p>
             <p>
               I’ll ask to see it early. I think by looking, and I’d rather react to something real than talk about

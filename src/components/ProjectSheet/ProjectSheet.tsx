@@ -5,6 +5,7 @@ import { ProjectMedia, fullTitleOf, hasMedia, posterOf } from '../ProjectMedia'
 import { SheetMast } from '../SheetMast'
 import { useSheetLights } from '../Lights'
 import { GlassPanes } from '../Glass'
+import { GlyphMark } from '../Glyph'
 import { worldOf } from '../../content/cases'
 import { track } from '../../analytics'
 import './ProjectSheet.css'
@@ -147,6 +148,7 @@ export function ProjectSheet({ project, num, next, live }: ProjectSheetProps) {
             <span aria-hidden="true"> →</span>
           </button>
         </nav>
+        <GlyphMark id={project.id} />
       </section>
     </div>
   )

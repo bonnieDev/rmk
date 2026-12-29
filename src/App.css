@@ -522,6 +522,51 @@
   color: var(--rmk-ink);
 }
 
+/* The Easter egg at the end of Home: a number that turns out to be a dare */
+.dare {
+  flex-basis: 100%;
+  letter-spacing: 0;
+  text-transform: none;
+}
+
+.dare__line {
+  display: inline-block;
+  white-space: pre;
+  color: var(--rmk-amber);
+  animation: dare-in var(--lw-t-main) var(--lw-ease);
+}
+
+.dare__hex {
+  min-height: 44px;
+  padding: 0;
+  border: 0;
+  background: none;
+  font: inherit;
+  letter-spacing: inherit;
+  color: inherit;
+  cursor: pointer;
+}
+
+.dare__hex:hover,
+.dare__hex[aria-expanded='true'] {
+  color: var(--rmk-ink);
+}
+
+@keyframes dare-in {
+  from {
+    clip-path: inset(0 100% 0 0);
+  }
+  to {
+    clip-path: inset(0);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .dare__line {
+    animation: none;
+  }
+}
+
 /* =========================================================
    RESPONSIVE
    ========================================================= */

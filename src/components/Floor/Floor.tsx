@@ -28,6 +28,8 @@ import {
   type Layout,
 } from './camera'
 import { JaggedRabbit } from './JaggedRabbit'
+import { glyphs } from '../../content/glyphs'
+import { GlyphGlimpse } from '../Glyph'
 import { useRoam } from './useRoam'
 import './Floor.css'
 
@@ -147,6 +149,8 @@ export function Floor({ sheets, onLand, onOverview }: FloorProps) {
   const hitFocusRef = useRef<string | null>(null)
   const upRef = useRef(false)
   const busyRef = useRef(false)
+  /** the project whose hidden glyph is passing by, mid-step */
+  const [glimpse, setGlimpse] = useState<string | null>(null)
   /** the idle screen is up */
   const idleRef = useRef(false)
   /** the roaming glide's frame (useRoam) */
@@ -289,6 +293,7 @@ export function Floor({ sheets, onLand, onOverview }: FloorProps) {
       } else if (quick && !upRef.current) {
         const scroller = sheetEl(toId)?.querySelector<HTMLElement>('.sheet__scroll')
         if (scroller) scroller.scrollTop = 0
+        setGlimpse(toId)
         await stepTo(focusCam(T))
       } else if (upRef.current) {
         // already above, and the visitor chose this sheet: line it up (unless
@@ -551,6 +556,10 @@ export function Floor({ sheets, onLand, onOverview }: FloorProps) {
             />
           </div>
         </div>
+
+        {glimpse && glyphs[glimpse] ? (
+          <GlyphGlimpse key={glimpse} id={glimpse} onDone={() => setGlimpse(null)} />
+        ) : null}
 
         <p className="floor__hint" aria-hidden="true">
           {pending ? (

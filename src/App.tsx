@@ -273,7 +273,7 @@ function HomeSheet({ live }: { live: boolean }) {
         </dl>
       </section>
 
-      <SiteFoot />
+      <SiteFoot egg />
     </div>
   )
 }
@@ -421,7 +421,24 @@ function AboutSheet({ live }: { live: boolean }) {
   )
 }
 
-function SiteFoot() {
+/**
+ * An Easter egg: the last thing on Home is a bare number, 0x44415245, which
+ * is ASCII for DARE. Tapping it shows the rest of its line of code.
+ */
+function Dare() {
+  const [open, setOpen] = useState(false)
+  return (
+    <p className="dare">
+      <span role="status">{open && <span className="dare__line">i_dare_you_to_compete = </span>}</span>
+      <button type="button" className="dare__hex" aria-expanded={open} onClick={() => setOpen(!open)}>
+        0x44415245
+      </button>
+      {open && <span aria-hidden="true">;</span>}
+    </p>
+  )
+}
+
+function SiteFoot({ egg = false }: { egg?: boolean }) {
   return (
     <footer className="site-foot">
       <p>
@@ -439,6 +456,7 @@ function SiteFoot() {
       <p>
         <time dateTime="2026">© 2026</time> Bonnie Caroline Remeika
       </p>
+      {egg && <Dare />}
     </footer>
   )
 }

@@ -1,0 +1,71 @@
+/* The Easter egg: see src/content/glyphs.ts */
+.glyph {
+  display: block;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.5;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.glyph circle {
+  fill: var(--rmk-amber);
+  stroke: none;
+}
+
+.glimpse {
+  position: absolute;
+  inset: 0;
+  z-index: 40;
+  display: grid;
+  place-items: center;
+  color: var(--rmk-ink);
+  opacity: 0;
+  pointer-events: none;
+  /* dark lines over a bright page, light over a dark one */
+  mix-blend-mode: difference;
+  animation: glimpse 820ms ease-in-out;
+}
+
+.glimpse .glyph {
+  width: clamp(120px, 22vmin, 200px);
+  filter: drop-shadow(0 0 14px rgba(148, 163, 184, 0.45));
+}
+
+.glimpse .glyph path {
+  stroke-width: 1;
+}
+
+@keyframes glimpse {
+  22%,
+  40% {
+    opacity: 0.6;
+  }
+}
+
+.glyph-mark {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-top: 40px;
+  font: 500 var(--rmk-meta-size) / 1 var(--rmk-font-mono);
+  color: var(--rmk-ink-faint);
+}
+
+.glyph-mark .glyph {
+  width: 26px;
+}
+
+.glyph-mark .glyph path {
+  stroke-width: 2.4;
+}
+
+.glyph-mark .glyph circle {
+  r: 4px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .glimpse {
+    display: none;
+  }
+}

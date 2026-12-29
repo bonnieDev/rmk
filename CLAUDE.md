@@ -182,6 +182,15 @@ as a bug, not a polish note.
   dim only until they scroll into view (`data-lit`), a focused row is always at
   full brightness, and warming up is one dip, not a strobe (2.3.1). Under reduced
   motion there is no lamp and everything is lit from the start.
+- **The dare** (`Dare` in `App.tsx`, 2026-12-29): Home's footer ends in a bare
+  `0x44415245` (DARE), a real `<button>` that reveals `i_dare_you_to_compete`,
+  said by a polite status. It is an Easter egg: keep it quiet, never explain it.
+  Clicks report as `ui_click`, "Footer: 0x44415245". It runs through every
+  project too: a glyph glimpsed once between pages (one soft fade, never a
+  strobe, gone under reduced motion) and the same glyph with a hex character at
+  the page's end, as real text so nobody has to catch the glimpse. In catalog
+  order they spell the line (`src/content/glyphs.ts`). A new project needs a
+  glyph, and the message has to be refitted to the new count.
 - **Jagged Rabbit** (idle screen, `src/components/Floor/JaggedRabbit.tsx`):
   only on the floor, never on a page someone may be reading (Bonnie,
   2026-12-29). The input that wakes it does nothing else, the live region

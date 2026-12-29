@@ -5,6 +5,7 @@ import { ProjectSheet } from './components/ProjectSheet'
 import { MastMark, SheetMast } from './components/SheetMast'
 import { fullTitleOf, posterOf } from './components/ProjectMedia'
 import { Showcase } from './components/Showcase'
+import { Lamp, useSheetLights } from './components/Lights'
 // Retired with the floor redesign (docs/FLOOR-CAMERA.md): the chalk
 // annotations, the changeover cue, the etched attractor and the shape field.
 // Their components stay in src/components if a place for them comes back.
@@ -129,6 +130,7 @@ export default function App() {
       </a>
       <main id="main">
         <Floor sheets={sheets} onLand={onLand} onOverview={onOverview} />
+        <Lamp />
       </main>
     </>
   )
@@ -145,6 +147,7 @@ function HomeSheet({ live }: { live: boolean }) {
   // The masthead's small mark stays out of the way while the big one is on
   // screen, and docks into the bar once the big one scrolls off.
   const heroMarkRef = useRef<HTMLDivElement>(null)
+  useSheetLights(heroMarkRef, live)
   const [docked, setDocked] = useState(false)
   useEffect(() => {
     const el = heroMarkRef.current

@@ -138,6 +138,11 @@
     opacity: 1;
     filter: none;
   }
+
+  /* a finger pressing lights the box from inside */
+  .showcase__tile:active .showcase__glow {
+    opacity: 1;
+  }
 }
 
 @media (prefers-reduced-motion: reduce) {

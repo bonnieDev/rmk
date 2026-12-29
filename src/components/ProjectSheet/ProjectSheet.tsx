@@ -1,8 +1,9 @@
-import { useId } from 'react'
+import { useId, useRef } from 'react'
 import type { Project } from '../../data/projects'
 import { useFloor } from '../Floor'
 import { ProjectMedia, fullTitleOf, hasMedia, posterOf } from '../ProjectMedia'
 import { SheetMast } from '../SheetMast'
+import { useSheetLights } from '../Lights'
 import { track } from '../../analytics'
 import './ProjectSheet.css'
 
@@ -23,11 +24,13 @@ interface ProjectSheetProps {
 export function ProjectSheet({ project, num, next, live }: ProjectSheetProps) {
   const { go } = useFloor()
   const titleId = useId()
+  const pageRef = useRef<HTMLDivElement>(null)
+  useSheetLights(pageRef, live)
   const poster = posterOf(project)
   const title = fullTitleOf(project)
 
   return (
-    <div className="psheet-page" id={`work-${project.id}`} data-section={title}>
+    <div ref={pageRef} className="psheet-page" id={`work-${project.id}`} data-section={title}>
       <SheetMast
         live={live}
         meta={

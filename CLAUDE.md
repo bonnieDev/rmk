@@ -172,6 +172,11 @@ as a bug, not a polish note.
   2026-11-11).
 - **Contrast:** the Lightwire palette (`--lw-*` in `src/tokens/tokens.css`) is
   checked on the ground #06090f: muted #94a3b8 is 7.8:1, amber #f59e0b 9.3:1.
+- **Lights** (`src/components/Lights`, 2026-12-29): the lamp under the finger is
+  decorative and takes no input; muted text under it stays about 5.8:1. Things
+  dim only until they scroll into view (`data-lit`), a focused row is always at
+  full brightness, and warming up is one dip, not a strobe (2.3.1). Under reduced
+  motion there is no lamp and everything is lit from the start.
 - **Jagged Rabbit** (idle screen, `src/components/Floor/JaggedRabbit.tsx`):
   only on the floor, never on a page someone may be reading (Bonnie,
   2026-12-29). The input that wakes it does nothing else, the live region

@@ -1,0 +1,111 @@
+/* =========================================================
+   LIGHTS — Lightwire's light: a lamp under your finger, and
+   things that switch on as they scroll into view. Nothing
+   here moves the page; reduced motion shows it all lit.
+   ========================================================= */
+
+.lamp {
+  position: fixed;
+  left: -260px;
+  top: -260px;
+  width: 520px;
+  height: 520px;
+  z-index: 40;
+  pointer-events: none;
+  opacity: 0;
+  /* weak enough that muted text under it stays above 4.5:1 */
+  background: radial-gradient(
+    circle,
+    rgba(245, 158, 11, 0.2),
+    rgba(245, 158, 11, 0.09) 35%,
+    transparent 70%
+  );
+  transition: opacity var(--lw-t-main) var(--lw-ease);
+}
+
+.lamp.is-on {
+  opacity: 1;
+  transition-duration: var(--lw-t-snap);
+}
+
+/* the floor has its own light */
+.floor.is-up ~ .lamp,
+.floor.is-flying ~ .lamp {
+  opacity: 0;
+}
+
+/* --- Pictures: off, then a lamp warming up (one dip, no strobe) --- */
+
+[data-lit='0'] > img,
+.entry__media[data-lit='0'] > * {
+  opacity: 0.22;
+}
+
+[data-lit='1'] > img,
+.entry__media[data-lit='1'] > * {
+  animation: lw-lamp-on 900ms var(--lw-ease) var(--lit-delay, 0ms) backwards;
+}
+
+/* no end frame: it settles on whatever brightness the thing normally has */
+@keyframes lw-lamp-on {
+  0% { opacity: 0.22; }
+  22% { opacity: 0.8; }
+  34% { opacity: 0.4; }
+}
+
+/* the light spills out of the box as it comes on */
+.showcase__tile[data-lit='1'] {
+  animation: lw-spill 1600ms var(--lw-ease) var(--lit-delay, 0ms) backwards;
+}
+
+@keyframes lw-spill {
+  0% { border-color: var(--lw-border); box-shadow: 0 0 0 rgba(245, 158, 11, 0); }
+  30% { border-color: var(--lw-amber); box-shadow: 0 0 70px rgba(245, 158, 11, 0.45); }
+}
+
+/* --- Index rows: a wire of light runs along the top, the row comes up --- */
+
+.row {
+  position: relative;
+}
+
+.row::before {
+  content: '';
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: -1px;
+  height: 1px;
+  background: linear-gradient(90deg, transparent, var(--lw-amber) 30%, #fff3d6 50%, var(--lw-amber) 70%, transparent);
+  box-shadow: 0 0 14px 1px rgba(245, 158, 11, 0.7);
+  opacity: 0;
+  pointer-events: none;
+}
+
+.row[data-lit='0']:not(:focus-visible) > * {
+  opacity: 0.12;
+}
+
+.row[data-lit='1'] > * {
+  animation: lw-row-on 700ms var(--lw-ease) calc(var(--lit-delay, 0ms) + 160ms) backwards;
+}
+
+.row[data-lit='1']::before {
+  animation: lw-wire 1100ms var(--lw-ease) var(--lit-delay, 0ms) backwards;
+}
+
+@keyframes lw-row-on {
+  0% { opacity: 0.12; }
+}
+
+@keyframes lw-wire {
+  0% { opacity: 0; transform: translateX(-60%); }
+  25% { opacity: 1; }
+  100% { opacity: 0; transform: translateX(60%); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .lamp {
+    display: none;
+  }
+}

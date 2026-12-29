@@ -183,7 +183,7 @@ export const projects: Project[] = [
     what: 'Real equations you can shape and wear',
     tagline:
       'Physics and math, drawn by code. Move a slider and the equation redraws itself; lock it, and that shape is yours alone.',
-    role: 'Concept · Art direction · Generative design · Interaction design · Front-end · Built with Gemini and Claude Code',
+    role: 'Concept · Tagline · Art direction · Generative design · Interaction design · Front-end · Built with Gemini and Claude Code',
     pipeline: ['JavaScript math engines', 'Print-ready SVG', 'SHA-256 edition IDs', 'Shopify OS 2.0 theme'],
     status: { label: 'On sale at otherly.shop', accent: 'yellow', live: true },
     year: '2026',
@@ -195,12 +195,27 @@ export const projects: Project[] = [
       milestone:
         'On sale now: eleven designs on tees, hoodies, mugs and brushed aluminum plates. Buy one as it is, or change the numbers and make a one-of-one.',
     },
+    editions: {
+      heading: 'The equation is universal. The configuration is yours.',
+      intro:
+        'I wrote that line, and it’s also how the collection is sold. Everyone can own the equation. Only you can own your version of it.',
+      runs: [
+        { name: 'Core Edition', what: 'The original plate, as I drew it, on tees, hoodies, mugs and brushed aluminum.', price: 'Classic tees from $32' },
+        { name: 'Singular Edition', what: 'Move the sliders until it’s yours, then lock it. The ID printed with it records the settings you chose.', price: 'One of one, $64' },
+      ],
+      note: 'Both are on sale now at otherly.shop.',
+    },
     stills: [
       {
         src: '/projects/bare-metal/customizer.jpg',
         clip: '/projects/bare-metal/customizer.mp4',
         caption: 'Define your state',
         alt: 'Silent screen recording of the Singular Edition page. The EIGENSTATE plate changes color, then its wireframe cube turns and rebuilds with each press of Randomize and each slider, and the equation and configuration ID under it change to match.',
+      },
+      {
+        src: '/projects/bare-metal/hotel.jpg',
+        caption: 'Brushed aluminum, pictured in a hotel lobby',
+        alt: 'A 3D rendering of a hotel lobby at night. Three brushed aluminum plates hang in a row over a green velvet sofa, each under its own light: ATTRACTOR in black, GENERATED in silver and MONAD in black.',
       },
       {
         src: '/projects/bare-metal/plates.jpg',

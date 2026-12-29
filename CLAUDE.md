@@ -253,7 +253,7 @@ as a bug, not a polish note.
   for the same few CSS names. Axe clean in all four. The light moves in once on
   arrival, never again by itself; under reduced motion it starts in place and
   only follows a tap or the sliders. The demo never names a price. The
-  project page shows the planned numbered editions (`editions` in `projects.ts`:
+  project page shows the planned numbered editions (`editions` in `projects.ts`, also used by bareMETAL for its Core and Singular Editions, headed by Bonnie's tagline, with real store prices that must match otherly.shop. Lightwire's are
   one of one, 10, 50) and says nothing is on sale yet: keep both until Bonnie
   says it's open. SNBN is priced differently, so no prices for it (Bonnie, 2026-12-29).
 - **SNBN's book** (`companion` in `projects.ts`): only the title, cover and a

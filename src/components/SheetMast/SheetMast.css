@@ -7,13 +7,11 @@
   grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr);
   align-items: center;
   gap: var(--rmk-space-3);
-  height: 56px;
-  padding: 0 var(--rmk-sheet-pad);
-  background: rgba(2, 4, 8, 0.88);
-  backdrop-filter: blur(18px);
-  -webkit-backdrop-filter: blur(18px);
-  border-bottom: 1px solid;
-  border-image: linear-gradient(90deg, var(--lw-amber), var(--lw-border) 30%, var(--lw-border) 75%, var(--lw-cyan)) 1;
+  --mast-h: 72px;
+  height: var(--mast-h);
+  padding: 0 var(--rmk-sheet-pad) 0 0;
+  background: var(--lw-surface);
+  border-bottom: 4px solid var(--lw-amber);
 }
 
 .masthead__left {
@@ -23,25 +21,13 @@
   min-width: 0;
 }
 
-.masthead__word {
-  padding: 8px 0;
-  border: 0;
-  background: none;
-  font: 500 13px / 1 var(--rmk-font-mono);
-  letter-spacing: 0.14em;
-  color: var(--rmk-ink);
-  cursor: pointer;
-  white-space: nowrap;
-}
-
 /* The chunky mark is on every sheet, and the control it sits in says
    where it goes: "Back to Kitty & Pip", or the top of Home. */
 .masthead__back {
   display: inline-flex;
   align-items: center;
-  gap: 12px;
+  gap: 18px;
   min-width: 0;
-  min-height: 44px;
   padding: 0;
   border: 0;
   background: none;
@@ -49,58 +35,32 @@
   cursor: pointer;
 }
 
+/* One solid piece, flush with the corner, cut on the same angle as the tabs */
+.masthead__slab {
+  display: flex;
+  flex: none;
+  align-items: center;
+  height: calc(var(--mast-h) - 4px);
+  padding: 0 44px 0 var(--rmk-sheet-pad);
+  background: var(--lw-text);
+  clip-path: polygon(0 0, calc(100% - 26px) 0, 100% 100%, 0 100%);
+}
+
 .masthead__mark {
   display: block;
   flex: none;
-  width: 86px;
-  --rmk-mark-compact-max: 86px;
+  width: 124px;
+  --rmk-mark-compact-max: 124px;
 }
 
-/* the jagged rabbit, beside the mark: one hop when the page opens, then still */
-.masthead__rabbit {
-  flex: none;
-  width: 46px;
-  overflow: visible;
+/* amber is too faint on white, so the slab gets a black ring of its own */
+.masthead__back:focus-visible {
+  outline-offset: -4px;
 }
 
-.masthead__rabbit polygon {
-  fill: var(--lw-text);
-  stroke: var(--lw-void);
-  stroke-width: 2.5;
-  stroke-linejoin: round;
-}
-
-.masthead__rabbit [data-state='1'] {
-  fill: var(--lw-amber);
-}
-
-.masthead__rabbit [data-state='2'] {
-  fill: var(--lw-cyan);
-}
-
-@media (prefers-reduced-motion: no-preference) {
-  .masthead__rabbit.is-in {
-    animation: rabbit-hop 720ms 200ms var(--lw-ease) backwards;
-  }
-}
-
-@keyframes rabbit-hop {
-  0% {
-    opacity: 0;
-    transform: translate(-70px, 4px) rotate(-14deg);
-  }
-  30% {
-    opacity: 1;
-  }
-  50% {
-    transform: translate(-28px, -9px) rotate(-6deg);
-  }
-  85% {
-    transform: translate(0, 0) rotate(8deg);
-  }
-  100% {
-    transform: none;
-  }
+.masthead__back:focus-visible .masthead__slab {
+  background: linear-gradient(var(--lw-text), var(--lw-text)) 7px 7px / calc(100% - 14px) calc(100% - 14px) no-repeat
+    var(--lw-void);
 }
 
 /* small, so a thicker stroke keeps it chunky */
@@ -113,11 +73,13 @@
 }
 
 .masthead__back-label {
+  padding-right: 10px;
   overflow: hidden;
   white-space: nowrap;
   text-overflow: ellipsis;
-  font: 500 var(--rmk-meta-size) / 1 var(--rmk-font-mono);
-  letter-spacing: 0.1em;
+  font: 800 15px / 1 var(--rmk-font-display);
+  font-stretch: var(--rmk-display-stretch);
+  letter-spacing: 0.03em;
   text-transform: uppercase;
   color: var(--rmk-ink);
 }
@@ -126,10 +88,12 @@
   color: var(--rmk-ink-muted);
 }
 
-.masthead__back:hover .masthead__back-label,
-.masthead__back:hover .masthead__back-to,
-.masthead__back:hover .masthead__word {
-  color: var(--rmk-amber-2);
+/* only where a pointer really hovers; on touch it would stick */
+@media (hover: hover) {
+  .masthead__back:hover .masthead__back-label,
+  .masthead__back:hover .masthead__back-to {
+    color: var(--rmk-amber-2);
+  }
 }
 
 .masthead__nav {
@@ -138,18 +102,19 @@
 }
 
 .masthead__nav button {
-  padding: 10px 0;
+  padding: 14px 0;
   border: 0;
   background: none;
-  font: 500 var(--rmk-meta-size) / 1 var(--rmk-font-mono);
-  letter-spacing: 0.1em;
+  font: 800 15px / 1 var(--rmk-font-display);
+  font-stretch: var(--rmk-display-stretch);
+  letter-spacing: 0.03em;
   text-transform: uppercase;
-  color: var(--rmk-ink-muted);
+  color: var(--rmk-ink);
   cursor: pointer;
 }
 
 .masthead__nav button:hover {
-  color: var(--rmk-ink);
+  color: var(--rmk-amber-2);
 }
 
 .masthead__state {
@@ -167,10 +132,32 @@
   color: var(--rmk-ink-muted);
 }
 
+/* the destination can wait; "Back" can't. Screen readers still get all of it. */
+@media (max-width: 1080px) {
+  .masthead__back-to {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+  }
+}
+
+/* the narrowest phones say "Above" */
+@media (max-width: 374px) {
+  .masthead__long {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+  }
+}
+
 @media (max-width: 720px) {
   .masthead {
     grid-template-columns: minmax(0, 1fr) auto;
-    height: 52px;
+    --mast-h: 60px;
   }
 
   .masthead__nav {
@@ -181,26 +168,22 @@
     display: none;
   }
 
-  .masthead__rabbit {
-    width: 38px;
+  .masthead__slab {
+    padding-right: 32px;
+    clip-path: polygon(0 0, calc(100% - 20px) 0, 100% 100%, 0 100%);
   }
 
-  /* the mark and the rabbit say it; the button keeps the name for screen readers */
-  .masthead__word {
-    position: absolute;
-    width: 1px;
-    height: 1px;
-    overflow: hidden;
-    clip-path: inset(50%);
+  .masthead__back {
+    gap: 10px;
   }
 
   .masthead__mark {
-    width: 66px;
-    --rmk-mark-compact-max: 66px;
+    width: 92px;
+    --rmk-mark-compact-max: 92px;
   }
 
-  /* on a phone the destination can wait; "Back" can't */
-  .masthead__back-to {
-    display: none;
+  .masthead__back-label,
+  .masthead__nav button {
+    font-size: 13px;
   }
 }

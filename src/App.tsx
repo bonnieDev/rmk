@@ -132,6 +132,8 @@ function HomeSheet({ live }: { live: boolean }) {
   // the case whose description is showing; it closes once you've gone in
   const [openId, setOpenId] = useState<string | null>(null)
   if (!live && openId) setOpenId(null)
+  // tapping the mark remakes it, as well as going back to the top
+  const [remakes, setRemakes] = useState(0)
   const pace = hovered ? 'hover' : 'slow'
   const leadRef = useRef<HTMLDivElement>(null)
   useSheetLights(leadRef, live)
@@ -143,7 +145,7 @@ function HomeSheet({ live }: { live: boolean }) {
     const scroller = el?.closest<HTMLElement>('.sheet__scroll')
     if (!el || !scroller) return
     const smooth = !window.matchMedia('(prefers-reduced-motion: reduce)').matches
-    scroller.scrollTo({ top: id === 'top' ? 0 : el.offsetTop - 56, behavior: smooth ? 'smooth' : 'auto' })
+    scroller.scrollTo({ top: id === 'top' ? 0 : el.offsetTop - 72, behavior: smooth ? 'smooth' : 'auto' })
   }
 
   return (
@@ -154,10 +156,13 @@ function HomeSheet({ live }: { live: boolean }) {
           <button
             type="button"
             className="masthead__back"
-            onClick={() => scrollTo('top')}
+            onClick={() => {
+              setRemakes((n) => n + 1)
+              scrollTo('top')
+            }}
           >
-            <MastMark live={live} pace={pace} />
-            <span className="masthead__word">rmk.systems</span>
+            <MastMark live={live} pace={pace} remakes={remakes} />
+            <span className="visually-hidden">rmk.systems</span>
             <span className="visually-hidden">, back to top</span>
           </button>
         }

@@ -129,6 +129,8 @@ export function GenerativeRMKLogo({
   pace = 'slow',
   compact = false,
   hideTicker = false,
+  onLight = false,
+  remakes = 0,
 }: GenerativeRMKLogoProps) {
   const [seedText, setSeedText] = useState(seed)
   const [gen, setGen] = useState(0)
@@ -139,7 +141,7 @@ export function GenerativeRMKLogo({
   )
   const [reducedMotion, setReducedMotion] = useState(false)
   // with no palette given, the mark drifts slowly around the color wheel
-  const drift = useDriftPalette(!paletteProp && !paused)
+  const drift = useDriftPalette(!paletteProp && !paused, onLight)
   const palette = paletteProp ?? drift
   const drifting = !paletteProp
 
@@ -240,6 +242,11 @@ export function GenerativeRMKLogo({
     const id = window.setInterval(() => advance(), ms)
     return () => window.clearInterval(id)
   }, [auto, reducedMotion, pace, advance])
+
+  // the control the mark sits in asked for a remake
+  useEffect(() => {
+    if (remakes > 0) advance('shape')
+  }, [remakes, advance])
 
   const applySeed = () => rebuild(seedText.trim() || 'rmk', 0, normalizePace(pace) === 'burst')
   const range = PHASES[phase].range

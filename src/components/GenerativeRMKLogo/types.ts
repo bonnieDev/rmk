@@ -40,6 +40,10 @@ export type Phase = 'MK' | 'RMK' | 'MKR'
 export type LogoPace = 'slow' | 'hover' | 'burst' | 'fast'
 
 export interface GenerativeRMKLogoProps {
+  /** drawn on a white slab: black cells, deeper accents */
+  onLight?: boolean
+  /** goes up by one each time the control holding the mark wants it remade */
+  remakes?: number
   /** Project/seed name — same seed always yields the same mark */
   seed?: string
   paused?: boolean

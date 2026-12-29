@@ -373,7 +373,7 @@ export function Floor({ sheets, onLand, onOverview }: FloorProps) {
     if (start.anchor) {
       const el = document.getElementById(start.anchor)
       const scroller = el?.closest<HTMLElement>('.sheet__scroll')
-      if (el && scroller) scroller.scrollTop = el.offsetTop - 64
+      if (el && scroller) scroller.scrollTop = el.offsetTop - 80
     }
     onLandRef.current?.(start.id)
     // eslint-disable-next-line react-hooks/exhaustive-deps

@@ -19,7 +19,7 @@
   width: 100%;
   min-height: 0;
   /* the whole frame fits on screen under the masthead */
-  max-height: calc(100vh - 140px);
+  max-height: calc(100vh - 156px);
   aspect-ratio: 16 / 10;
   height: auto;
   border: 1px solid var(--lw-border);

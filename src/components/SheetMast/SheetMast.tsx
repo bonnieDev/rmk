@@ -1,7 +1,6 @@
 import type { ReactNode } from 'react'
 import { useFloor } from '../Floor'
 import { GenerativeRMKLogo } from '../GenerativeRMKLogo'
-import { Rabbit } from '../Rabbit'
 import './SheetMast.css'
 
 interface SheetMastProps {
@@ -15,19 +14,18 @@ interface SheetMastProps {
   live?: boolean
 }
 
-/** The chunky mark in every masthead, and the rabbit, who hops in as a page opens */
-export function MastMark({ live = true, pace }: { live?: boolean; pace?: 'slow' | 'hover' }) {
+/** The mark, cut into a solid slab at the head of every bar. It never shares it. */
+export function MastMark({ live = true, pace, remakes }: { live?: boolean; pace?: 'slow' | 'hover'; remakes?: number }) {
   return (
-    <>
+    <span className="masthead__slab">
       <span className="masthead__mark">
-        <GenerativeRMKLogo seed="rmk" pace={pace} compact hideTicker decorative paused={!live} className="rmk-logo--heavy" />
+        <GenerativeRMKLogo seed="rmk" pace={pace} remakes={remakes} onLight compact hideTicker decorative paused={!live} />
       </span>
-      <Rabbit className={`masthead__rabbit${live ? ' is-in' : ''}`} />
-    </>
+    </span>
   )
 }
 
-/** The bar across the top of every sheet: hairline, glass, no pill. */
+/** The bar across the top of every sheet: solid, with the mark's slab flush in its corner. */
 export function SheetMast({ left, nav, meta, live = true }: SheetMastProps) {
   const { back, backLabel, overview } = useFloor()
   return (
@@ -46,7 +44,7 @@ export function SheetMast({ left, nav, meta, live = true }: SheetMastProps) {
       <nav className="masthead__nav" aria-label="Primary">
         {nav ?? (
           <button type="button" onClick={overview}>
-            View from above
+            <span className="masthead__long">View from </span>above
           </button>
         )}
       </nav>

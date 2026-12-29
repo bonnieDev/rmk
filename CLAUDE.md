@@ -59,8 +59,11 @@ The RMK mark's accent cells drift slowly around the color wheel (one trip
 every 4 minutes, `src/components/GenerativeRMKLogo/drift.ts`); every mark
 reads the same clock. Under reduced motion it holds the starting amber. The
 rest of the site keeps its one amber accent. The mark's one home
-is the header bar, on every page, visible from the start (Bonnie, 2026-12-29):
-never hide it there, and don't put a second one on the page under it.
+is the header bar, on every page: void-black cells in a solid white slab, flush
+with the corner and cut on the tabs' angle, on an opaque bar with a thick amber
+edge (`onLight` in the logo). It keeps remaking itself there, and tapping it on
+Home remakes it too. Never hide it, put a second one on the page, or set
+anything else (the rabbit included) beside it (Bonnie, 2026-12-29).
 
 ## Words to keep off the site
 
@@ -194,9 +197,7 @@ as a bug, not a polish note.
   on Home and the view from above after 18s untouched, the pages where you
   choose; never on a project or About, or while a case's description is open
   (Bonnie, 2026-12-29). The input that wakes it does nothing else, the live
-  region says it in words, and it holds still under reduced motion. A small one
-  sits beside the mark in every header (`src/components/Rabbit`): one hop as
-  the page opens, then still; no hop under reduced motion.
+  region says it in words, and it holds still under reduced motion.
 
 - **Color Dance demo** (2026-11-12): the color field and blue slider are
   keyboard sliders (arrows, Shift for bigger steps; slider also Page Up/Down,

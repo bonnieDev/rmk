@@ -39,8 +39,8 @@ export function useSheetLights(ref: RefObject<HTMLElement | null>, live: boolean
           }
         }
       },
-      // on screen: clear of the 56px bar and a little way up from the bottom
-      { root, rootMargin: '-56px 0px -8% 0px', threshold: 0.1 },
+      // on screen: clear of the 72px bar and a little way up from the bottom
+      { root, rootMargin: '-72px 0px -8% 0px', threshold: 0.1 },
     )
     els.forEach((el) => io.observe(el))
     return () => {

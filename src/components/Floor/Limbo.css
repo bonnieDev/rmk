@@ -1,0 +1,114 @@
+/* Halfway down (Limbo.tsx): the dark sits under the falling page and over the
+   holes; the words sit over Jagged Rabbit. Cool colors only. */
+.limbo__dark {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  background: var(--lw-void);
+  transition: opacity 0.6s 0.15s;
+}
+
+.limbo__dark svg {
+  position: absolute;
+  height: auto;
+  overflow: visible;
+  /* rushing past, then slower and slower until they hang */
+  animation: limbo-hang 2.6s cubic-bezier(0.08, 0.7, 0.12, 1) both;
+}
+
+.limbo__dark polygon {
+  fill: #0b1420;
+  stroke: #1d4a5c;
+  stroke-width: 2;
+  stroke-linejoin: miter;
+  vector-effect: non-scaling-stroke;
+}
+
+.limbo__dark.is-leaving { opacity: 0; }
+.limbo__dark.is-leaving svg { animation: limbo-go 0.6s cubic-bezier(0.6, 0, 0.9, 0.5) both; }
+
+@keyframes limbo-hang {
+  from { transform: translateY(260vh); }
+}
+
+@keyframes limbo-go {
+  to { transform: translateY(-140vh); }
+}
+
+.floor:has(.limbo__dark) .floor__hint,
+.floor:has(.limbo__dark) .floor__hud { visibility: hidden; }
+
+.limbo {
+  position: fixed;
+  inset: 0;
+  z-index: 61;
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+  padding: 0 24px max(6vh, 24px);
+  animation: limbo-words 0.6s 0.7s both;
+}
+
+@keyframes limbo-words {
+  from { opacity: 0; }
+}
+
+.limbo__text {
+  width: min(560px, 100%);
+  max-height: 58vh;
+  overflow-y: auto;
+  /* clear of the scraps */
+  background: var(--lw-void);
+  box-shadow: 0 0 24px 24px var(--lw-void);
+  text-wrap: pretty;
+  color: var(--rmk-ink);
+  font: 400 18px/1.5 var(--rmk-font-body);
+}
+
+.limbo h2 {
+  margin: 0 0 14px;
+  font: 800 clamp(28px, 5.4vw, 46px) / 1.05 var(--rmk-font-display);
+  text-wrap: balance;
+  outline: none;
+}
+
+.limbo h3 {
+  margin: 24px 0 6px;
+  font: 700 22px/1.2 var(--rmk-font-display);
+  color: var(--rmk-go);
+}
+
+.limbo p { margin: 0; }
+
+.limbo__ways {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin: 26px 0 4px;
+}
+
+.limbo .pill { min-height: 48px; }
+.limbo .pill:hover { border-color: var(--rmk-go); }
+
+.limbo .limbo__go,
+.limbo .limbo__go:hover {
+  background: var(--rmk-go);
+  border-color: var(--rmk-go);
+  color: var(--lw-void);
+}
+
+.limbo .pill:focus-visible {
+  outline: 2px solid var(--rabbit-ground);
+  outline-offset: 3px;
+}
+
+/* wide screens: him on the left, the words on the right */
+@media (min-width: 900px) and (orientation: landscape) {
+  .limbo {
+    align-items: center;
+    justify-content: flex-start;
+    padding: 24px 5vw 24px 50vw;
+  }
+
+  .limbo__text { max-height: 90vh; }
+}

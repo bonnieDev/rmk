@@ -13,7 +13,9 @@ interface Props {
   onChange: (idle: false | Idle) => void
   /** which project he'll take them to */
   pick: () => string
-  onDrop: (id: string, at: Point) => Promise<void>
+  onDrop: (id: string, at: Point) => Promise<boolean>
+  /** halfway down, being told what happened: presses belong to the page there, not to him */
+  hangRef: RefObject<boolean>
   onLand: (x: number, y: number, amount: number) => void
   onGrab: (id: string) => void
 }
@@ -71,7 +73,7 @@ function Bait({ at }: { at: Point }) {
  * Whoever got away twice, uses a keyboard or asked for reduced motion gets the
  * still picture instead: it never takes anyone anywhere.
  */
-export function JaggedRabbit({ armed, idleRef, onChange, pick, onDrop, onLand, onGrab }: Props) {
+export function JaggedRabbit({ armed, idleRef, onChange, pick, hangRef, onDrop, onLand, onGrab }: Props) {
   const [idle, setIdle] = useState<false | Idle>(false)
   const [run, setRun] = useState<{ cursor: Point; id: string } | null>(null)
   const outRef = useRef(false)
@@ -137,6 +139,7 @@ export function JaggedRabbit({ armed, idleRef, onChange, pick, onDrop, onLand, o
     }
 
     const onMove = (e: PointerEvent) => {
+      if (hangRef.current) return
       // browsers keep sending "moves" for a mouse at rest when things change
       // under it; only a real change of place counts
       const far = at ? Math.hypot(e.clientX - at.x, e.clientY - at.y) : 0
@@ -150,17 +153,20 @@ export function JaggedRabbit({ armed, idleRef, onChange, pick, onDrop, onLand, o
       else if (!first && e.pointerType === 'mouse') wake()
     }
     const onDown = (e: PointerEvent) => {
+      if (hangRef.current) return
       escape()
       if (!idleRef.current) lastRef.current = { at: { x: e.clientX, y: e.clientY }, keys: false }
       arm()
     }
     // the whole press lands on the rabbit, then it clears
     const onUp = () => {
+      if (hangRef.current) return
       if (!idleRef.current) return arm()
       window.clearTimeout(wakeTimer)
       wakeTimer = window.setTimeout(wake, 350)
     }
     const onKey = (e: KeyboardEvent) => {
+      if (hangRef.current) return
       if (idleRef.current && !e.ctrlKey && !e.metaKey && !e.altKey) {
         e.preventDefault()
         e.stopImmediatePropagation()
@@ -174,7 +180,9 @@ export function JaggedRabbit({ armed, idleRef, onChange, pick, onDrop, onLand, o
       swallowKeyUp = false
       e.preventDefault()
     }
-    const onWheel = () => wake()
+    const onWheel = () => {
+      if (!hangRef.current) wake()
+    }
 
     arm()
     window.addEventListener('pointermove', onMove)
@@ -196,7 +204,7 @@ export function JaggedRabbit({ armed, idleRef, onChange, pick, onDrop, onLand, o
       window.removeEventListener('keyup', onKeyUp, true)
       window.removeEventListener('wheel', onWheel)
     }
-  }, [armed, idleRef])
+  }, [armed, idleRef, hangRef])
 
   if (!idle) return null
   if (idle === 'count' && run) return <Bait at={run.cursor} />
@@ -207,6 +215,7 @@ export function JaggedRabbit({ armed, idleRef, onChange, pick, onDrop, onLand, o
         target={run.id}
         outRef={outRef}
         caughtRef={caughtRef}
+        hangRef={hangRef}
         onDrop={onDrop}
         onLand={onLand}
         onDone={() => onGrab(run.id)}

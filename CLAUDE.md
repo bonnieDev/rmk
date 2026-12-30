@@ -247,6 +247,10 @@ as a bug, not a polish note.
   grows into a carrot** (`Carrot.tsx`). At full carrot he comes out and bites it, **the floor drops out**,
   and he hops across the rabbit holes with it, **the whole floor dipping where he lands** (`dip` in `holes.ts`,
   1.7s like the Kinedic Drop's ripple), and dives headfirst down one (a project you haven't seen yet).
+  **The first time in a visit, the fall stops halfway** (`Limbo.tsx`; Bonnie's idea, 2026-12-30): they hang in the dark with him,
+  and it says "This is what just happened to you." and who he is. It waits until they choose Keep falling
+  or Take me back up (Esc); no timer, and everything stops moving within about 5 seconds. After that he takes them straight down.
+  It says 18 seconds from `floor.ts`; his description there is the one place the site explains him.
   The carrot is pale steel with cyan leaves, never orange: he only wears cool colors.
   **He glitches; that's how he behaves**: he breaks on
   slanted lightning cuts and skips ahead, with a cyan ghost. Never scan lines or a

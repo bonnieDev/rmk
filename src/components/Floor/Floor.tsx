@@ -12,6 +12,7 @@ import {
 import { flushSync } from 'react-dom'
 import { floor } from '../../content/floor'
 import { JaggedRabbit } from './JaggedRabbit'
+import { Limbo, LimboDark } from './Limbo'
 import { RabbitHoles, type HolesApi } from './RabbitHoles'
 import { glyphs } from '../../content/glyphs'
 import { GlyphGlimpse } from '../Glyph'
@@ -113,6 +114,12 @@ export function Floor({ sheets, onLand, onOverview }: FloorProps) {
   const idleRef = useRef(false)
   /** Jagged Rabbit is dragging the visitor in: not a project they chose */
   const grabbedRef = useRef(false)
+  /** the stop halfway down, the first time he takes them: hanging there, or falling on */
+  const [limbo, setLimbo] = useState<false | 'hang' | 'leave'>(false)
+  const [told, setTold] = useState(false)
+  const hangRef = useRef(false)
+  const toldRef = useRef(false)
+  const answerRef = useRef<(down: boolean) => void>(() => {})
   /** projects seen or already dragged into this visit, so he goes somewhere new */
   const seenRef = useRef(new Set<string>())
   /** after arriving, move keyboard focus to the new sheet's heading */
@@ -188,7 +195,7 @@ export function Floor({ sheets, onLand, onOverview }: FloorProps) {
    * The floor drops out: the page dips where it was hit, then falls away, and
    * the holes tear open underneath.
    */
-  const dropOut = async (at: { x: number; y: number }) => {
+  const dropOut = async (at: { x: number; y: number }, ontoHoles = true) => {
     const stage = stageRef.current!
     const { clientWidth: w, clientHeight: h } = stage
     stage.classList.add('is-leaving')
@@ -205,7 +212,7 @@ export function Floor({ sheets, onLand, onOverview }: FloorProps) {
       ],
       { duration: floor.timing.drop, fill: 'forwards' },
     )
-    await Promise.all([away.finished, holesRef.current!.open(false)])
+    await Promise.all([away.finished, ontoHoles ? holesRef.current!.open(false) : null])
     stage.classList.remove('is-leaving')
     away.cancel()
   }
@@ -269,13 +276,18 @@ export function Floor({ sheets, onLand, onOverview }: FloorProps) {
     [land, ids],
   )
 
+  const goRef = useRef(go)
+  goRef.current = go
+
   /** The visitor asks for the view from above, or Jagged Rabbit does it to them */
   const overview = useCallback(async (rabbit?: { id: string; x: number; y: number }) => {
-    if (busyRef.current) return
+    if (busyRef.current) return false
     if (upRef.current) {
       if (rabbit) holesRef.current?.bring(rabbit.id)
-      return
+      return true
     }
+    // the first time he takes them (this visit), the fall stops halfway to say so
+    const tell = Boolean(rabbit) && !toldRef.current
     busyRef.current = true
     const fromId = focusRef.current ?? 'home'
     focusRef.current = null
@@ -285,6 +297,7 @@ export function Floor({ sheets, onLand, onOverview }: FloorProps) {
       if (!rabbit) setFlying(true)
       setUp(true)
       setFocusId(null)
+      if (tell) setLimbo('hang')
     })
     if (rabbit) holesRef.current?.bring(rabbit.id)
     // keep the keyboard where it was: on the project you came from
@@ -292,12 +305,38 @@ export function Floor({ sheets, onLand, onOverview }: FloorProps) {
     if (reducedMotion()) {
       void holesRef.current?.open(true)
       await stageRef.current!.parentElement!.animate([{ opacity: 0 }, { opacity: 1 }], { duration: 240 }).finished
-    } else await dropOut(rabbit ?? { x: window.innerWidth / 2, y: window.innerHeight / 2 })
+    } else await dropOut(rabbit ?? { x: window.innerWidth / 2, y: window.innerHeight / 2 }, !tell)
+    if (tell) {
+      // he may have been stopped on the way down; then there's nothing to explain
+      if (idleRef.current) {
+        toldRef.current = true
+        const down = await new Promise<boolean>((resolve) => {
+          answerRef.current = resolve
+          hangRef.current = true
+          setTold(true)
+        })
+        setTold(false)
+        if (!down) {
+          // hold on to the press until he's gone, so it isn't also an answer to him
+          busyRef.current = false
+          grabbedRef.current = false
+          await goRef.current('home')
+          hangRef.current = false
+          setLimbo(false)
+          return false
+        }
+      }
+      setLimbo('leave')
+      await holesRef.current?.open(false)
+      hangRef.current = false
+      setLimbo(false)
+    }
     busyRef.current = false
     setFlying(false)
-    if (rabbit) return
+    if (rabbit) return true
     setAnnounce('View from above. The floor is all rabbit holes, one for each project; choose one to fall in.')
     onOverviewRef.current?.(fromId)
+    return true
   }, [])
 
   // first paint: land on the address's sheet with no flight
@@ -373,7 +412,7 @@ export function Floor({ sheets, onLand, onOverview }: FloorProps) {
     const from = fresh.length ? fresh : all
     return from[Math.floor(Math.random() * from.length)]
   }
-  const resting = up && !flying
+  const resting = up && !flying && !limbo
 
   // The holes can only be chosen while resting, so focus waits for them. Focusing on the next frame raced React's commit and left
   // keyboard users on <body> (WCAG 2.4.3).
@@ -393,6 +432,7 @@ export function Floor({ sheets, onLand, onOverview }: FloorProps) {
         {up ? (
           <RabbitHoles ref={holesRef} items={holes} ready={resting} still={still || reducedMotion()} onPick={(id) => void go(id)} />
         ) : null}
+        {limbo ? <LimboDark leaving={limbo === 'leave'} /> : null}
         <div
           className="floor__stage"
           ref={stageRef}
@@ -441,8 +481,10 @@ export function Floor({ sheets, onLand, onOverview }: FloorProps) {
             </button>
           )}
         </div>
+        {told ? <Limbo onDrop={() => answerRef.current(true)} onUp={() => answerRef.current(false)} /> : null}
         <JaggedRabbit
-          armed={resting || (focusId === 'home' && !flying)}
+          hangRef={hangRef}
+          armed={(up && !flying) || (focusId === 'home' && !flying)}
           idleRef={idleRef}
           onChange={(idle) => {
             // he was stopped after the floor dropped out: they stay with the holes, and choose

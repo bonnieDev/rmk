@@ -13,8 +13,10 @@ interface Props {
   cursor: Point | null
   /** the project whose hole he's taking you down */
   target: string
-  /** he's got the carrot: the floor drops out. Resolves when the holes are there */
-  onDrop: (id: string, at: Point) => Promise<void>
+  /** he's got the carrot: the floor drops out. Resolves when the holes are there, or false if they went back up */
+  onDrop: (id: string, at: Point) => Promise<boolean>
+  /** the fall has stopped halfway, and he hangs there while they read (Limbo) */
+  hangRef: RefObject<boolean>
   /** he lands, or pushes off: the floor dips under him */
   onLand: (x: number, y: number, amount: number) => void
   /** set once he's out: from here moving the mouse doesn't shake him off */
@@ -62,7 +64,7 @@ function bolt(a: Point, b: Point, t: number, teeth: number, size: number): Point
  * drops out, and he hops across the rabbit holes with it and jumps down one.
  * Decorative; the floor's live region says what's happening in words.
  */
-export function RabbitRun({ cursor, target, outRef, caughtRef, onDrop, onLand, onDone }: Props) {
+export function RabbitRun({ cursor, target, outRef, caughtRef, hangRef, onDrop, onLand, onDone }: Props) {
   const rabbitRef = useRef<HTMLDivElement>(null)
   const cursorRef = useRef<SVGSVGElement>(null)
   const crackRef = useRef<SVGPolylineElement>(null)
@@ -93,6 +95,9 @@ export function RabbitRun({ cursor, target, outRef, caughtRef, onDrop, onLand, o
     /** the holes he hops across, the last one being his */
     let stops: Point[] | null = null
     let dropping = false
+    /** where he is while he waits, and since when he's been hanging */
+    let held = cur
+    let hungAt = 0
     let landed = 0
     let hopAt = 0
     let trail: Point[] = []
@@ -140,7 +145,7 @@ export function RabbitRun({ cursor, target, outRef, caughtRef, onDrop, onLand, o
       const rest = seen.filter((h) => h !== last)
       const way: Point[] = []
       for (let i = 0; i < 2 && rest.length; i++) {
-        const from = way[0] ?? cur
+        const from = way[0] ?? held
         const far = Math.min(W, H) * 0.3
         const good = rest.filter((h) => !way.includes(h) && Math.min(Math.hypot(h.x - from.x, h.y - from.y), Math.hypot(h.x - last.x, h.y - last.y)) > far)
         const any = good.length ? good : rest
@@ -218,20 +223,39 @@ export function RabbitRun({ cursor, target, outRef, caughtRef, onDrop, onLand, o
         dropping = true
         trail = []
         trailEl.setAttribute('points', '')
-        void latest.current.onDrop(latest.current.target, cur).then(() => {
+        void latest.current.onDrop(latest.current.target, cur).then((down) => {
+          if (!down) return
           stops = plan()
           hopAt = t
         })
       }
-      if (!stops) return put({ x: cur.x, y: cur.y }, full, broken ? 3 : 0)
+      if (!stops) {
+        if (hangRef.current) {
+          hungAt ||= t
+          const { innerWidth: w, innerHeight: h } = window
+          const wide = w >= 900 && w > h
+          const to = { x: w * (wide ? 0.25 : 0.5) - face * 400 * full, y: h * (wide ? 0.5 : 0.21) }
+          const k = clamp((t - hungAt) / 900, 0, 1)
+          // he sways a little less each time, then hangs there; nothing keeps moving beside the words
+          const sway = Math.max(0, 1 - (t - hungAt) / 4200)
+          held = {
+            x: cur.x + (to.x - cur.x) * inOut(k),
+            y: cur.y + (to.y - cur.y) * inOut(k) + Math.sin((t - hungAt) / 380) * 16 * sway,
+          }
+          if (sway < 0.6) glitch(false)
+          putCursor(held, Math.sin((t - hungAt) / 300) * 12 * sway)
+          return put(held, full, Math.sin((t - hungAt) / 460) * 7 * sway)
+        }
+        return put(held, full, broken ? 3 : 0)
+      }
       s = t - hopAt
       const leg = T.hop + T.crouch
       const n = Math.floor(s / leg)
       if (n < stops.length) {
         const to = stops[n]
         const from = n ? stops[n - 1] : null
-        face = to.x < (from ?? cur).x ? 1 : -1
-        const a = from ? stand(from, face) : cur
+        face = to.x < (from ?? held).x ? 1 : -1
+        const a = from ? stand(from, face) : held
         const b = stand(to, face)
         const k = clamp((s - n * leg) / T.hop, 0, 1)
         const up = 70 + Math.hypot(b.x - a.x, b.y - a.y) * 0.28
@@ -271,7 +295,7 @@ export function RabbitRun({ cursor, target, outRef, caughtRef, onDrop, onLand, o
     }
     raf = requestAnimationFrame(frame)
     return () => cancelAnimationFrame(raf)
-  }, [outRef, caughtRef])
+  }, [outRef, caughtRef, hangRef])
 
   return (
     <div className="run" aria-hidden="true">

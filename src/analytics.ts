@@ -101,7 +101,7 @@ export function trackClicks(): () => void {
     // a project's own sheet is named by its title
     const project = el.closest('[data-section]')
     if (project) return project.getAttribute('data-section') ?? 'Project'
-    if (el.closest('.floor__hud, .floor__hit')) return 'Floor'
+    if (el.closest('.floor__hud, .floor__hit, .limbo')) return 'Floor'
     if (el.closest('.masthead')) return 'Masthead'
     if (el.closest('.hero')) return 'Hero'
     if (el.closest('#index')) return 'Index'

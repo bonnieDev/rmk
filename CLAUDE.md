@@ -120,6 +120,9 @@ open. The portfolio is `public/bonnie-remeika-portfolio.pdf`, made from `project
 project that's in it, run `node scripts/portfolio-pdf.mjs` (the projects and pictures are listed
 at the top of that file). If either PDF's page count changes, change it in the panel too.
 
+**The claim** (2026-12-30): Bonnie claims Jagged Rabbit and the Jagged Rabbit Protocol. The notice is in the
+footer and in `COPYRIGHT.md`; keep both. Don't write "registered" or ® anywhere until it is.
+
 ## Words to keep off the site
 
 Never say **tremor** (or shaky hands, wobbly fingers, hand shaking) anywhere on the

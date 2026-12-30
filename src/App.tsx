@@ -505,7 +505,7 @@ function SiteFoot({ egg = false }: { egg?: boolean }) {
         {' · '}Ravenna, Ohio
       </p>
       <p>
-        <time dateTime="2026">© 2026</time> Bonnie Caroline Remeika
+        <time dateTime="2026">© 2026</time> Bonnie Caroline Remeika. Jagged Rabbit™, all rights reserved.
       </p>
       {egg && <Dare />}
     </footer>

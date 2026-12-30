@@ -26,6 +26,11 @@ The project list comes from `projects.ts` by itself; the short intro and About l
 in that file, so change them when Home or About changes. It uses the same person ID as
 **Cirkitree** (cirkitree.xyz, repo `bonnieDev/CIRKITREE.XYZ`), Bonnie's own wiki-style index
 for search results. The words-to-keep-off rules apply here too.
+Since 2026-12-30 it carries each project's whole brief (role, tools, problem, how it
+works, where it stands, editions, and every picture's alt text), and the build also
+writes the same words as Markdown to `/llms.txt`. `public/robots.txt` welcomes every
+crawler; `public/sitemap.xml` lists Home, /walls/, llms.txt, the live demos and the PDFs
+(add a new demo page there). Never describe the rabbit or the hex Easter egg in either.
 
 ## Active feature: the floor and the rabbit holes
 Read docs/FLOOR-CAMERA.md before touching the homepage, project pages, routing, or global styles.

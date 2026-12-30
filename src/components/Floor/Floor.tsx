@@ -13,6 +13,7 @@ import { flushSync } from 'react-dom'
 import { floor } from '../../content/floor'
 import { JaggedRabbit } from './JaggedRabbit'
 import { Limbo, LimboDark } from './Limbo'
+import { Warp, type WarpApi } from './Warp'
 import { RabbitHoles, type HolesApi } from './RabbitHoles'
 import { glyphs } from '../../content/glyphs'
 import { GlyphGlimpse } from '../Glyph'
@@ -103,6 +104,7 @@ export function Floor({ sheets, onLand, onOverview }: FloorProps) {
 
   const stageRef = useRef<HTMLDivElement>(null)
   const holesRef = useRef<HolesApi>(null)
+  const warpRef = useRef<WarpApi>(null)
   const focusRef = useRef<string | null>(start.id)
   /** the hole to focus as soon as they can be chosen */
   const hitFocusRef = useRef<string | null>(null)
@@ -495,7 +497,7 @@ export function Floor({ sheets, onLand, onOverview }: FloorProps) {
               idle === 'count'
                 ? `Your cursor is turning into a carrot. In ${floor.countdown} seconds Jagged Rabbit takes you down a rabbit hole. Press any key to stay here.`
                 : idle === 'run'
-                  ? 'Here he comes. Press any key to get away.'
+                  ? 'Here comes Jagged Rabbit. Press any key to get away.'
                   : idle
                     ? 'Paused. Press any key to go back to choosing a project.'
                     : freed
@@ -505,12 +507,20 @@ export function Floor({ sheets, onLand, onOverview }: FloorProps) {
           }}
           pick={pickWorld}
           onDrop={(id, at) => overview({ id, ...at })}
-          onLand={(x, y, amount) => holesRef.current?.dip(x, y, amount)}
+          onLand={(x, y, amount) => {
+            holesRef.current?.dip(x, y, amount)
+            warpRef.current?.warp(x, y, 14, 700)
+          }}
+          onPlunge={(x, y) => {
+            holesRef.current?.dip(x, y, 1.8)
+            warpRef.current?.warp(x, y, 70, 1700)
+          }}
           onGrab={(id) => {
             grabbedRef.current = true
             void go(id)
           }}
         />
+        <Warp ref={warpRef} />
         <p className="visually-hidden" aria-live="polite">
           {announce}
         </p>

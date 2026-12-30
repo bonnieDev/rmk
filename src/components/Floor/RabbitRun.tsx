@@ -19,6 +19,8 @@ interface Props {
   hangRef: RefObject<boolean>
   /** he lands, or pushes off: the floor dips under him */
   onLand: (x: number, y: number, amount: number) => void
+  /** the last jump, in: the whole site ripples from there */
+  onPlunge: (x: number, y: number) => void
   /** set once he's out: from here moving the mouse doesn't shake him off */
   outRef: RefObject<boolean>
   /** set by a press, a key or the wheel: he lets go and nothing opens */
@@ -26,8 +28,8 @@ interface Props {
   onDone: () => void
 }
 
-/** ms: the buzz, he comes out, looks at you, runs for the carrot, bites; then each hop, the crouch after it, and the last one, in */
-const T = { buzz: 900, out: 260, look: 420, dash: 780, bite: 420, hop: 560, crouch: 190, sink: 720 }
+/** ms: the buzz, he comes out, looks at you, runs for the carrot, bites; then each hop, the crouch after it, the last one, in, and the ripple it leaves */
+const T = { buzz: 900, out: 260, look: 420, dash: 780, bite: 420, hop: 560, crouch: 190, sink: 720, wake: 700 }
 /** a glitch every GAP ms, never more than three in a second (WCAG 2.3.1) */
 const GAP = 380
 const GLITCH = 120
@@ -64,13 +66,13 @@ function bolt(a: Point, b: Point, t: number, teeth: number, size: number): Point
  * drops out, and he hops across the rabbit holes with it and jumps down one.
  * Decorative; the floor's live region says what's happening in words.
  */
-export function RabbitRun({ cursor, target, outRef, caughtRef, hangRef, onDrop, onLand, onDone }: Props) {
+export function RabbitRun({ cursor, target, outRef, caughtRef, hangRef, onDrop, onLand, onPlunge, onDone }: Props) {
   const rabbitRef = useRef<HTMLDivElement>(null)
   const cursorRef = useRef<SVGSVGElement>(null)
   const crackRef = useRef<SVGPolylineElement>(null)
   const trailRef = useRef<SVGPolylineElement>(null)
-  const latest = useRef({ cursor, target, onDrop, onLand, onDone })
-  latest.current = { cursor, target, onDrop, onLand, onDone }
+  const latest = useRef({ cursor, target, onDrop, onLand, onPlunge, onDone })
+  latest.current = { cursor, target, onDrop, onLand, onPlunge, onDone }
 
   useEffect(() => {
     const rabbit = rabbitRef.current!
@@ -99,6 +101,7 @@ export function RabbitRun({ cursor, target, outRef, caughtRef, hangRef, onDrop, 
     let held = cur
     let hungAt = 0
     let landed = 0
+    let plunged = false
     let hopAt = 0
     let trail: Point[] = []
 
@@ -262,7 +265,7 @@ export function RabbitRun({ cursor, target, outRef, caughtRef, hangRef, onDrop, 
         const big = full + (hopSize - full) * (n ? 1 : k)
         if (k >= 1 && landed <= n) {
           landed = n + 1
-          latest.current.onLand(to.x, to.y, n === stops.length - 1 ? 1.5 : 1.1)
+          latest.current.onLand(to.x, to.y, 1.1)
         }
         // he goes down with the floor when he lands
         const low = k >= 1 ? Math.sin(((s - n * leg - T.hop) / T.crouch) * Math.PI) * 46 : 0
@@ -277,6 +280,10 @@ export function RabbitRun({ cursor, target, outRef, caughtRef, hangRef, onDrop, 
       const hole = stops[stops.length - 1]
       const from = stand(hole, face)
       // headfirst: his nose goes to the middle of it, he tips up, and the rest follows
+      if (k > 0.5 && !plunged) {
+        plunged = true
+        latest.current.onPlunge(hole.x, hole.y)
+      }
       const nose = inOut(clamp(k / 0.55, 0, 1))
       const gone = clamp((k - 0.35) / 0.65, 0, 1) ** 2
       const p = {
@@ -286,7 +293,8 @@ export function RabbitRun({ cursor, target, outRef, caughtRef, hangRef, onDrop, 
       arrow.style.setProperty('--shrink', String(1 - 0.96 * gone))
       putCursor(p, k * 120)
       put(p, hopSize * (1 - 0.97 * gone), -78 * face * nose)
-      if (k >= 1) {
+      // the ripple crosses the whole site before they go down after him
+      if (s >= stops.length * leg + T.sink + T.wake) {
         cancelAnimationFrame(raf)
         rabbit.style.opacity = '0'
         arrow.style.opacity = '0'

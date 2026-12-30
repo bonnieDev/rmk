@@ -260,6 +260,10 @@ as a bug, not a polish note.
   and it says "This is what just happened to you." and who he is. It waits until they choose Keep falling
   or Take me back up (Esc); no timer, and everything stops moving within about 5 seconds. After that he takes them straight down.
   It says 18 seconds from `floor.ts`; his description there is the one place the site explains him.
+  **The whole site warps when the rabbit jumps** (`Warp.tsx`; Bonnie, 2026-12-30): one displacement filter on `.floor`,
+  the Kinedic Drop's trick, bends everything on screen including the words and the rabbit. Small on each hop
+  (14px, 0.7s), big on the last jump in (70px, 1.7s). Tested in Chromium only.
+  **Jagged Rabbit has no he or she in anything visitors see or hear** until Bonnie decides ("a girl, or I don't know"); use the name.
   The carrot is pale steel with cyan leaves, never orange: he only wears cool colors.
   **He glitches; that's how he behaves**: he breaks on
   slanted lightning cuts and skips ahead, with a cyan ghost. Never scan lines or a

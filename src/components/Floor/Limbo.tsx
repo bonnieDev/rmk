@@ -68,11 +68,11 @@ export function Limbo({ onDrop, onUp }: Props) {
         <h2 id="limbo-title" tabIndex={-1}>
           This is what just happened to you.
         </h2>
-        <p>You held still for {floor.idleMs / 1000} seconds. Your cursor turned into a carrot. He noticed.</p>
-        <h3>Jagged Rabbit</h3>
+        <p>You held still for {floor.idleMs / 1000} seconds. Your cursor turned into a carrot. Jagged Rabbit noticed.</p>
+        <h3>Who’s Jagged Rabbit?</h3>
         <p>
-          He lives in the corner of every page here. He glitches, he can’t sit still, and he won’t let you do it either.
-          Stop moving and he comes to take you somewhere you haven’t been.
+          The one in the corner of every page here. Glitches, can’t sit still, and won’t let you do it either. Stop
+          moving, and Jagged Rabbit takes you somewhere you haven’t been.
         </p>
         <div className="limbo__ways">
           <button type="button" className="pill limbo__go" onClick={onDrop}>

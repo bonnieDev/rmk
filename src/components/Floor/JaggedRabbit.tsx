@@ -17,6 +17,8 @@ interface Props {
   /** halfway down, being told what happened: presses belong to the page there, not to him */
   hangRef: RefObject<boolean>
   onLand: (x: number, y: number, amount: number) => void
+  /** the last jump, in */
+  onPlunge: (x: number, y: number) => void
   onGrab: (id: string) => void
 }
 
@@ -73,7 +75,7 @@ function Bait({ at }: { at: Point }) {
  * Whoever got away twice, uses a keyboard or asked for reduced motion gets the
  * still picture instead: it never takes anyone anywhere.
  */
-export function JaggedRabbit({ armed, idleRef, onChange, pick, hangRef, onDrop, onLand, onGrab }: Props) {
+export function JaggedRabbit({ armed, idleRef, onChange, pick, hangRef, onDrop, onLand, onPlunge, onGrab }: Props) {
   const [idle, setIdle] = useState<false | Idle>(false)
   const [run, setRun] = useState<{ cursor: Point; id: string } | null>(null)
   const outRef = useRef(false)
@@ -218,6 +220,7 @@ export function JaggedRabbit({ armed, idleRef, onChange, pick, hangRef, onDrop, 
         hangRef={hangRef}
         onDrop={onDrop}
         onLand={onLand}
+        onPlunge={onPlunge}
         onDone={() => onGrab(run.id)}
       />
     )

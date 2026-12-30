@@ -60,3 +60,35 @@
 
 /* the carrot is already there; only he comes out of nowhere */
 .run__cursor { opacity: 1; }
+
+/* The name comes out with the rabbit, on the same pale steel, cut on the same slant */
+.run__name {
+  position: absolute;
+  left: 50%;
+  box-sizing: border-box;
+  width: min(620px, 88vw);
+  padding: 18px 48px 16px;
+  background: var(--rabbit-ground);
+  clip-path: polygon(0 0, calc(100% - 26px) 0, 100% 100%, 26px 100%);
+  transform: translateX(-50%);
+  opacity: 0;
+}
+
+.run__name svg {
+  display: block;
+  width: 100%;
+  fill: var(--lw-void);
+}
+
+.run__name.is-on {
+  opacity: 1;
+  animation: run-name 0.26s cubic-bezier(0.1, 0.8, 0.2, 1);
+}
+
+@keyframes run-name {
+  from { transform: translateX(-130vw); }
+}
+
+@media (max-width: 560px) {
+  .run__name { padding: 14px 36px 12px; }
+}

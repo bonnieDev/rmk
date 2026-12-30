@@ -13,6 +13,7 @@ import { flushSync } from 'react-dom'
 import { floor } from '../../content/floor'
 import { JaggedRabbit } from './JaggedRabbit'
 import { Limbo, LimboDark } from './Limbo'
+import type { Hang } from './RabbitRun'
 import { Warp, type WarpApi } from './Warp'
 import { RabbitHoles, type HolesApi } from './RabbitHoles'
 import { glyphs } from '../../content/glyphs'
@@ -116,10 +117,10 @@ export function Floor({ sheets, onLand, onOverview }: FloorProps) {
   const idleRef = useRef(false)
   /** Jagged Rabbit is dragging the visitor in: not a project they chose */
   const grabbedRef = useRef(false)
-  /** the stop halfway down, the first time he takes them: hanging there, or falling on */
-  const [limbo, setLimbo] = useState<false | 'hang' | 'leave'>(false)
+  /** the stop halfway down, the first time he takes them: on the way, stopped dead, or falling on */
+  const [limbo, setLimbo] = useState<false | 'fall' | 'frozen' | 'leave'>(false)
   const [told, setTold] = useState(false)
-  const hangRef = useRef(false)
+  const hangRef = useRef<Hang>(false)
   const toldRef = useRef(false)
   const answerRef = useRef<(down: boolean) => void>(() => {})
   /** projects seen or already dragged into this visit, so he goes somewhere new */
@@ -197,7 +198,7 @@ export function Floor({ sheets, onLand, onOverview }: FloorProps) {
    * The floor drops out: the page dips where it was hit, then falls away, and
    * the holes tear open underneath.
    */
-  const dropOut = async (at: { x: number; y: number }, ontoHoles = true) => {
+  const dropOut = async (at: { x: number; y: number }, pause?: () => Promise<boolean>) => {
     const stage = stageRef.current!
     const { clientWidth: w, clientHeight: h } = stage
     stage.classList.add('is-leaving')
@@ -214,9 +215,34 @@ export function Floor({ sheets, onLand, onOverview }: FloorProps) {
       ],
       { duration: floor.timing.drop, fill: 'forwards' },
     )
-    await Promise.all([away.finished, ontoHoles ? holesRef.current!.open(false) : null])
+    if (pause) {
+      // halfway down, everything stops dead
+      await new Promise<void>((resolve) => {
+        // on the rabbit's clock (a slow frame waits), so they stop at the same instant
+        away.pause()
+        let prev = performance.now()
+        let t = 0
+        const tick = (now: number) => {
+          t += Math.max(0, Math.min(50, now - prev))
+          prev = now
+          away.currentTime = Math.min(t, floor.timing.drop * 0.76)
+          if (t >= floor.timing.drop * 0.76) resolve()
+          else requestAnimationFrame(tick)
+        }
+        requestAnimationFrame(tick)
+      })
+      const down = await pause()
+      if (!down) {
+        stage.classList.remove('is-leaving')
+        away.cancel()
+        return false
+      }
+      away.play()
+    }
+    await Promise.all([away.finished, holesRef.current!.open(false)])
     stage.classList.remove('is-leaving')
     away.cancel()
+    return true
   }
 
   const land = useCallback(
@@ -278,6 +304,28 @@ export function Floor({ sheets, onLand, onOverview }: FloorProps) {
     [land, ids],
   )
 
+  /** Everything stops, and the page says what just happened. Resolves false if they'd rather go back up */
+  const freeze = async () => {
+    // the rabbit may have been stopped on the way down; then there's nothing to explain
+    if (!idleRef.current) {
+      setLimbo('leave')
+      return true
+    }
+    toldRef.current = true
+    hangRef.current = 'frozen'
+    warpRef.current?.freeze(true)
+    setLimbo('frozen')
+    const down = await new Promise<boolean>((resolve) => {
+      answerRef.current = resolve
+      setTold(true)
+    })
+    setTold(false)
+    warpRef.current?.freeze(false)
+    hangRef.current = false
+    if (down) setLimbo('leave')
+    return down
+  }
+
   const goRef = useRef(go)
   goRef.current = go
 
@@ -299,7 +347,7 @@ export function Floor({ sheets, onLand, onOverview }: FloorProps) {
       if (!rabbit) setFlying(true)
       setUp(true)
       setFocusId(null)
-      if (tell) setLimbo('hang')
+      if (tell) setLimbo('fall')
     })
     if (rabbit) holesRef.current?.bring(rabbit.id)
     // keep the keyboard where it was: on the project you came from
@@ -307,31 +355,25 @@ export function Floor({ sheets, onLand, onOverview }: FloorProps) {
     if (reducedMotion()) {
       void holesRef.current?.open(true)
       await stageRef.current!.parentElement!.animate([{ opacity: 0 }, { opacity: 1 }], { duration: 240 }).finished
-    } else await dropOut(rabbit ?? { x: window.innerWidth / 2, y: window.innerHeight / 2 }, !tell)
-    if (tell) {
-      // he may have been stopped on the way down; then there's nothing to explain
-      if (idleRef.current) {
-        toldRef.current = true
-        const down = await new Promise<boolean>((resolve) => {
-          answerRef.current = resolve
-          hangRef.current = true
-          setTold(true)
-        })
-        setTold(false)
-        if (!down) {
-          // hold on to the press until he's gone, so it isn't also an answer to him
-          busyRef.current = false
-          grabbedRef.current = false
-          await goRef.current('home')
-          hangRef.current = false
-          setLimbo(false)
-          return false
-        }
+    } else {
+      const at = rabbit ?? { x: window.innerWidth / 2, y: window.innerHeight / 2 }
+      if (tell) {
+        hangRef.current = 'fall'
+        // a ripple to be caught in the middle of
+        warpRef.current?.warp(window.innerWidth / 2, window.innerHeight * 0.72, 24, 1500)
       }
-      setLimbo('leave')
-      await holesRef.current?.open(false)
+      const down = await dropOut(at, tell ? freeze : undefined)
       hangRef.current = false
       setLimbo(false)
+      if (!down) {
+        busyRef.current = false
+        grabbedRef.current = false
+        // hold on to the press until the rabbit's gone, so it isn't also an answer to it
+        hangRef.current = 'frozen'
+        await goRef.current('home')
+        hangRef.current = false
+        return false
+      }
     }
     busyRef.current = false
     setFlying(false)
@@ -430,11 +472,11 @@ export function Floor({ sheets, onLand, onOverview }: FloorProps) {
 
   return (
     <FloorContext.Provider value={api}>
-      <div className={['floor', up ? 'is-up' : '', flying ? 'is-flying' : ''].filter(Boolean).join(' ')}>
+      <div className={['floor', up ? 'is-up' : '', limbo === 'frozen' ? 'is-frozen' : '', flying ? 'is-flying' : ''].filter(Boolean).join(' ')}>
         {up ? (
           <RabbitHoles ref={holesRef} items={holes} ready={resting} still={still || reducedMotion()} onPick={(id) => void go(id)} />
         ) : null}
-        {limbo ? <LimboDark leaving={limbo === 'leave'} /> : null}
+        {limbo ? <LimboDark stage={limbo} /> : null}
         <div
           className="floor__stage"
           ref={stageRef}
@@ -483,7 +525,6 @@ export function Floor({ sheets, onLand, onOverview }: FloorProps) {
             </button>
           )}
         </div>
-        {told ? <Limbo onDrop={() => answerRef.current(true)} onUp={() => answerRef.current(false)} /> : null}
         <JaggedRabbit
           hangRef={hangRef}
           armed={(up && !flying) || (focusId === 'home' && !flying)}
@@ -511,6 +552,7 @@ export function Floor({ sheets, onLand, onOverview }: FloorProps) {
             holesRef.current?.dip(x, y, amount)
             warpRef.current?.warp(x, y, 14, 700)
           }}
+          onJolt={(x, y, push, ms) => warpRef.current?.warp(x, y, push, ms)}
           onPlunge={(x, y) => {
             holesRef.current?.dip(x, y, 1.8)
             warpRef.current?.warp(x, y, 70, 1700)
@@ -525,6 +567,8 @@ export function Floor({ sheets, onLand, onOverview }: FloorProps) {
           {announce}
         </p>
       </div>
+      {/* outside the floor, so the frozen ripple doesn't bend the words */}
+      {told ? <Limbo onDrop={() => answerRef.current(true)} onUp={() => answerRef.current(false)} /> : null}
     </FloorContext.Provider>
   )
 }

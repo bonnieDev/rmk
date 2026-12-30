@@ -137,7 +137,8 @@ export function RabbitHoles({ ref, items, ready, still, onPick }: Props) {
         const x = Number(el.dataset.x)
         const y = Number(el.dataset.y)
         const to = painter.bent(x, y)
-        el.style.transform = to ? `translate(${to.x - x}px, ${to.y - y}px) scale(${to.s})` : ''
+        el.style.transform = to ? `translate(${to.x - x}px, ${to.y - y}px) rotate(${to.a}rad) scale(${to.s})` : ''
+        el.style.opacity = to && to.o < 1 ? String(to.o) : ''
       }
     }
     const frame = (now: number) => {
@@ -196,11 +197,29 @@ export function RabbitHoles({ ref, items, ready, still, onPick }: Props) {
       const box = boxRef.current!
       box.classList.add('is-diving')
       const { innerWidth: w, innerHeight: h } = window
+      // the words and buttons over the floor go down it too
+      const over = [...(box.closest('.floor')?.querySelectorAll<HTMLElement>('.floor__hint, .floor__hud') ?? [])].map((el) => {
+        const r = el.getBoundingClientRect()
+        el.classList.add('is-sucked')
+        return { el, x: r.left + r.width / 2, y: r.top + r.height / 2 }
+      })
       await run(floor.timing.dive, (k) => {
         state.current.fall = { id, k, x: w / 2, y: box.scrollTop + h / 2 }
+        for (const { el, x, y } of over) {
+          const to = painterRef.current?.bent(x, y + box.scrollTop)
+          if (!to) continue
+          el.style.translate = `${to.x - x}px ${to.y - box.scrollTop - y}px`
+          el.style.rotate = `${to.a}rad`
+          el.style.scale = String(to.s)
+          el.style.opacity = String(to.o)
+        }
         // the last of the way down is dark
-        box.style.setProperty('--dark', String(Math.max(0, (k - 0.78) / 0.2)))
+        box.style.setProperty('--dark', String(Math.max(0, (k - 0.84) / 0.14)))
       })
+      for (const { el } of over) {
+        el.classList.remove('is-sucked')
+        for (const p of ['translate', 'rotate', 'scale', 'opacity']) el.style.removeProperty(p)
+      }
     },
     bring(id) {
       boxRef.current!.querySelector(`[data-for="${id}"]`)?.scrollIntoView({ block: 'center' })

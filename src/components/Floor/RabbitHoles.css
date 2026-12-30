@@ -64,8 +64,12 @@
   outline-offset: 4px;
 }
 
-.holes.is-diving .hole,
-.hole:disabled { opacity: 0; }
+.is-flat.is-diving .hole,
+.holes:not(.is-diving) .hole:disabled { opacity: 0; }
+
+/* the page moves them now (the black hole) */
+.is-diving .hole,
+.floor .is-sucked { transition: none; }
 
 /* no WebGL: the pictures themselves, in round holes */
 .is-flat .hole__mouth {

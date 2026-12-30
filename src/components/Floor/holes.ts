@@ -20,12 +20,20 @@ const COLS = 8
 
 const VERT = `
 attribute vec2 p;
-uniform vec2 uCanvas, uAt;
+uniform vec2 uCanvas, uAt, uPull;
 uniform float uR;
 varying vec2 v;
 void main() {
   v = p * 1.3;
-  vec2 q = (uAt + v * uR) / uCanvas * 2.0 - 1.0;
+  // pulled toward the black hole, it stretches out and thins
+  vec2 o = v * uR;
+  float pull = length(uPull);
+  if (pull > 0.0) {
+    vec2 dir = uPull / pull;
+    vec2 along = dir * dot(o, dir);
+    o = along * (1.0 + pull) + (o - along) / (1.0 + pull);
+  }
+  vec2 q = (uAt + o) / uCanvas * 2.0 - 1.0;
   gl_Position = vec4(q.x, -q.y, 0.0, 1.0);
 }`
 
@@ -98,13 +106,23 @@ const depth = (d: number, t: number) => {
   return spring * (0.8 * Math.exp((-d * d) / 80000) + 0.25 * Math.exp(-d / 520))
 }
 
+/**
+ * The black hole (Bonnie): how far gone something is, 0..1, at a distance from
+ * it (as a share of the farthest corner) when the pull is s (0..1). What's
+ * near goes first, slowly and then all at once. FLOOR has the same sum in it.
+ */
+const gone = (far: number, s: number) => Math.min(1, Math.max(0, s * 1.6 - 0.6 * Math.min(1, far))) ** 2.2
+/** how far round it winds on the way in, radians */
+const WIND = 2.8
+
 // the floor itself: brushed steel plates, so a dip has something to bend
 const FLOOR = `
 precision highp float;
 varying vec2 v;
 uniform vec2 uCanvas;
 uniform vec4 uDips[${DIPS}];
-uniform float uShow;
+// the black hole: where, how far to the farthest corner, how hard it pulls
+uniform vec4 uSuck;
 float hash(vec2 q) { return fract(sin(dot(q, vec2(12.9898, 78.233))) * 43758.5453); }
 float noise(vec2 q) {
   vec2 i = floor(q), f = fract(q);
@@ -122,8 +140,26 @@ float depth(vec2 p) {
   }
   return h;
 }
+float gone(float d) { return pow(clamp(uSuck.w * 1.6 - 0.6 * min(1.0, d / uSuck.z), 0.0, 1.0), 2.2); }
 void main() {
   vec2 p = vec2(v.x * 0.5 + 0.5, 0.5 - v.y * 0.5) * uCanvas;
+  float left = 1.0, halo = 0.0;
+  if (uSuck.w > 0.0) {
+    // which bit of the floor has been dragged to here?
+    vec2 o = p - uSuck.xy;
+    float d = length(o), lo = d, hi = uSuck.z * 1.02;
+    for (int i = 0; i < 11; i++) {
+      float m = (lo + hi) * 0.5;
+      if (m * (1.0 - gone(m)) < d) lo = m; else hi = m;
+    }
+    float g = gone(lo);
+    // past the edge of the page there's nothing left
+    left = 1.0 - smoothstep(uSuck.z * 0.985, uSuck.z * 1.01, lo);
+    left *= 1.0 - g * g * g;
+    float a = -${WIND.toFixed(1)} * g * sqrt(g);
+    p = uSuck.xy + mat2(cos(a), sin(a), -sin(a), cos(a)) * (o / max(d, 0.001)) * lo;
+    halo = g * (1.0 - g) * 1.6;
+  }
   float h = depth(p);
   vec2 slope = vec2(depth(p + vec2(4, 0)) - h, depth(p + vec2(0, 4)) - h) * 60.0;
   vec2 q = p - slope * 26.0;
@@ -134,7 +170,9 @@ void main() {
   col += seam * vec3(0.035, 0.052, 0.072);
   // lit from the top: the near wall of a dip goes dark, the far one catches light
   col *= clamp(1.0 + slope.y * 1.1 + slope.x * 0.35, 0.25, 3.2) * (1.0 - 0.45 * clamp(h, 0.0, 1.0));
-  gl_FragColor = vec4(col, 1.0) * uShow;
+  // light winds in with it, on the cool side
+  col += vec3(0.05, 0.36, 0.42) * halo * (0.25 + brushed);
+  gl_FragColor = vec4(col * left, 1.0);
 }`
 
 const PLAIN = `
@@ -145,8 +183,8 @@ void main() { v = p; gl_Position = vec4(p, 0.0, 1.0); }`
 export interface HolesPainter {
   /** something heavy lands: the floor dips there and springs back */
   dip: (x: number, y: number, amount: number) => void
-  /** where a point on the floor has moved to, and how much smaller it looks; null when the floor is at rest */
-  bent: (x: number, y: number) => { x: number; y: number; s: number } | null
+  /** where a point on the floor has moved to, how much smaller it looks, how far it has turned (radians) and how much of it is left to see; null when the floor is at rest */
+  bent: (x: number, y: number) => { x: number; y: number; s: number; a: number; o: number } | null
   layout: (spots: HoleSpot[], w: number, h: number) => void
   /** which hole is being looked at */
   look: (id: string | null) => void
@@ -180,9 +218,9 @@ export function paintHoles(canvas: HTMLCanvasElement, onPicture: () => void): Ho
   gl.enableVertexAttribArray(0)
   gl.vertexAttribPointer(0, 2, gl.FLOAT, false, 0, 0)
   const u = Object.fromEntries(
-    ['uCanvas', 'uAt', 'uR', 'uCell', 'uHas', 'uSeed', 'uT', 'uOpen', 'uShow'].map((n) => [n, gl.getUniformLocation(prog, n)]),
+    ['uCanvas', 'uAt', 'uR', 'uCell', 'uHas', 'uSeed', 'uT', 'uOpen', 'uShow', 'uPull'].map((n) => [n, gl.getUniformLocation(prog, n)]),
   )
-  const g = Object.fromEntries(['uCanvas', 'uDips', 'uShow'].map((n) => [n, gl.getUniformLocation(ground, n)]))
+  const g = Object.fromEntries(['uCanvas', 'uDips', 'uSuck'].map((n) => [n, gl.getUniformLocation(ground, n)]))
   gl.bindTexture(gl.TEXTURE_2D, gl.createTexture())
   gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA, CELL * COLS, CELL * COLS, 0, gl.RGBA, gl.UNSIGNED_BYTE, null)
   for (const [k, val] of [
@@ -206,14 +244,26 @@ export function paintHoles(canvas: HTMLCanvasElement, onPicture: () => void): Ho
   let time = 0
   let box = { w: 1, h: 1, dpr: 1 }
   let dips: { x: number; y: number; t: number; a: number }[] = []
+  /** the black hole, while there is one */
+  let suck: { x: number; y: number; far: number; s: number } | null = null
   const bent = (x: number, y: number) => {
-    if (!dips.length) return null
-    const to = { x, y, s: 1 }
+    if (!dips.length && !suck) return null
+    const to = { x, y, s: 1, a: 0, o: 1 }
     for (const q of dips) {
       const h = q.a * depth(Math.hypot(x - q.x, y - q.y), q.t)
       to.x += (q.x - x) * 0.26 * h
       to.y += (q.y - y) * 0.26 * h + 26 * h
       to.s -= 0.3 * h
+    }
+    if (suck) {
+      const dx = to.x - suck.x
+      const dy = to.y - suck.y
+      const g = gone(Math.hypot(dx, dy) / suck.far, suck.s)
+      to.a = WIND * g ** 1.5
+      to.x = suck.x + (dx * Math.cos(to.a) - dy * Math.sin(to.a)) * (1 - g)
+      to.y = suck.y + (dx * Math.sin(to.a) + dy * Math.cos(to.a)) * (1 - g)
+      to.s *= 1 - g
+      to.o = 1 - g ** 3
     }
     return to
   }
@@ -278,39 +328,61 @@ export function paintHoles(canvas: HTMLCanvasElement, onPicture: () => void): Ho
       const list = new Float32Array(DIPS * 4)
       dips.forEach((q, i) => list.set([q.x, q.y, q.t, q.a], i * 4))
       gl.uniform4fv(g.uDips, list)
-      gl.uniform1f(g.uShow, Math.max(0, 1 - (fall?.k ?? 0) * 1.8))
+      const into = fall && spots.find((s) => s.id === fall.id)
+      const k = fall?.k ?? 0
+      // first everything on the page goes down it, then you do
+      suck = into
+        ? {
+            x: into.x,
+            y: into.y,
+            far: Math.hypot(Math.max(into.x, box.w - into.x), Math.max(into.y - view[0], view[1] - into.y)),
+            s: Math.min(1, k / 0.7),
+          }
+        : null
+      gl.uniform4f(g.uSuck, suck?.x ?? 0, suck?.y ?? 0, suck?.far ?? 1, suck?.s ?? 0)
       gl.drawArrays(gl.TRIANGLE_STRIP, 0, 4)
       gl.disable(gl.SCISSOR_TEST)
       gl.useProgram(prog)
       gl.uniform2f(u.uCanvas, box.w, box.h)
-      const into = fall && spots.find((s) => s.id === fall.id)
-      const k = fall?.k ?? 0
+      const down = Math.min(1, Math.max(0, (k - 0.5) / 0.5))
       // even steps of depth, so it feels like falling and not like a zoom
-      const z = Math.exp(5.2 * k * k)
-      spots.forEach((s, i) => {
+      const z = (1 + 0.5 * (suck?.s ?? 0) ** 2) * Math.exp(4.8 * down * down)
+      // the hole first, so the rest goes down in front of it
+      const order = spots.map((s, i) => ({ s, i }))
+      if (into) order.sort((a, b) => Number(b.s === into) - Number(a.s === into))
+      order.forEach(({ s, i }) => {
         const was = opened.get(s.id) ?? 0
         const now = was + ((looking === s.id && !into ? 1 : 0) - was) * (dt ? Math.min(1, dt / 170) : 1)
         opened.set(s.id, now)
         // they tear open one after another
         const grow = Math.min(1, Math.max(0, open * 1.9 - (((i * 7) % spots.length) / spots.length) * 0.9))
         let { x, y } = s
-        if (into && fall) {
-          const m = Math.min(1, k * 1.5)
-          x = into.x + (fall.x - into.x) * m * m * (3 - 2 * m) + (s.x - into.x) * z
-          y = into.y + (fall.y - into.y) * m * m * (3 - 2 * m) + (s.y - into.y) * z
+        const it = into === s
+        if (it && fall) {
+          const m = Math.min(1, down * 1.5)
+          x += (fall.x - x) * m * m * (3 - 2 * m)
+          y += (fall.y - y) * m * m * (3 - 2 * m)
         }
-        const moved = into ? null : bent(x, y)
+        const moved = it ? null : bent(x, y)
         if (moved) ({ x, y } = moved)
-        const r = (moved?.s ?? 1) * s.r * (1 - (1 - grow) ** 3) * z * (1 + 0.05 * now)
+        const r = (moved?.s ?? 1) * s.r * (1 - (1 - grow) ** 3) * (it ? z : 1) * (1 + 0.05 * now)
+        // stretched toward the hole, the closer the longer
+        let pull = [0, 0]
+        if (suck && moved && moved.a > 0) {
+          const d = Math.hypot(suck.x - x, suck.y - y) || 1
+          const long = 1.5 * Math.sin(Math.min(1, moved.a / WIND) * Math.PI) ** 0.8
+          pull = [((suck.x - x) / d) * long, ((suck.y - y) / d) * long]
+        }
+        gl.uniform2f(u.uPull, pull[0], pull[1])
         if (r < 1 || y + r * 1.3 < view[0] || y - r * 1.3 > view[1]) return
         gl.uniform2f(u.uAt, x, y)
         gl.uniform1f(u.uR, r)
         gl.uniform2f(u.uCell, i % COLS, Math.floor(i / COLS))
         gl.uniform1f(u.uHas, loaded.has(s.id) ? 1 : 0)
         gl.uniform1f(u.uSeed, (i * 0.381966) % 1)
-        gl.uniform1f(u.uT, time * (0.85 + ((i * 5) % 7) * 0.05) + k * k * 5)
+        gl.uniform1f(u.uT, time * (0.85 + ((i * 5) % 7) * 0.05) + (it ? k * k * 9 : 0))
         gl.uniform1f(u.uOpen, now)
-        gl.uniform1f(u.uShow, into && into !== s ? Math.max(0, 1 - k * 1.6) : 1)
+        gl.uniform1f(u.uShow, moved?.o ?? 1)
         gl.drawArrays(gl.TRIANGLE_STRIP, 0, 4)
       })
     },

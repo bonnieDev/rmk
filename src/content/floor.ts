@@ -11,5 +11,5 @@ export const floor = {
    * ms. stepOut/stepIn: straight from page to page. drop: the floor falls out
    * from under the page. dive: down a hole. surface: up into the project
    */
-  timing: { stepOut: 190, stepIn: 340, drop: 900, dive: 1300, surface: 620 },
+  timing: { stepOut: 190, stepIn: 340, drop: 900, dive: 2100, surface: 620 },
 }

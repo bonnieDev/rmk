@@ -12,27 +12,51 @@
   position: absolute;
   height: auto;
   overflow: visible;
-  /* rushing past, then slower and slower until they hang */
-  animation: limbo-hang 2.6s cubic-bezier(0.08, 0.7, 0.12, 1) both;
+  /* full speed, and never slowing down: the stop has to be a stop */
+  animation: limbo-past 0.66s linear both;
 }
 
 .limbo__dark polygon {
-  fill: #0b1420;
-  stroke: #1d4a5c;
+  fill: #0f1b2a;
+  stroke: #2a7f97;
   stroke-width: 2;
   stroke-linejoin: miter;
   vector-effect: non-scaling-stroke;
 }
 
-.limbo__dark.is-leaving { opacity: 0; }
-.limbo__dark.is-leaving svg { animation: limbo-go 0.6s cubic-bezier(0.6, 0, 0.9, 0.5) both; }
+.limbo__streak {
+  fill: none;
+  stroke: #2a7f97;
+  stroke-width: 1.5;
+  vector-effect: non-scaling-stroke;
+  opacity: 0.6;
+}
 
-@keyframes limbo-hang {
-  from { transform: translateY(260vh); }
+.limbo__dark.is-leave { opacity: 0; }
+.limbo__dark.is-leave svg { animation: limbo-go 0.4s linear both; }
+
+@keyframes limbo-past {
+  from { transform: translateY(190vh); }
 }
 
 @keyframes limbo-go {
-  to { transform: translateY(-140vh); }
+  to { transform: translateY(-190vh); }
+}
+
+/* the frozen moment: nothing on the page moves, and the heat goes out of it */
+.floor.is-frozen,
+.floor.is-frozen * { animation-play-state: paused !important; }
+
+.floor.is-frozen .floor__stage { filter: grayscale(1) brightness(1.35); }
+
+.floor.is-frozen::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  background: linear-gradient(160deg, #7fdcf024, #22d3ee12 45%, #0b2a3a40);
+  box-shadow: inset 0 0 90px 10px #bfeffa30;
+  pointer-events: none;
 }
 
 .floor:has(.limbo__dark) .floor__hint,
@@ -46,7 +70,8 @@
   align-items: flex-end;
   justify-content: center;
   padding: 0 24px max(6vh, 24px);
-  animation: limbo-words 0.6s 0.7s both;
+  /* a beat of nothing first, so the stop is felt */
+  animation: limbo-words 0.12s 0.65s both;
 }
 
 @keyframes limbo-words {
@@ -55,14 +80,14 @@
 
 .limbo__text {
   width: min(560px, 100%);
-  max-height: 58vh;
+  max-height: 62vh;
   overflow-y: auto;
   /* clear of the scraps */
   background: var(--lw-void);
   box-shadow: 0 0 24px 24px var(--lw-void);
   text-wrap: pretty;
   color: var(--rmk-ink);
-  font: 400 18px/1.5 var(--rmk-font-body);
+  font: 400 17px/1.45 var(--rmk-font-body);
 }
 
 .limbo h2 {
@@ -73,18 +98,40 @@
 }
 
 .limbo h3 {
-  margin: 24px 0 6px;
+  margin: 16px 0 4px;
   font: 700 22px/1.2 var(--rmk-font-display);
   color: var(--rmk-go);
 }
 
 .limbo p { margin: 0; }
 
+.limbo ul {
+  margin: 0;
+  padding: 0 0 0 20px;
+  list-style: square;
+}
+
+.limbo li::marker { color: var(--rmk-go); }
+
+.limbo .limbo__clock {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin: 0 0 12px;
+  font: 700 18px/1 var(--rmk-font-mono);
+  color: var(--rmk-go);
+}
+
+.limbo__clock svg {
+  width: 14px;
+  fill: currentColor;
+}
+
 .limbo__ways {
   display: flex;
   flex-wrap: wrap;
   gap: 12px;
-  margin: 26px 0 4px;
+  margin: 20px 0 4px;
 }
 
 .limbo .pill { min-height: 48px; }
@@ -100,6 +147,32 @@
 .limbo .pill:focus-visible {
   outline: 2px solid var(--rabbit-ground);
   outline-offset: 3px;
+}
+
+@media (max-width: 560px) {
+  .limbo { padding-bottom: 20px; }
+
+  .limbo__text {
+    max-height: 70vh;
+    font-size: 16px;
+    line-height: 1.4;
+  }
+
+  .limbo h2 { margin-bottom: 8px; }
+  .limbo h3 { margin-top: 12px; font-size: 19px; }
+  .limbo__ways { margin-top: 14px; }
+}
+
+/* a phone on its side: the words scroll, the way out stays put */
+@media (max-height: 500px) {
+  .limbo__text { max-height: 88vh; }
+
+  .limbo__ways {
+    position: sticky;
+    bottom: 0;
+    padding: 8px 0;
+    background: var(--lw-void);
+  }
 }
 
 /* wide screens: him on the left, the words on the right */

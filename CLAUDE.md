@@ -260,13 +260,18 @@ as a bug, not a polish note.
   grows into a carrot** (`Carrot.tsx`). At full carrot he comes out and bites it, **the floor drops out**,
   and he hops across the rabbit holes with it, **the whole floor dipping where he lands** (`dip` in `holes.ts`,
   1.7s like the Kinedic Drop's ripple), and dives headfirst down one (a project you haven't seen yet).
-  **The first time in a visit, the fall stops halfway** (`Limbo.tsx`; Bonnie's idea, 2026-12-30): they hang in the dark with him,
-  and it says "This is what just happened to you." and who he is. It waits until they choose Keep falling
-  or Take me back up (Esc); no timer, and everything stops moving within about 5 seconds. After that he takes them straight down.
-  It says 18 seconds from `floor.ts`; his description there is the one place the site explains him.
+  **The first time in a visit, the fall freezes halfway** (`Limbo.tsx`; Bonnie's idea, 2026-12-30), like someone hit pause:
+  the page, the ripple, the pieces of floor and the rabbit (mid-leap, mid-glitch) all stop on the same frame and the color drains.
+  Nothing may move there. It says "This is what just happened to you.", who Jagged Rabbit is (loves carrots) and
+  **the rules of the game**. It waits until they choose Keep falling (everything resumes from that frame)
+  or Take me back up (Esc); no timer. After that the rabbit takes them straight down.
+  It takes its 18 seconds from `floor.ts`; this is the one place the site explains the rabbit.
+  **Going down a hole is a black hole** (`dive`, `gone` in `holes.ts`; Bonnie, 2026-12-30): the floor, the other holes, their
+  names and the buttons wind in, stretch and vanish, nearest first, and then you fall in. Same whether the rabbit takes you or you choose.
   **The whole site warps when the rabbit jumps** (`Warp.tsx`; Bonnie, 2026-12-30): one displacement filter on `.floor`,
-  the Kinedic Drop's trick, bends everything on screen including the words and the rabbit. Small on each hop
-  (14px, 0.7s), big on the last jump in (70px, 1.7s). Tested in Chromium only.
+  the Kinedic Drop's trick, bends everything on screen including the words and the rabbit. It starts the moment the rabbit appears
+  (42px), then the leap (26px), the bite (40px), small on each hop (14px, 0.7s), and biggest on the last jump in (70px, 1.7s). Tested in Chromium only.
+  **The name comes out with the rabbit** (`.run__name`): Bonnie's own lettering, black on a pale steel slab, until the floor drops.
   **Jagged Rabbit has no he or she in anything visitors see or hear** until Bonnie decides ("a girl, or I don't know"); use the name.
   The carrot is pale steel with cyan leaves, never orange: he only wears cool colors.
   **He glitches; that's how he behaves**: he breaks on

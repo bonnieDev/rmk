@@ -9,17 +9,18 @@ const SCRAPS = [
   [86, 52, 0.6, -36], [94, 28, 1.2, 18], [92, 88, 0.8, 70], [3, 48, 0.6, -64],
 ]
 
-/** Behind Jagged Rabbit: the dark, and pieces of the floor slowing down until they hang there too */
-export function LimboDark({ leaving }: { leaving: boolean }) {
+/** Under the falling page: the dark, and pieces of the floor shooting past, until everything stops dead */
+export function LimboDark({ stage }: { stage: 'fall' | 'frozen' | 'leave' }) {
   return (
-    <div className={`limbo__dark${leaving ? ' is-leaving' : ''}`} aria-hidden="true">
+    <div className={`limbo__dark is-${stage}`} aria-hidden="true">
       {SCRAPS.map(([x, y, size, turn], i) => (
-        <svg
-          key={x + y}
-          viewBox="0 0 100 100"
-          style={{ left: `${x}%`, top: `${y}%`, width: size * 64, rotate: `${turn}deg`, animationDelay: `${(i % 5) * 60}ms` }}
-        >
-          <polygon points={i % 2 ? '8,30 46,4 60,34 96,40 62,62 54,96 34,64' : '4,52 40,40 52,6 64,44 94,58 48,66 30,94'} />
+        <svg key={x + y} viewBox="0 0 100 420" style={{ left: `${x}%`, top: `${y}%`, width: size * 64, animationDelay: `${(i % 5) * -40}ms` }}>
+          {/* where it just was */}
+          <path className="limbo__streak" d="M22 110V400M50 124V330M78 104V270" />
+          <polygon
+            transform={`rotate(${turn} 50 50)`}
+            points={i % 2 ? '8,30 46,4 60,34 96,40 62,62 54,96 34,64' : '4,52 40,40 52,6 64,44 94,58 48,66 30,94'}
+          />
         </svg>
       ))}
     </div>
@@ -33,8 +34,9 @@ interface Props {
 
 /**
  * Between floors (Bonnie): the first time Jagged Rabbit takes someone, the
- * fall stops halfway and says what just happened, and who he is. It waits for
- * them; nobody is hurried through reading.
+ * fall freezes halfway, like someone hit pause, and says what just happened,
+ * who Jagged Rabbit is and the rules of the game. It waits for them; nobody is
+ * hurried through reading.
  */
 export function Limbo({ onDrop, onUp }: Props) {
   const ref = useRef<HTMLDivElement>(null)
@@ -65,15 +67,27 @@ export function Limbo({ onDrop, onUp }: Props) {
       }}
     >
       <div className="limbo__text">
+        <p className="limbo__clock" aria-hidden="true">
+          <svg viewBox="0 0 14 16">
+            <path d="M0 0H5V16H0ZM9 0H14V16H9Z" />
+          </svg>
+          00:{floor.idleMs / 1000}
+        </p>
         <h2 id="limbo-title" tabIndex={-1}>
           This is what just happened to you.
         </h2>
-        <p>You held still for {floor.idleMs / 1000} seconds. Your cursor turned into a carrot. Jagged Rabbit noticed.</p>
-        <h3>Who’s Jagged Rabbit?</h3>
         <p>
-          The one in the corner of every page here. Glitches, can’t sit still, and won’t let you do it either. Stop
-          moving, and Jagged Rabbit takes you somewhere you haven’t been.
+          You held still too long, and your cursor turned into a carrot. Jagged Rabbit loves carrots. So Jagged Rabbit
+          came and got you.
         </p>
+        <h3>Who’s Jagged Rabbit?</h3>
+        <p>The one in the corner of every page. Glitches, can’t sit still, can’t resist a carrot.</p>
+        <h3>The rules</h3>
+        <ul>
+          <li>Hold still for {floor.idleMs / 1000} seconds and you’re holding a carrot.</li>
+          <li>Move before it’s ripe and you get away.</li>
+          <li>Too late? Down a rabbit hole you go, somewhere you haven’t been.</li>
+        </ul>
         <div className="limbo__ways">
           <button type="button" className="pill limbo__go" onClick={onDrop}>
             Keep falling

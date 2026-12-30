@@ -1,5 +1,5 @@
 import { useEffect, useRef, type RefObject } from 'react'
-import { RABBIT_PATH } from '../Rabbit/art'
+import { NAME_PATH, RABBIT_PATH } from '../Rabbit/art'
 import { Carrot, growCarrot } from './Carrot'
 import './RabbitRun.css'
 
@@ -7,6 +7,9 @@ export interface Point {
   x: number
   y: number
 }
+
+/** the first fall: on the way down to where it stops, then stopped dead */
+export type Hang = false | 'fall' | 'frozen'
 
 interface Props {
   /** where the visitor's cursor (or last touch) was */
@@ -16,9 +19,11 @@ interface Props {
   /** he's got the carrot: the floor drops out. Resolves when the holes are there, or false if they went back up */
   onDrop: (id: string, at: Point) => Promise<boolean>
   /** the fall has stopped halfway, and he hangs there while they read (Limbo) */
-  hangRef: RefObject<boolean>
+  hangRef: RefObject<Hang>
   /** he lands, or pushes off: the floor dips under him */
   onLand: (x: number, y: number, amount: number) => void
+  /** out of nowhere, the leap at the carrot, the bite: the whole page ripples from the first moment */
+  onJolt: (x: number, y: number, push: number, ms: number) => void
   /** the last jump, in: the whole site ripples from there */
   onPlunge: (x: number, y: number) => void
   /** set once he's out: from here moving the mouse doesn't shake him off */
@@ -29,7 +34,7 @@ interface Props {
 }
 
 /** ms: the buzz, he comes out, looks at you, runs for the carrot, bites; then each hop, the crouch after it, the last one, in, and the ripple it leaves */
-const T = { buzz: 900, out: 260, look: 420, dash: 780, bite: 420, hop: 560, crouch: 190, sink: 720, wake: 700 }
+const T = { buzz: 900, out: 260, look: 900, dash: 780, bite: 420, hop: 560, crouch: 190, sink: 720, wake: 700 }
 /** a glitch every GAP ms, never more than three in a second (WCAG 2.3.1) */
 const GAP = 380
 const GLITCH = 120
@@ -66,13 +71,14 @@ function bolt(a: Point, b: Point, t: number, teeth: number, size: number): Point
  * drops out, and he hops across the rabbit holes with it and jumps down one.
  * Decorative; the floor's live region says what's happening in words.
  */
-export function RabbitRun({ cursor, target, outRef, caughtRef, hangRef, onDrop, onLand, onPlunge, onDone }: Props) {
+export function RabbitRun({ cursor, target, outRef, caughtRef, hangRef, onDrop, onLand, onJolt, onPlunge, onDone }: Props) {
   const rabbitRef = useRef<HTMLDivElement>(null)
   const cursorRef = useRef<SVGSVGElement>(null)
+  const nameRef = useRef<HTMLDivElement>(null)
   const crackRef = useRef<SVGPolylineElement>(null)
   const trailRef = useRef<SVGPolylineElement>(null)
-  const latest = useRef({ cursor, target, onDrop, onLand, onPlunge, onDone })
-  latest.current = { cursor, target, onDrop, onLand, onPlunge, onDone }
+  const latest = useRef({ cursor, target, onDrop, onLand, onJolt, onPlunge, onDone })
+  latest.current = { cursor, target, onDrop, onLand, onJolt, onPlunge, onDone }
 
   useEffect(() => {
     const rabbit = rabbitRef.current!
@@ -88,6 +94,16 @@ export function RabbitRun({ cursor, target, outRef, caughtRef, hangRef, onDrop, 
     const cur = { x: clamp(at.x, 24, W - 24), y: clamp(at.y, 24, H - 24) }
     const start = { x: mid.x - size * 0.3, y: mid.y }
 
+    const name = nameRef.current!
+    name.style.top = `${mid.y + size * 0.64}px`
+    let jolts = 0
+    /** each jolt once, in order */
+    const jolt = (n: number, p: Point, push: number, ms: number) => {
+      if (jolts >= n) return
+      jolts = n
+      latest.current.onJolt(p.x, p.y, push, ms)
+    }
+
     let raf = 0
     let prev = 0
     let t = 0
@@ -97,9 +113,9 @@ export function RabbitRun({ cursor, target, outRef, caughtRef, hangRef, onDrop, 
     /** the holes he hops across, the last one being his */
     let stops: Point[] | null = null
     let dropping = false
-    /** where he is while he waits, and since when he's been hanging */
+    /** where he is while the floor drops, and since when */
     let held = cur
-    let hungAt = 0
+    let dropAt = 0
     let landed = 0
     let plunged = false
     let hopAt = 0
@@ -164,13 +180,19 @@ export function RabbitRun({ cursor, target, outRef, caughtRef, hangRef, onDrop, 
       if (caughtRef.current) {
         rabbit.style.opacity = '0'
         arrow.style.opacity = '0'
+        name.classList.remove('is-on')
         crack.setAttribute('points', '')
         drawTrail(null)
         trailEl.setAttribute('points', '')
         return
       }
-      t += dt
       raf = requestAnimationFrame(frame)
+      if (hangRef.current === 'frozen') {
+        // stopped dead, mid-leap and mid-glitch
+        glitch(true)
+        return
+      }
+      t += dt
 
       // the buzz: one line of lightning in the middle, growing and trembling.
       // Only its shape changes, never its brightness
@@ -196,6 +218,8 @@ export function RabbitRun({ cursor, target, outRef, caughtRef, hangRef, onDrop, 
       if (!outRef.current) {
         outRef.current = true
         rabbit.style.opacity = '1'
+        name.classList.add('is-on')
+        jolt(1, mid, 42, 1100)
         face = cur.x < start.x ? 1 : -1
       }
       if (s - glitchAt > GAP) glitchAt = s
@@ -208,6 +232,7 @@ export function RabbitRun({ cursor, target, outRef, caughtRef, hangRef, onDrop, 
       if (s < T.look) return put(start, full, 0)
       s -= T.look
       if (s < T.dash) {
+        jolt(2, start, 26, 750)
         // he skips: mid-glitch he's already further along
         const k = clamp(inOut(s / T.dash) + (broken ? 0.07 : 0), 0, 1)
         const p = bolt(start, cur, k, 5, 34)
@@ -216,6 +241,7 @@ export function RabbitRun({ cursor, target, outRef, caughtRef, hangRef, onDrop, 
       }
       s -= T.dash
       if (s < T.bite) {
+        jolt(3, cur, 40, 1000)
         const shake = Math.sin(s / 22) * 5
         putCursor({ x: cur.x + shake, y: cur.y }, shake * 2)
         drawTrail(cur)
@@ -224,6 +250,8 @@ export function RabbitRun({ cursor, target, outRef, caughtRef, hangRef, onDrop, 
       // got it: the page goes out from under both of them
       if (!dropping) {
         dropping = true
+        dropAt = t
+        name.classList.remove('is-on')
         trail = []
         trailEl.setAttribute('points', '')
         void latest.current.onDrop(latest.current.target, cur).then((down) => {
@@ -234,20 +262,17 @@ export function RabbitRun({ cursor, target, outRef, caughtRef, hangRef, onDrop, 
       }
       if (!stops) {
         if (hangRef.current) {
-          hungAt ||= t
           const { innerWidth: w, innerHeight: h } = window
           const wide = w >= 900 && w > h
-          const to = { x: w * (wide ? 0.25 : 0.5) - face * 400 * full, y: h * (wide ? 0.5 : 0.21) }
-          const k = clamp((t - hungAt) / 900, 0, 1)
-          // he sways a little less each time, then hangs there; nothing keeps moving beside the words
-          const sway = Math.max(0, 1 - (t - hungAt) / 4200)
+          const to = { x: w * (wide ? 0.25 : 0.5) - face * 400 * full, y: h * (wide ? 0.5 : w < 560 ? 0.17 : 0.21) }
+          // a leap, with the carrot, that never gets to finish
+          const k = clamp((t - dropAt) / 660, 0, 1)
           held = {
-            x: cur.x + (to.x - cur.x) * inOut(k),
-            y: cur.y + (to.y - cur.y) * inOut(k) + Math.sin((t - hungAt) / 380) * 16 * sway,
+            x: cur.x + (to.x - cur.x) * k,
+            y: cur.y + (to.y - cur.y) * k - Math.sin(k * Math.PI) * 60,
           }
-          if (sway < 0.6) glitch(false)
-          putCursor(held, Math.sin((t - hungAt) / 300) * 12 * sway)
-          return put(held, full, Math.sin((t - hungAt) / 460) * 7 * sway)
+          putCursor(held, k * 30)
+          return put(held, full, k * -15 * face)
         }
         return put(held, full, broken ? 3 : 0)
       }
@@ -311,6 +336,12 @@ export function RabbitRun({ cursor, target, outRef, caughtRef, hangRef, onDrop, 
         <polyline className="run__trail" ref={trailRef} />
         <polyline className="run__crack" ref={crackRef} />
       </svg>
+      {/* the name as Bonnie drew it */}
+      <div className="run__name" ref={nameRef}>
+        <svg viewBox="0 0 760 84">
+          <path d={NAME_PATH} fillRule="evenodd" />
+        </svg>
+      </div>
       <div className="run__rabbit" ref={rabbitRef}>
         <svg
           viewBox={`0 0 ${BOX.w} ${BOX.h}`}

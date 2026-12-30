@@ -3,6 +3,8 @@ import { forwardRef, useImperativeHandle, useRef } from 'react'
 export interface WarpApi {
   /** bend everything on screen, outward from a point; `push` is px, `ms` how long it takes */
   warp: (x: number, y: number, push: number, ms: number) => void
+  /** stop a ripple right where it is, and let it go again */
+  freeze: (on: boolean) => void
 }
 
 /** Rings that push outward and inward, as a picture: red is sideways, green is up and down (128 = stay put) */
@@ -37,7 +39,11 @@ const drawRings = () => {
 export const Warp = forwardRef<WarpApi>(function Warp(_, ref) {
   const svgRef = useRef<SVGSVGElement>(null)
   const rafRef = useRef(0)
+  const frozenRef = useRef(false)
   useImperativeHandle(ref, () => ({
+    freeze(on) {
+      frozenRef.current = on
+    },
     warp(x, y, push, ms) {
       const svg = svgRef.current!
       const all = svg.closest<HTMLElement>('.floor')!
@@ -53,8 +59,13 @@ export const Warp = forwardRef<WarpApi>(function Warp(_, ref) {
       let prev = performance.now()
       const step = (now: number) => {
         // the same clock as Jagged Rabbit's: a slow frame waits instead of skipping ahead
-        t += Math.max(0, Math.min(50, now - prev))
+        const dt = Math.max(0, Math.min(50, now - prev))
         prev = now
+        if (frozenRef.current) {
+          rafRef.current = requestAnimationFrame(step)
+          return
+        }
+        t += dt
         const k = t / ms
         if (k >= 1) {
           all.style.filter = ''

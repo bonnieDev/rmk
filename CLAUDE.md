@@ -8,6 +8,10 @@ and About. Under them all are the rabbit holes, which are the view from above. A
 an entry in `projects.ts` and a case in `src/content/cases.ts` (its picture there also swirls in its hole; holes place themselves). Anything with a live site gets it in `links`
 (shown as buttons right under the title; the first is the main one, in amber).
 
+Push `main` by itself first, then any working branch: pushed together, Vercel can build
+the commit only as a preview and leave the live site on the old one (2026-12-30). Check the
+live site after every push.
+
 `dist/` is build output and every build wipes it: never keep source files
 there. Bonnie's working files go in `caps/<project>/` (git-ignored) or the
 project's own folder; design briefs and references go in `docs/`. A project's `stills` can include videos (`video`: a Stream iframe

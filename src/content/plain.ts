@@ -47,6 +47,7 @@ export const plainPage = () => `<main id="plain">
       <ul>
         <li><a href="${LINKEDIN}" rel="me">Message me on LinkedIn</a></li>
         <li><a href="/bonnie-remeika-resume.pdf">Résumé (PDF)</a></li>
+        <li><a href="/bonnie-remeika-portfolio.pdf">Mini portfolio (PDF)</a></li>
         <li><a href="${CIRKITREE}" rel="me">Cirkitree, a plain index of my work</a></li>
         <li><a href="/walls/">bareMETAL on brushed aluminum, for interiors</a></li>
       </ul>

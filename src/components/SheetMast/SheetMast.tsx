@@ -1,4 +1,5 @@
 import type { ReactNode } from 'react'
+import { Briefcase } from '../Briefcase'
 import { useFloor } from '../Floor'
 import { HeadMark } from '../HeadMark'
 import './SheetMast.css'
@@ -46,7 +47,10 @@ export function SheetMast({ left, nav, meta }: SheetMastProps) {
           </button>
         )}
       </nav>
-      <p className="masthead__state">{meta}</p>
+      <div className="masthead__right">
+        <p className="masthead__state">{meta}</p>
+        <Briefcase />
+      </div>
     </header>
   )
 }

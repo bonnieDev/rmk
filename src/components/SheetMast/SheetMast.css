@@ -108,8 +108,15 @@
   color: var(--rmk-go);
 }
 
+.masthead__right {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 20px;
+  min-width: 0;
+}
+
 .masthead__state {
-  justify-self: end;
   display: flex;
   align-items: center;
   gap: 10px;
@@ -147,7 +154,7 @@
 
 @media (max-width: 720px) {
   .masthead {
-    grid-template-columns: minmax(max-content, 1fr) auto;
+    grid-template-columns: minmax(max-content, 1fr) auto auto;
     --mast-h: 60px;
   }
 

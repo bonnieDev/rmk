@@ -116,7 +116,7 @@ export function JaggedRabbit({ armed, idleRef, onChange, pick, hangRef, onDrop, 
       window.clearTimeout(timer)
       if (mode === 'count') set(false)
       // a description is open: someone may be reading it
-      const busy = () => document.hidden || document.querySelector('.sheet.is-focus .case.is-open')
+      const busy = () => document.hidden || document.querySelector('.sheet.is-focus :is(.case, .briefcase).is-open')
       const count = floor.countdown * 1000
       timer = window.setTimeout(() => {
         if (busy()) return arm()

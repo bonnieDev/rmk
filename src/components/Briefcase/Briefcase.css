@@ -1,0 +1,112 @@
+/* It lives in the header, so it's cool like the rest of it: pale steel, cyan bolt */
+.briefcase {
+  position: relative;
+  flex: none;
+}
+
+.briefcase__button {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-width: 44px;
+  min-height: 44px;
+  padding: 0;
+  border: 0;
+  background: none;
+  font: 800 15px / 1 var(--rmk-font-display);
+  font-stretch: var(--rmk-display-stretch);
+  letter-spacing: 0.03em;
+  text-transform: uppercase;
+  color: var(--rmk-ink);
+  cursor: pointer;
+}
+
+.briefcase__button svg {
+  flex: none;
+  width: 34px;
+  height: auto;
+  overflow: visible;
+}
+
+.briefcase__case {
+  fill: none;
+  stroke: var(--rabbit-ground);
+  stroke-width: 3;
+}
+
+.briefcase__bolt {
+  fill: var(--rmk-go);
+}
+
+.briefcase.is-open .briefcase__case {
+  fill: var(--rabbit-ground);
+}
+
+.briefcase.is-open .briefcase__bolt {
+  fill: var(--lw-void);
+}
+
+@media (hover: hover) {
+  .briefcase__button:hover { color: var(--rmk-go); }
+  .briefcase__button:hover .briefcase__case { stroke: var(--rmk-go); }
+}
+
+.briefcase__panel {
+  position: absolute;
+  top: calc(100% + 14px);
+  right: 0;
+  width: min(330px, calc(100vw - 2 * var(--rmk-sheet-pad)));
+  background: var(--lw-surface);
+  border: 1px solid var(--rmk-go);
+  box-shadow: 0 18px 50px 10px #000000b0;
+}
+
+.briefcase__title {
+  margin: 0;
+  padding: 18px 20px 14px;
+  font: 700 20px/1.2 var(--rmk-font-display);
+  color: var(--rmk-ink);
+}
+
+.briefcase__panel a {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  min-height: 56px;
+  padding: 0 20px;
+  border-top: 1px solid var(--lw-border);
+  color: var(--rmk-ink);
+  text-decoration: none;
+}
+
+.briefcase__panel strong {
+  font: 600 17px/1.2 var(--rmk-font-body);
+}
+
+.briefcase__panel a span:not(.visually-hidden) {
+  font: 400 13px/1.2 var(--rmk-font-mono);
+  color: var(--rmk-ink-muted);
+}
+
+.briefcase__panel a:hover strong {
+  color: var(--rmk-go);
+}
+
+.briefcase__panel a:focus-visible {
+  outline-offset: -4px;
+}
+
+/* phones: the icon says it, and the word stays for screen readers */
+@media (max-width: 720px) {
+  .briefcase__button { justify-content: flex-end; }
+  .briefcase__button svg { width: 30px; }
+
+  .briefcase__word {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+  }
+}

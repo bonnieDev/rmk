@@ -108,6 +108,14 @@ story Bonnie's dad told. It moves only with the scroll; under reduced motion it
 is already open; screen readers get it as the section's heading.
 Older family history stays off the site unless Bonnie asks.
 
+**The briefcase** (`src/components/Briefcase`, 2026-12-30; Bonnie's original plan for the site): a
+briefcase with a lightning bolt at the right end of every header, for anyone hiring who has no
+time. It opens the résumé, the mini portfolio and LinkedIn. Cool colors, because it's in the
+header; never beside the mark. Esc or a press elsewhere closes it, and Jagged Rabbit waits while it's
+open. The portfolio is `public/bonnie-remeika-portfolio.pdf`, made from `projects.ts`: after changing a
+project that's in it, run `node scripts/portfolio-pdf.mjs` (the projects and pictures are listed
+at the top of that file). If either PDF's page count changes, change it in the panel too.
+
 ## Words to keep off the site
 
 Never say **tremor** (or shaky hands, wobbly fingers, hand shaking) anywhere on the
@@ -158,8 +166,9 @@ without asking.
 | `rabbit_grab` | `project` | Jagged Rabbit dragged the visitor into a project (they didn't choose it, so no `project_open`) |
 | `view_from_above` | `from` (sheet id) | The rabbit holes are opened (masthead button or Esc); not when Jagged Rabbit drops the floor |
 | `nav_click` | `section` | Masthead navigation |
-| `resume_open` | — | Résumé link |
-| `contact_click` | `from` (manifest / record / footer / deals room / walls / `project: <id>` for a project's LinkedIn button, e.g. Tripwire's case-study request, Litsteel's licensing) | Any "contact me on LinkedIn" link. LinkedIn is the only contact on the site: no email, no phone |
+| `resume_open` | `from` (`briefcase`, or none for the link on About) | Résumé link |
+| `portfolio_open` | `from` (`briefcase`) | Mini portfolio PDF |
+| `contact_click` | `from` (briefcase / manifest / record / footer / deals room / walls / `project: <id>` for a project's LinkedIn button, e.g. Tripwire's case-study request, Litsteel's licensing) | Any "contact me on LinkedIn" link. LinkedIn is the only contact on the site: no email, no phone |
 | `video_sound_on` | `video` | Sound toggled on |
 | `video_progress` | `video`, `percent` (25/50/75/100) | Watched with sound to that point |
 | `song_play` / `song_complete` | `demo`, `song_title` | Listening Room; Color Dance (a visitor's own song is always `own song`, never its name) |

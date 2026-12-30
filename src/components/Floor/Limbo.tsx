@@ -1,5 +1,6 @@
 import { useEffect, useRef } from 'react'
 import { floor } from '../../content/floor'
+import { SoundButton } from './SoundButton'
 import './Limbo.css'
 
 /** Scraps of the floor falling with them: left %, resting top %, size, turn */
@@ -55,9 +56,11 @@ export function Limbo({ onDrop, onUp }: Props) {
           e.stopPropagation()
           onUp()
         }
-        // only the two buttons are reachable until one of them is chosen
+        // only these buttons are reachable until they've chosen a way
         if (e.key === 'Tab') {
-          const [first, last] = ref.current!.querySelectorAll('button')
+          const all = ref.current!.querySelectorAll('button')
+          const first = all[0]
+          const last = all[all.length - 1]
           const on = document.activeElement
           if (e.shiftKey ? on !== last : on === last) {
             e.preventDefault()
@@ -95,6 +98,7 @@ export function Limbo({ onDrop, onUp }: Props) {
           <button type="button" className="pill" onClick={onUp}>
             Take me back up
           </button>
+          <SoundButton />
         </div>
       </div>
     </div>

@@ -185,3 +185,19 @@
 
   .limbo__text { max-height: 90vh; }
 }
+
+/* a small phone: the words scroll, the buttons stay in view */
+@media (max-width: 400px) and (max-height: 700px) {
+  .limbo .pill {
+    padding: 0 10px;
+    letter-spacing: 0.02em;
+  }
+
+  .limbo__ways {
+    position: sticky;
+    bottom: 0;
+    gap: 8px;
+    padding: 8px 0;
+    background: var(--lw-void);
+  }
+}

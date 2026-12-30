@@ -1,6 +1,7 @@
 import { useEffect, useRef, type RefObject } from 'react'
 import { NAME_PATH, RABBIT_PATH } from '../Rabbit/art'
 import { Carrot, growCarrot } from './Carrot'
+import { rabbitSound } from './rabbitSound'
 import './RabbitRun.css'
 
 export interface Point {
@@ -139,6 +140,7 @@ export function RabbitRun({ cursor, target, outRef, caughtRef, hangRef, onDrop, 
     const glitch = (on: boolean) => {
       if (on === apart) return
       apart = on
+      if (on && hangRef.current !== 'frozen') rabbitSound.glitch()
       cuts.forEach((c, i) => {
         c.setAttribute('transform', on ? `translate(${(i % 2 ? 1 : -1) * rnd(40, 130)} ${rnd(-10, 10)})` : '')
       })
@@ -220,6 +222,7 @@ export function RabbitRun({ cursor, target, outRef, caughtRef, hangRef, onDrop, 
         rabbit.style.opacity = '1'
         name.classList.add('is-on')
         jolt(1, mid, 42, 1100)
+        rabbitSound.burst()
         face = cur.x < start.x ? 1 : -1
       }
       if (s - glitchAt > GAP) glitchAt = s
@@ -241,6 +244,7 @@ export function RabbitRun({ cursor, target, outRef, caughtRef, hangRef, onDrop, 
       }
       s -= T.dash
       if (s < T.bite) {
+        if (jolts < 3) rabbitSound.bite()
         jolt(3, cur, 40, 1000)
         const shake = Math.sin(s / 22) * 5
         putCursor({ x: cur.x + shake, y: cur.y }, shake * 2)
@@ -251,6 +255,7 @@ export function RabbitRun({ cursor, target, outRef, caughtRef, hangRef, onDrop, 
       if (!dropping) {
         dropping = true
         dropAt = t
+        rabbitSound.drop()
         name.classList.remove('is-on')
         trail = []
         trailEl.setAttribute('points', '')
@@ -290,6 +295,7 @@ export function RabbitRun({ cursor, target, outRef, caughtRef, hangRef, onDrop, 
         const big = full + (hopSize - full) * (n ? 1 : k)
         if (k >= 1 && landed <= n) {
           landed = n + 1
+          rabbitSound.hop(n)
           latest.current.onLand(to.x, to.y, 1.1)
         }
         // he goes down with the floor when he lands
@@ -307,6 +313,7 @@ export function RabbitRun({ cursor, target, outRef, caughtRef, hangRef, onDrop, 
       // headfirst: his nose goes to the middle of it, he tips up, and the rest follows
       if (k > 0.5 && !plunged) {
         plunged = true
+        rabbitSound.plunge()
         latest.current.onPlunge(hole.x, hole.y)
       }
       const nose = inOut(clamp(k / 0.55, 0, 1))

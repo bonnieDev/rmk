@@ -78,7 +78,7 @@ function place(ids: string[], W: number, H: number): { spots: Placed[]; height: 
       })
     }
   }
-  return { spots, height: scrolls ? TOP + rows * rowH + BOTTOM : H }
+  return { spots, height: scrolls ? TOP + rows * rowH + BOTTOM + (W <= 560 ? 48 : 0) : H }
 }
 
 /**

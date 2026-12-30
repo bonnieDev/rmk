@@ -14,6 +14,8 @@ import { floor } from '../../content/floor'
 import { JaggedRabbit } from './JaggedRabbit'
 import { Limbo, LimboDark } from './Limbo'
 import type { Hang } from './RabbitRun'
+import { hush, rabbitSound } from './rabbitSound'
+import { SoundButton } from './SoundButton'
 import { Warp, type WarpApi } from './Warp'
 import { RabbitHoles, type HolesApi } from './RabbitHoles'
 import { glyphs } from '../../content/glyphs'
@@ -293,7 +295,11 @@ export function Floor({ sheets, onLand, onOverview }: FloorProps) {
         })
       } else if (upRef.current) {
         // Home isn't a hole: it's back up on top
-        if (toId !== 'home') await holesRef.current?.dive(toId)
+        if (toId !== 'home') {
+          rabbitSound.down(floor.timing.dive)
+          await holesRef.current?.dive(toId)
+          rabbitSound.arrive()
+        }
         await surface(toId)
       } else {
         setGlimpse(toId)
@@ -314,6 +320,7 @@ export function Floor({ sheets, onLand, onOverview }: FloorProps) {
     toldRef.current = true
     hangRef.current = 'frozen'
     warpRef.current?.freeze(true)
+    hush()
     setLimbo('frozen')
     const down = await new Promise<boolean>((resolve) => {
       answerRef.current = resolve
@@ -322,7 +329,10 @@ export function Floor({ sheets, onLand, onOverview }: FloorProps) {
     setTold(false)
     warpRef.current?.freeze(false)
     hangRef.current = false
-    if (down) setLimbo('leave')
+    if (down) {
+      setLimbo('leave')
+      rabbitSound.drop()
+    }
     return down
   }
 
@@ -524,6 +534,8 @@ export function Floor({ sheets, onLand, onOverview }: FloorProps) {
               Hold still
             </button>
           )}
+          {/* the still picture makes no sound */}
+          {reducedMotion() ? null : <SoundButton />}
         </div>
         <JaggedRabbit
           hangRef={hangRef}

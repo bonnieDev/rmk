@@ -276,6 +276,10 @@ as a bug, not a polish note.
   (42px), then the leap (26px), the bite (40px), small on each hop (14px, 0.7s), and biggest on the last jump in (70px, 1.7s).
   **The name comes out with the rabbit** (`.run__name`): Bonnie's own lettering, black on a pale steel slab, until the floor drops.
   **Jagged Rabbit has no he or she in anything visitors see or hear** until Bonnie decides ("a girl, or I don't know"); use the name.
+  **The rabbit's sounds** (`rabbitSound.ts`; Bonnie, 2026-12-29: "just clicks"): dry clicks and knocks made in code, no files:
+  the countdown, coming out, each glitch, the bite, the floor going, each hop, the dive, the black hole, arriving. **Off until someone presses
+  a Sound button** (`SoundButton`, in the freeze and beside Hold still), only for that visit, silent while frozen, cut the moment
+  they get away. It follows "one sound at a time". Keep it clicks: no music, no voice, nothing cartoony.
   The carrot is pale steel with cyan leaves, never orange: he only wears cool colors.
   **He glitches; that's how he behaves**: he breaks on
   slanted lightning cuts and skips ahead, with a cyan ghost. Never scan lines or a

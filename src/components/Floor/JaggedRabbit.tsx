@@ -3,6 +3,7 @@ import { floor } from '../../content/floor'
 import { Rabbit } from '../Rabbit'
 import { Carrot, growCarrot } from './Carrot'
 import { RabbitRun, type Hang, type Point } from './RabbitRun'
+import { hush, rabbitSound } from './rabbitSound'
 import './JaggedRabbit.css'
 
 interface Props {
@@ -54,6 +55,7 @@ function Bait({ at }: { at: Point }) {
       document.documentElement.classList.remove('is-bait')
     }
   }, [])
+  useEffect(() => rabbitSound.tick(left), [left])
   const x = Math.min(Math.max(at.x, 24), window.innerWidth - 24)
   const y = Math.min(Math.max(at.y, 24), window.innerHeight - 24)
   return (
@@ -133,6 +135,7 @@ export function JaggedRabbit({ armed, idleRef, onChange, pick, hangRef, onDrop, 
     const escape = () => {
       if (mode !== 'run' || caughtRef.current) return
       caughtRef.current = true
+      hush()
       escapesRef.current += 1
     }
     const wake = () => {

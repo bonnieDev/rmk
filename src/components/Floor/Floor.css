@@ -121,6 +121,18 @@
   border: 0;
 }
 
+/* a phone puts them on two lines rather than off the edge */
+.floor__hud {
+  flex-wrap: wrap;
+  justify-content: center;
+  width: max-content;
+  max-width: calc(100vw - 16px);
+}
+
+.sound.is-on {
+  color: var(--rmk-go);
+}
+
 .floor__dot {
   width: 7px;
   height: 7px;

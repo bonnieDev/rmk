@@ -37,13 +37,13 @@ export interface ProjectStill {
   clip?: string
 }
 
-/** How a piece of work is sold, in numbered runs like prints (Litsteel) */
+/** How a piece of work is sold, in numbered runs like prints (Flyli) */
 export interface ProjectEditions {
   heading: string
   intro: string
   runs: { name: string; what: string; price: string }[]
   note: string
-  /** Adds the "make up your own" tool under it (Litsteel) */
+  /** Adds the "make up your own" tool under it (Flyli) */
   maker?: boolean
 }
 
@@ -362,9 +362,9 @@ export const projects: Project[] = [
     logoPalette: { ink: BASE, accents: [MARK.cyan, MARK.copper, MARK.pale] },
   },
   {
-    id: 'litsteel',
+    id: 'flyli',
     group: 'interfaces',
-    title: 'Litsteel',
+    title: 'Flyli',
     category: 'WEBSITE THEME',
     what: 'A website theme that runs on light',
     tagline:
@@ -393,8 +393,8 @@ export const projects: Project[] = [
       note: 'Each one comes with a numbered certificate. Nothing is on sale yet, and the prices are a first sketch.',
       maker: true,
     },
-    cover: '/projects/litsteel/cover.jpg',
-    demoEmbed: '/demos/litsteel.html',
+    cover: '/projects/flyli/cover.jpg',
+    demoEmbed: '/demos/flyli.html',
     links: [{ href: 'https://www.linkedin.com/in/rmksystems', label: 'Message me about licensing' }],
     logoPalette: { ink: BASE, accents: [MARK.cyan, MARK.copper, MARK.pale] },
   },

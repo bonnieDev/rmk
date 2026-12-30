@@ -6,7 +6,7 @@ const TILES = '.case'
 const ONCE = '.row, .entry__media, .portrait'
 
 /**
- * Litsteel: things switch on as they scroll into view.
+ * Flyli: things switch on as they scroll into view.
  *
  * Only what starts off screen is ever dimmed (`data-lit="0"`), so a sheet
  * never lands dark, and anything this misses is simply lit. Reduced motion

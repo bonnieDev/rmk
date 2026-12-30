@@ -30,7 +30,7 @@ const FEATURED = [
 ]
 /** One page together */
 const MORE = [
-  ['litsteel', '/projects/litsteel/cover.jpg'],
+  ['flyli', '/projects/flyli/cover.jpg'],
   ['otherly', '/projects/otherly/collections.jpg'],
   ['digital-decoder', '/projects/cases/digital-decoder.jpg'],
   ['bunny-anarchy', '/projects/bunny-anarchy/hero.jpg'],

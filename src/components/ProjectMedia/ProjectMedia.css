@@ -155,13 +155,13 @@
   min-height: 460px;
 }
 
-/* Litsteel keeps its controls on screen, phone included. */
-#work-litsteel .entry__frame {
+/* Flyli keeps its controls on screen, phone included. */
+#work-flyli .entry__frame {
   min-height: min(560px, calc(100vh - 156px));
 }
 
 /* its controls run along the bottom, so the label goes up top */
-#work-litsteel .entry__media-cap {
+#work-flyli .entry__media-cap {
   top: 12px;
   bottom: auto;
 }

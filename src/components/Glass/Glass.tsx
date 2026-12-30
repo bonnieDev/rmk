@@ -2,7 +2,7 @@ import { World, type WorldName } from '../World'
 import './Glass.css'
 
 /**
- * Litsteel's glass around a project's media: the project's own world in the rim, an
+ * Flyli's glass around a project's media: the project's own world in the rim, an
  * amber-lit edge outside and a cyan one inside. Goes first in a `.glass` box,
  * and never covers what's in it, so demos stay untouched. Decorative.
  */

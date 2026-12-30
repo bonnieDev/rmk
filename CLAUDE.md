@@ -273,7 +273,7 @@ as a bug, not a polish note.
   names and the buttons wind in, stretch and vanish, nearest first, and then you fall in. Same whether the rabbit takes you or you choose.
   **The whole site warps when the rabbit jumps** (`Warp.tsx`; Bonnie, 2026-12-30): one displacement filter on `.floor`,
   the Kinedic Drop's trick, bends everything on screen including the words and the rabbit. It starts the moment the rabbit appears
-  (42px), then the leap (26px), the bite (40px), small on each hop (14px, 0.7s), and biggest on the last jump in (70px, 1.7s). Tested in Chromium only.
+  (42px), then the leap (26px), the bite (40px), small on each hop (14px, 0.7s), and biggest on the last jump in (70px, 1.7s).
   **The name comes out with the rabbit** (`.run__name`): Bonnie's own lettering, black on a pale steel slab, until the floor drops.
   **Jagged Rabbit has no he or she in anything visitors see or hear** until Bonnie decides ("a girl, or I don't know"); use the name.
   The carrot is pale steel with cyan leaves, never orange: he only wears cool colors.
@@ -357,7 +357,7 @@ as a bug, not a polish note.
   Cher Bomba is music-led, so at minimum a text description is needed.
 - **Demos in general** were built as standalone pages. Audit each one for
   keyboard access, labels and contrast before calling it done.
-- **Safari:** the rabbit holes and Jagged Rabbit's run have only been tested in
-  Chromium (2026-12-29). Still to do in real Safari, on an iPad and an iPhone.
+- **Safari:** Bonnie watched Jagged Rabbit's whole run on the iPad and it ran smoothly
+  (2026-12-30). Still to do on an iPhone.
 
 When you fix a gap, move it to "already does".

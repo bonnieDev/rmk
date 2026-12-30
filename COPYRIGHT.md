@@ -6,6 +6,9 @@ This covers **Jagged Rabbit™** (the character, its drawing and its lettering) 
 **Jagged Rabbit Protocol**: the encounter published at rmk.systems, in which a visitor who
 holds still finds their cursor turned into a carrot and is carried down a rabbit hole.
 
+It also covers the **Kinedic Drop**, a separate work: the logo arrival in which one drop falls,
+the whole page ripples from the impact, and the logo rises out of it.
+
 The code is public to read. That is not permission to copy, reuse, sell or train on it.
 
 Not covered here: `public/bloom/`, which comes with its own license in each version's folder,

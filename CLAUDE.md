@@ -121,7 +121,7 @@ project that's in it, run `node scripts/portfolio-pdf.mjs` (the projects and pic
 at the top of that file). If either PDF's page count changes, change it in the panel too.
 
 **The claim** (2026-12-30): Bonnie claims Jagged Rabbit and the Jagged Rabbit Protocol. The notice is in the
-footer and in `COPYRIGHT.md`; keep both. Don't write "registered" or ® anywhere until it is.
+footer and in `COPYRIGHT.md`; keep both. The Kinedic Drop is claimed there too, as its own work, not part of the theme. Don't write "registered" or ® anywhere until it is.
 
 ## Words to keep off the site
 

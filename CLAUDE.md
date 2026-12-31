@@ -28,8 +28,9 @@ in that file, so change them when Home or About changes. It uses the same person
 for search results. The words-to-keep-off rules apply here too.
 Since 2026-12-30 it carries each project's whole brief (role, tools, problem, how it
 works, where it stands, editions, and every picture's alt text), and the build also
-writes the same words as Markdown to `/llms.txt`. `public/robots.txt` welcomes every
-crawler; `public/sitemap.xml` lists Home, /walls/, llms.txt, the live demos and the PDFs
+writes the same words as Markdown to `/llms.txt`. `public/robots.txt` blocks AI-training
+crawlers (GPTBot, ClaudeBot, Google-Extended, CCBot…; Bonnie, 2026-12-30) and welcomes
+search and AI reading tools; `public/sitemap.xml` lists Home, /walls/, llms.txt, the live demos and the PDFs
 (add a new demo page there). Never describe the rabbit or the hex Easter egg in either.
 Each demo page has a meta description (its project's tagline) and a canonical link;
 `skull-live.html` is a built copy from Otherly, so add them back if it's recopied.

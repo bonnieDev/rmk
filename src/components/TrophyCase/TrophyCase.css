@@ -271,10 +271,11 @@
 .shelves__cell--3 .case { --plate: 76px; }
 .shelves__cell--2 .case { --plate: 112px; }
 
+/* the project's name on its plate: Industry Inc Base, like the page titles (Bonnie, 2026-12-30) */
 .case__name {
   margin: 0;
-  font: 800 clamp(1.25rem, 2.6vw, 1.875rem) / 1 var(--rmk-font-display);
-  font-stretch: var(--rmk-display-stretch);
+  font: 400 clamp(1.25rem, 2.6vw, 1.875rem) / 1 var(--rmk-font-h1);
+  font-synthesis: none;
   text-transform: uppercase;
   color: var(--rmk-ink);
 }

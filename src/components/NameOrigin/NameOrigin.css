@@ -1,5 +1,7 @@
 .origin {
   padding-bottom: 0;
+  /* the letters size to this column, not the whole screen, so they never run past it */
+  container-type: inline-size;
 }
 
 .origin__line {
@@ -9,8 +11,10 @@
   display: flex;
   justify-content: space-between;
   margin-top: 20px;
-  overflow: hidden;
-  font: 900 10.6vw / 0.86 var(--rmk-font-display);
+  /* clip sideways only: the tight line height would otherwise shave the letters' tops and bottoms */
+  overflow-x: clip;
+  overflow-y: visible;
+  font: 900 10.6cqi / 0.86 var(--rmk-font-display);
   font-stretch: 62%;
   color: var(--rmk-ink);
 }
@@ -45,6 +49,6 @@
 @media (max-width: 640px) {
   .origin__line {
     flex-direction: column;
-    font-size: 27vw;
+    font-size: 27cqi;
   }
 }

@@ -7,6 +7,7 @@ import { Case, Shelves } from './components/TrophyCase'
 import { lead } from './content/cases'
 import { NameOrigin } from './components/NameOrigin'
 import { Rabbit } from './components/Rabbit'
+import { EmailLink } from './components/EmailLink'
 import { Lamp, useSheetLights } from './components/Lights'
 // Retired with the floor redesign (docs/FLOOR-CAMERA.md): the chalk
 // annotations, the changeover cue, the etched attractor and the shape field.
@@ -169,7 +170,7 @@ function HomeSheet({ live }: { live: boolean }) {
         meta={
           <>
             <span className="masthead__pip" aria-hidden="true" />
-            {liveCount} live · Ravenna OH
+            {projects.length} projects · {liveCount} live · Ravenna OH
           </>
         }
       />
@@ -281,6 +282,10 @@ function AboutSheet({ live }: { live: boolean }) {
             </figure>
             <dl className="prose-grid__spec">
               <div>
+                <dt>Availability</dt>
+                <dd>Open to new roles · Remote, hybrid or on-site · Open to relocating for the right role</dd>
+              </div>
+              <div>
                 <dt>Role</dt>
                 <dd>Visual designer · Art director · Creative technologist</dd>
               </div>
@@ -292,6 +297,30 @@ function AboutSheet({ live }: { live: boolean }) {
                 <dt>Depth</dt>
                 <dd>Art direction · Brand · Motion · Audio · Generative AI · Front-end · Agile · Root cause analysis</dd>
               </div>
+              <div>
+                <dt>Tools</dt>
+                <dd>
+                  React · TypeScript · Next.js · Three.js / React Three Fiber · WebGL · deck.gl · Supabase · Node.js ·
+                  Shopify OS 2.0 · Plain CSS · GA4 · WCAG 2.2 AA · After Effects · Claude Code · Gemini
+                </dd>
+              </div>
+              <div>
+                <dt>Contact</dt>
+                <dd className="prose-grid__links">
+                  <a href="/bonnie-remeika-resume.pdf" target="_blank" rel="noopener" onClick={() => track('resume_open')}>
+                    Résumé (PDF)<span className="visually-hidden"> (opens in a new tab)</span>
+                  </a>
+                  <EmailLink from="about facts" />
+                  <a
+                    href={LINKEDIN}
+                    target="_blank"
+                    rel="me noreferrer"
+                    onClick={() => track('contact_click', { from: 'about facts' })}
+                  >
+                    LinkedIn<span className="visually-hidden"> (opens in a new tab)</span>
+                  </a>
+                </dd>
+              </div>
             </dl>
           </div>
 
@@ -301,19 +330,30 @@ function AboutSheet({ live }: { live: boolean }) {
               can wear. A planner for people who hate calendars.
             </p>
             <p>
-              I started in print and darkrooms. Then the web showed up, and nobody was teaching it yet, so I taught
-              myself. I built my first website on Angelfire. I’ve spent 30 years like that: predict what’s coming next, put all my focus on it, and learn the
-              rest on the way down.
+              I started in print. In the late ’90s and early 2000s I made flyers for the Cleveland music scene, run
+              4-up and 8-up at Kinko’s. I learned the darkroom, then worked prepress as a union journeyman.
             </p>
             <p>
-              A lot of those years went into work where a wrong pixel was a real risk. That’s where I got picky. I
-              still am.
+              Then the web showed up, and nobody was teaching it yet, so I taught myself. I built my first site on
+              Angelfire, back when Borders was stacked with those bold “learn it in 24 hours” books. After that came
+              MySpace CSS, table layouts, IE6 and Firefox, Flash, and then the iPhone. I’ve spent 30 years like that:
+              predict what’s coming next, put all my focus on it, and learn the rest on the way down.
+            </p>
+            <p>
+              I ran my own studio as creative director, with four designers. Later I spent eight years in regulated
+              global pharma, where live had to match approved. A lot of those years went into work where a wrong pixel
+              was a real risk. That’s where I got picky. I still am.
+            </p>
+            <p>
+              I work in agile. When something breaks, I ask why five times. When something is new, I go back to first
+              principles.
             </p>
             <p>
               Now I build with AI. I bring the idea, the eye and the standards, and I don’t stop until it’s right.
               There’s no degree for this one either.
             </p>
             <p>I design it. I build it. If I don’t know how yet, give me a minute.</p>
+            <p>I care about details most people will never notice. I put them there for the ones who will.</p>
             <p className="prose__close">Look closely. I don’t explain everything.</p>
           </div>
         </div>
@@ -349,17 +389,6 @@ function AboutSheet({ live }: { live: boolean }) {
               I’ll ask to see it early. I think by looking, and I’d rather react to something real than talk about
               something perfect.
             </p>
-            <p>
-              I was here for waterfall. When everyone started asking “are you waterfall or agile?”, I thought it was a
-              silly question. Then I was properly trained in agile, working with a team of great engineers, and it won
-              me over. It’s how I like to work: make a piece, show it, fix it, go again.
-            </p>
-            <p>
-              When something breaks, I ask why. Then I ask why again. I’m all about the five whys, and I’ve had a lot
-              of training in root cause analysis, so I fix the cause and not just the symptom. When something is new, I
-              go back to first principles: what do we know is true, and what can we build from there?
-            </p>
-            <p>I care about details most people will never notice. I put them there for the ones who will.</p>
             <p>I won’t hand you an idea and disappear. I design and I build, so I know what I’m asking for.</p>
             <p>You’ll make something you didn’t know you could. That’s the part I like best.</p>
           </div>

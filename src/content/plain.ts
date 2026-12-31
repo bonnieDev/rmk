@@ -19,7 +19,7 @@ const INTRO = [
   'I work on both sides of the line between design and engineering, and I don’t hand off in the middle.',
 ]
 const ABOUT = [
-  'Visual designer, art director and creative technologist. Art direction, brand, motion, audio, generative AI, front-end, agile and root cause analysis. 30 years of work and 8 provisional patents. Open to new roles.',
+  'Visual designer, art director and creative technologist. Art direction, brand, motion, audio, generative AI, front-end, agile and root cause analysis. 30 years of work and 8 provisional patents. Open to new roles: remote, hybrid or on-site, and open to relocating for the right role.',
   'I design it. I build it. If I don’t know how yet, give me a minute.',
 ]
 

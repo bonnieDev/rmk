@@ -401,6 +401,21 @@
   color: var(--rmk-ink-2);
 }
 
+/* résumé, email and LinkedIn: one per line, each a full-size target */
+.prose-grid__links {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+}
+
+.prose-grid__links a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  color: var(--rmk-amber);
+  text-underline-offset: 3px;
+}
+
 .prose {
   display: flex;
   flex-direction: column;

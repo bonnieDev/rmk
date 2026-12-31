@@ -20,31 +20,32 @@ export function useSheetLights(ref: RefObject<HTMLElement | null>, live: boolean
 
     const els = [...root.querySelectorAll<HTMLElement>(`${TILES}, ${ONCE}`)]
     const seen = new Set<Element>()
-    const io = new IntersectionObserver(
-      (entries) => {
-        // a few arriving together come on one after another
-        let n = 0
-        for (const e of entries) {
-          const el = e.target as HTMLElement
-          const first = !seen.has(el)
-          seen.add(el)
-          if (e.isIntersecting) {
-            if (el.dataset.lit === '0') {
-              el.style.setProperty('--lit-delay', `${Math.min(n++, 6) * 90}ms`)
-              el.dataset.lit = '1'
-            }
-            if (!el.matches(TILES)) io.unobserve(el)
-          } else if (first || el.matches(TILES)) {
-            el.dataset.lit = '0'
+    const onEntries = (entries: IntersectionObserverEntry[], io: IntersectionObserver) => {
+      // a few arriving together come on one after another
+      let n = 0
+      for (const e of entries) {
+        const el = e.target as HTMLElement
+        const first = !seen.has(el)
+        seen.add(el)
+        if (e.isIntersecting) {
+          if (el.dataset.lit === '0') {
+            el.style.setProperty('--lit-delay', `${Math.min(n++, 6) * 90}ms`)
+            el.dataset.lit = '1'
           }
+          if (!el.matches(TILES)) io.unobserve(el)
+        } else if (first || el.matches(TILES)) {
+          el.dataset.lit = '0'
         }
-      },
-      // on screen: clear of the 72px bar and a little way up from the bottom
-      { root, rootMargin: '-72px 0px -8% 0px', threshold: 0.1 },
-    )
-    els.forEach((el) => io.observe(el))
+      }
+    }
+    // text and demos: on screen, clear of the 72px bar and a little way up from the bottom
+    const once = new IntersectionObserver(onEntries, { root, rootMargin: '-72px 0px -8% 0px', threshold: 0.1 })
+    // trophy cases: just before they come up from the bottom, so they arrive already warming up
+    const tiles = new IntersectionObserver(onEntries, { root, rootMargin: '-72px 0px 12% 0px', threshold: 0 })
+    els.forEach((el) => (el.matches(TILES) ? tiles : once).observe(el))
     return () => {
-      io.disconnect()
+      once.disconnect()
+      tiles.disconnect()
       els.forEach((el) => {
         delete el.dataset.lit
         el.style.removeProperty('--lit-delay')

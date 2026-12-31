@@ -37,13 +37,11 @@
 /* --- Pictures: off, then a lamp warming up (one dip, no strobe) --- */
 
 [data-lit='0'] > img,
-.case[data-lit='0'] .case__stage,
 .entry__media[data-lit='0'] > * {
   opacity: 0.22;
 }
 
 [data-lit='1'] > img,
-.case[data-lit='1'] .case__stage,
 .entry__media[data-lit='1'] > * {
   animation: lw-lamp-on 900ms var(--lw-ease) var(--lit-delay, 0ms) backwards;
 }
@@ -53,6 +51,23 @@
   0% { opacity: 0.22; }
   22% { opacity: 0.8; }
   34% { opacity: 0.4; }
+}
+
+/* Trophy cases rest brighter, so the picture and its name are recognizable
+   as they come in, and they light up just before they're on screen
+   (useSheetLights). Same warm-up, one dip, no strobe. */
+.case[data-lit='0'] .case__stage {
+  opacity: 0.55;
+}
+
+.case[data-lit='1'] .case__stage {
+  animation: lw-case-on 900ms var(--lw-ease) var(--lit-delay, 0ms) backwards;
+}
+
+@keyframes lw-case-on {
+  0% { opacity: 0.55; }
+  22% { opacity: 0.95; }
+  34% { opacity: 0.7; }
 }
 
 /* the light spills out of the box as it comes on */

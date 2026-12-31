@@ -185,7 +185,8 @@ without asking.
 | `nav_click` | `section` | Masthead navigation |
 | `resume_open` | `from` (`briefcase`, or none for the link on About) | Résumé link |
 | `portfolio_open` | `from` (`briefcase`) | Mini portfolio PDF |
-| `contact_click` | `from` (briefcase / manifest / record / footer / deals room / walls / `project: <id>` for a project's LinkedIn button, e.g. Tripwire's case-study request, Flyli's licensing) | Any "contact me on LinkedIn" link. LinkedIn is the only contact on the site: no email, no phone |
+| `contact_click` | `from` (briefcase / manifest / record / footer / deals room / walls / `project: <id>` for a project's LinkedIn button, e.g. Tripwire's case-study request, Flyli's licensing) | Any "contact me on LinkedIn" link. No phone on the site |
+| `email_click` | `from` (`about facts`) | Bonnie's email link (`src/components/EmailLink`, 2026-12-30). The address is put together in the browser so harvesters can't read it: never write it whole in HTML, `plain.ts`, llms.txt or JSON-LD, and never send it in an event |
 | `video_sound_on` | `video` | Sound toggled on |
 | `video_progress` | `video`, `percent` (25/50/75/100) | Watched with sound to that point |
 | `song_play` / `song_complete` | `demo`, `song_title` | Listening Room; Color Dance (a visitor's own song is always `own song`, never its name) |

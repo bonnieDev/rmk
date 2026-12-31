@@ -273,9 +273,9 @@ function AboutSheet({ live }: { live: boolean }) {
             <figure className="portrait">
               <img
                 src="/bonnie-remeika.jpg"
-                alt="Portrait of Bonnie Caroline Remeika: shoulder-length wavy light-brown hair with bangs, a soft smile, and a black top, in a bright office."
-                width={640}
-                height={1009}
+                alt="Portrait of Bonnie Caroline Remeika: wavy, shoulder-length blonde hair with darker roots, black rectangular glasses, pink lipstick and a soft smile, in a black V-neck top against a blurred teal background."
+                width={1000}
+                height={1000}
                 loading="lazy"
                 decoding="async"
               />

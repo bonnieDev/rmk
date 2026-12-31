@@ -67,13 +67,15 @@
   gap: 28px;
 }
 
+/* Wayfinding reads first (Bonnie, 2026-12-30): Index, About and Hiring? are
+   in the reading face, bigger and spaced, the same on every device; the
+   display fonts stay on headings */
 .masthead__nav button {
   padding: 14px 0;
   border: 0;
   background: none;
-  font: 800 15px / 1 var(--rmk-font-display);
-  font-stretch: var(--rmk-display-stretch);
-  letter-spacing: 0.03em;
+  font: 600 17px / 1 var(--rmk-font-body);
+  letter-spacing: 0.08em;
   text-transform: uppercase;
   color: var(--rmk-ink);
   cursor: pointer;
@@ -86,8 +88,9 @@
 /* the page you're on: a line under it, not only a color */
 .masthead__nav button[aria-current='page'] {
   text-decoration: underline;
-  text-decoration-thickness: 2px;
-  text-underline-offset: 6px;
+  text-decoration-color: var(--rmk-amber);
+  text-decoration-thickness: 3px;
+  text-underline-offset: 8px;
 }
 
 .masthead__right {
@@ -140,6 +143,6 @@
   }
 
   .masthead__nav button {
-    font-size: 13px;
+    font-size: 15px;
   }
 }

@@ -13,9 +13,9 @@
   padding: 0;
   border: 0;
   background: none;
-  font: 800 15px / 1 var(--rmk-font-display);
-  font-stretch: var(--rmk-display-stretch);
-  letter-spacing: 0.03em;
+  /* reads like the rest of the wayfinding (SheetMast.css) */
+  font: 600 17px / 1 var(--rmk-font-body);
+  letter-spacing: 0.08em;
   text-transform: uppercase;
   color: var(--rmk-ink);
   cursor: pointer;

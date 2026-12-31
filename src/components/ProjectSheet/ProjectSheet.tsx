@@ -36,6 +36,7 @@ export function ProjectSheet({ project, num, next, live }: ProjectSheetProps) {
   return (
     <div ref={pageRef} className="psheet-page" id={`work-${project.id}`} data-section={title}>
       <SheetMast
+        page="project"
         meta={
           <>
             {num} / {project.category}

@@ -1,7 +1,7 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react'
 import { Floor, useFloor, type FloorSheet } from './components/Floor'
 import { ProjectSheet } from './components/ProjectSheet'
-import { MastMark, SheetMast } from './components/SheetMast'
+import { pendingIndex, SheetMast } from './components/SheetMast'
 import { fullTitleOf } from './components/ProjectMedia'
 import { Case, Shelves } from './components/TrophyCase'
 import { lead } from './content/cases'
@@ -139,6 +139,13 @@ function HomeSheet({ live }: { live: boolean }) {
   const leadRef = useRef<HTMLDivElement>(null)
   useSheetLights(leadRef, live)
   const liveCount = projects.filter((p) => p.status.live).length
+  // Index from another page's header: once Home is the page in focus, go to the index
+  useEffect(() => {
+    if (!live || !pendingIndex.current) return
+    pendingIndex.current = false
+    const t = window.setTimeout(() => scrollTo('index'), 60)
+    return () => window.clearTimeout(t)
+  }, [live])
 
   const scrollTo = (id: string) => {
     track('nav_click', { section: id })
@@ -152,37 +159,13 @@ function HomeSheet({ live }: { live: boolean }) {
   return (
     <div id="top">
       <SheetMast
-        left={
-          // Home is the top of the site: the mark takes you to the top of the page
-          <button
-            type="button"
-            className="masthead__back"
-            onClick={() => {
-              setTaps((n) => n + 1)
-              scrollTo('top')
-            }}
-          >
-            <MastMark taps={taps} />
-            <span className="visually-hidden">rmk.systems</span>
-            <span className="visually-hidden">, back to top</span>
-          </button>
-        }
-        nav={
-          <>
-            <button type="button" onClick={() => scrollTo('index')}>
-              Index
-            </button>
-            <button
-              type="button"
-              onClick={() => {
-                track('nav_click', { section: 'about' })
-                go('about')
-              }}
-            >
-              About
-            </button>
-          </>
-        }
+        page="home"
+        taps={taps}
+        onTop={() => {
+          setTaps((n) => n + 1)
+          scrollTo('top')
+        }}
+        onIndex={() => scrollTo('index')}
         meta={
           <>
             <span className="masthead__pip" aria-hidden="true" />
@@ -275,7 +258,7 @@ function AboutSheet({ live }: { live: boolean }) {
   useSheetLights(topRef, live)
   return (
     <>
-      <SheetMast meta="About · Record" />
+      <SheetMast page="about" meta="About · Record" />
 
       <section id="about" className="about" aria-labelledby="about-title">
         <h1 ref={topRef} className="psheet__title about__title" id="about-title" tabIndex={-1}>

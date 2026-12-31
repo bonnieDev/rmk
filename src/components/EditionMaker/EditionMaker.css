@@ -13,8 +13,8 @@
 
 .maker .maker__controls h3 {
   margin: 0 0 6px;
-  font: 900 clamp(2.6rem, 6vw, 4.2rem) / 0.92 var(--rmk-font-display);
-  font-stretch: var(--rmk-display-stretch);
+  font: 400 clamp(2.6rem, 6vw, 4.2rem) / 0.92 var(--rmk-font-h3);
+  font-synthesis: none;
   text-transform: uppercase;
   color: var(--rmk-amber);
 }

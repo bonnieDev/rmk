@@ -68,6 +68,14 @@
   /* --- Typography. HAUS Sans has no web font on the site yet, so 
      condensed Archivo stands in until its files are added. --- */
   --rmk-font-display: "HAUS Sans", "Industry Inc", Archivo, Inter, "Helvetica Neue", Helvetica, Arial, sans-serif;
+  /* Headings in Industry Inc (Bonnie, 2026-12-30), from her Adobe Fonts web
+     project (index.html). h1 is always Base; h2 and h3 get its other styles
+     (3d, bevel, bevel-fill, cutline, detail, in-n-out, inline, inline-stroke,
+     outline, stencil: swap one here). Industry has one weight, so these set
+     weight 400 and never fake a bold. Small mono labels stay Space Mono. */
+  --rmk-font-h1: "industry-inc-base", Archivo, Inter, "Helvetica Neue", Arial, sans-serif;
+  --rmk-font-h2: "industry-inc-inline", "industry-inc-base", Archivo, Inter, "Helvetica Neue", Arial, sans-serif;
+  --rmk-font-h3: "industry-inc-stencil", "industry-inc-base", Archivo, Inter, "Helvetica Neue", Arial, sans-serif;
   --rmk-font-body: Inter, -apple-system, BlinkMacSystemFont, "Helvetica Neue", Arial, sans-serif;
   --rmk-font-mono: "Space Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
 

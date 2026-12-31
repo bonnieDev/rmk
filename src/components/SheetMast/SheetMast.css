@@ -22,8 +22,7 @@
   min-width: 0;
 }
 
-/* The chunky mark is on every sheet, and the control it sits in says
-   where it goes: "Back to Kitty & Pip", or the top of Home. */
+/* The chunky mark is on every sheet: it goes Home (on Home, to the top) */
 .masthead__back {
   display: inline-flex;
   align-items: center;
@@ -63,30 +62,6 @@
     var(--lw-void);
 }
 
-.masthead__back-label {
-  padding-right: 10px;
-  overflow: hidden;
-  white-space: nowrap;
-  text-overflow: ellipsis;
-  font: 800 15px / 1 var(--rmk-font-display);
-  font-stretch: var(--rmk-display-stretch);
-  letter-spacing: 0.03em;
-  text-transform: uppercase;
-  color: var(--rmk-ink);
-}
-
-.masthead__back-to {
-  color: var(--rmk-ink-muted);
-}
-
-/* only where a pointer really hovers; on touch it would stick */
-@media (hover: hover) {
-  .masthead__back:hover .masthead__back-label,
-  .masthead__back:hover .masthead__back-to {
-    color: var(--rmk-go);
-  }
-}
-
 .masthead__nav {
   display: flex;
   gap: 28px;
@@ -106,6 +81,13 @@
 
 .masthead__nav button:hover {
   color: var(--rmk-go);
+}
+
+/* the page you're on: a line under it, not only a color */
+.masthead__nav button[aria-current='page'] {
+  text-decoration: underline;
+  text-decoration-thickness: 2px;
+  text-underline-offset: 6px;
 }
 
 .masthead__right {
@@ -128,28 +110,6 @@
   letter-spacing: 0.1em;
   text-transform: uppercase;
   color: var(--rmk-ink-muted);
-}
-
-/* the destination can wait; "Back" can't. Screen readers still get all of it. */
-@media (max-width: 1080px) {
-  .masthead__back-to {
-    position: absolute;
-    width: 1px;
-    height: 1px;
-    overflow: hidden;
-    clip-path: inset(50%);
-  }
-}
-
-/* the narrowest phones say "Above" */
-@media (max-width: 374px) {
-  .masthead__long {
-    position: absolute;
-    width: 1px;
-    height: 1px;
-    overflow: hidden;
-    clip-path: inset(50%);
-  }
 }
 
 @media (max-width: 720px) {
@@ -179,7 +139,6 @@
     height: calc(var(--mast-h) - 10px);
   }
 
-  .masthead__back-label,
   .masthead__nav button {
     font-size: 13px;
   }

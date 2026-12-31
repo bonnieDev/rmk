@@ -47,7 +47,8 @@
   gap: 14px;
   margin-top: 18px;
   max-width: 22ch;
-  font: 800 clamp(var(--rmk-type-5), 6vw, 5.5rem) / 0.96 var(--rmk-font-display);
+  font: 400 clamp(var(--rmk-type-5), 6vw, 5.5rem) / 0.96 var(--rmk-font-h1);
+  font-synthesis: none;
   font-stretch: var(--rmk-display-stretch);
   letter-spacing: var(--rmk-display-track);
   text-transform: uppercase;
@@ -153,9 +154,8 @@
 .psheet__editions h2,
 .psheet__book h2 {
   margin: 0 0 12px;
-  font-size: clamp(26px, 3.4vw, 40px);
-  font-weight: 800;
-  line-height: 1.05;
+  font: 400 clamp(26px, 3.4vw, 40px) / 1.05 var(--rmk-font-h2);
+  font-synthesis: none;
   text-transform: uppercase;
 }
 
@@ -198,8 +198,8 @@
 
 .psheet__editions h3 {
   margin: 0;
-  font-size: 21px;
-  font-weight: 800;
+  font: 400 21px / 1.15 var(--rmk-font-h3);
+  font-synthesis: none;
 }
 
 .psheet__editions li p {

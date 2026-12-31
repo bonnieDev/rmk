@@ -143,7 +143,7 @@ export const plainHead = () => `<script>document.documentElement.classList.add('
       .js #plain { display: none; }
       html:not(.js) body { background: var(--lw-void, #020408); }
       #plain { max-width: 44rem; margin: 0 auto; padding: 48px 20px; color: var(--lw-text, #f8fafc); background: var(--lw-void, #020408); font: 17px/1.6 Inter, system-ui, sans-serif; }
-      #plain :is(h1, h2, h3, h4) { font-family: Archivo, Impact, sans-serif; font-stretch: 62%; font-weight: 800; text-transform: uppercase; letter-spacing: 0.02em; line-height: 1.05; }
+      #plain :is(h1, h2, h4) { font-family: "industry-inc-base", Archivo, Impact, sans-serif; font-weight: 400; font-synthesis: none; text-transform: uppercase; letter-spacing: 0.02em; line-height: 1.05; }
       #plain h1 { font-size: 2.5rem; }
       #plain h2 { font-size: 1.75rem; border-top: 1px solid var(--lw-border, rgba(255,255,255,.14)); padding-top: 24px; }
       #plain h3 { font: 700 0.8rem/1.4 'Space Mono', ui-monospace, monospace; letter-spacing: 0.12em; text-transform: uppercase; color: var(--lw-text-muted, #94a3b8); }

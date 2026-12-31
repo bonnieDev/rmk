@@ -88,7 +88,8 @@
 .pov {
   position: relative;
   padding-left: clamp(22px, 2.6vw, 36px);
-  font: 800 clamp(3rem, 5vw, 4.5rem) / 0.96 var(--rmk-font-display);
+  font: 400 clamp(3rem, 5vw, 4.5rem) / 0.96 var(--rmk-font-h1);
+  font-synthesis: none;
   font-stretch: var(--rmk-display-stretch);
   letter-spacing: var(--rmk-display-track);
   text-transform: uppercase;
@@ -428,10 +429,9 @@
 
 .section__title {
   margin-top: 14px;
-  font: 800 var(--rmk-type-5) / 1 var(--rmk-font-display);
-  font-stretch: var(--rmk-display-stretch);
+  font: 400 var(--rmk-type-5) / 1 var(--rmk-font-h2);
+  font-synthesis: none;
   text-transform: uppercase;
-  text-shadow: var(--lw-fringe);
   letter-spacing: var(--rmk-display-track);
   color: var(--rmk-ink);
 }
@@ -479,8 +479,8 @@
 }
 
 .tries__title {
-  font: 800 var(--rmk-type-3) / 1.1 var(--rmk-font-display);
-  font-stretch: var(--rmk-display-stretch);
+  font: 400 var(--rmk-type-3) / 1.1 var(--rmk-font-h3);
+  font-synthesis: none;
   text-transform: uppercase;
   color: var(--rmk-amber);
 }

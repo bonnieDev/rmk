@@ -265,7 +265,7 @@ function AboutSheet({ live }: { live: boolean }) {
         <h1 ref={topRef} className="psheet__title about__title" id="about-title" tabIndex={-1}>
           <span className="psheet__name">Bonnie Caroline Remeika</span>
           <span className="visually-hidden">: </span>
-          <span className="psheet__what">I make things that didn’t exist until I wanted them to.</span>
+          <span className="psheet__what">I design systems that scale—and build the interfaces that bring them to life.</span>
         </h1>
 
         <div className="prose-grid">

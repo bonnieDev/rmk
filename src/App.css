@@ -217,16 +217,6 @@
    INDEX — every project is a row; a row is a way onto the floor
    ========================================================= */
 
-.index__head {
-  display: flex;
-  flex-wrap: wrap;
-  justify-content: space-between;
-  align-items: center;
-  gap: 8px 24px;
-  padding: 28px var(--rmk-sheet-pad);
-  border-top: 1px solid var(--rmk-line);
-}
-
 /* The index runs in three parts: complex interfaces, accessibility, creative */
 .index__group-title {
   /* a cut-corner tab, like the panel titles on a console */

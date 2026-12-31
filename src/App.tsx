@@ -191,11 +191,11 @@ function HomeSheet({ live }: { live: boolean }) {
       </section>
 
       <section id="index" className="index" aria-labelledby="index-title">
-        <div className="index__head">
-          <h2 className="label" id="index-title">
-            The work
-          </h2>
-        </div>
+        {/* no visible heading block: the work starts straight after the hero (Bonnie, 2026-12-30);
+            screen readers still get the heading over the three groups */}
+        <h2 className="visually-hidden" id="index-title">
+          The work
+        </h2>
         {projectGroups.map((g) => (
           <div className="index__group" key={g.id}>
             <h3 className="index__group-title" id={`index-${g.id}`}>

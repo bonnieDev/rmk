@@ -129,6 +129,8 @@ header; never beside the mark. Esc or a press elsewhere closes it, and Jagged Ra
 open. The portfolio is `public/bonnie-remeika-portfolio.pdf`, made from `projects.ts`: after changing a
 project that's in it, run `node scripts/portfolio-pdf.mjs` (the projects and pictures are listed
 at the top of that file). If either PDF's page count changes, change it in the panel too.
+Print it with a current Chrome (Playwright's `channel: 'chrome'`): an older bundled Chromium
+(Skia m130) stores the photos uncompressed and the file grows from about 1.5 MB to 9.6 MB.
 
 **The claim** (2026-12-30): Bonnie claims Jagged Rabbit and the Jagged Rabbit Protocol. The notice is in the
 footer and in `COPYRIGHT.md`; keep both. The Kinedic Drop is claimed there too, as its own work, not part of the theme. Don't write "registered" or ® anywhere until it is.

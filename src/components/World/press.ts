@@ -58,7 +58,7 @@ function start(): boolean {
   return true
 }
 
-function useWorld(g: WebGLRenderingContext, name: WorldName): boolean {
+function selectWorld(g: WebGLRenderingContext, name: WorldName): boolean {
   let p = programs.get(name)
   if (p === undefined) {
     const prog = g.createProgram()!
@@ -126,7 +126,7 @@ function draw(it: Item, t: number): boolean {
   const w = canvas.offsetWidth
   const h = canvas.offsetHeight
   if (!w || !h) return false
-  if (!useWorld(gl, it.world)) return false
+  if (!selectWorld(gl, it.world)) return false
   // only the sticker prints the picture itself
   if (it.world === 'sticker') texture(it)
   // hold the first frame until the picture is here to print

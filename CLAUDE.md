@@ -31,6 +31,10 @@ works, where it stands, editions, and every picture's alt text), and the build a
 writes the same words as Markdown to `/llms.txt`. `public/robots.txt` welcomes every
 crawler; `public/sitemap.xml` lists Home, /walls/, llms.txt, the live demos and the PDFs
 (add a new demo page there). Never describe the rabbit or the hex Easter egg in either.
+Each demo page has a meta description (its project's tagline) and a canonical link;
+`skull-live.html` is a built copy from Otherly, so add them back if it's recopied.
+ChatGPT's "Forbidden. Calls to this URL are not allowed" is its own browsing limit, not
+the site: every crawler gets 200 (checked 2026-12-30).
 
 ## Active feature: the floor and the rabbit holes
 Read docs/FLOOR-CAMERA.md before touching the homepage, project pages, routing, or global styles.

@@ -278,7 +278,7 @@ as a bug, not a polish note.
   1.7s like the Kinedic Drop's ripple), and dives headfirst down one (a project you haven't seen yet).
   **The first time in a visit, the fall freezes halfway** (`Limbo.tsx`; Bonnie's idea, 2026-12-30), like someone hit pause:
   the page, the ripple, the pieces of floor and the rabbit (mid-leap, mid-glitch) all stop on the same frame and the color drains.
-  Nothing may move there. It says "This is what just happened to you.", who Jagged Rabbit is (loves carrots) and
+  Nothing may move there. It says Bonnie's copy (2026-12-31: "FUN IN ANY ACCENT!", "Never go full carrot.", who Jagged Rabbit is) and
   **the rules of the game**. It waits until they choose Keep falling (everything resumes from that frame)
   or Take me back up (Esc); no timer. After that the rabbit takes them straight down.
   It takes its 18 seconds from `floor.ts`; this is the one place the site explains the rabbit.

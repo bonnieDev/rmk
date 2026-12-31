@@ -76,20 +76,23 @@ export function Limbo({ onDrop, onUp }: Props) {
           </svg>
           00:{floor.idleMs / 1000}
         </p>
+        <p className="label">FUN IN ANY ACCENT!</p>
         <h2 id="limbo-title" tabIndex={-1}>
-          This is what just happened to you.
+          Never go full carrot.
         </h2>
-        <p>
-          You held still too long, and your cursor turned into a carrot. Jagged Rabbit loves carrots. So Jagged Rabbit
-          came and got you.
-        </p>
+        <p>You held still too long, your cursor sprouted greens, and Jagged Rabbit smelled dinner.</p>
         <h3>Who’s Jagged Rabbit?</h3>
-        <p>The one in the corner of every page. Glitches, can’t sit still, can’t resist a carrot.</p>
-        <h3>The rules</h3>
+        <p>The corner-edge glitch with Felix eyes and zero impulse control around root vegetables.</p>
         <ul>
-          <li>Hold still for {floor.idleMs / 1000} seconds and you’re holding a carrot.</li>
-          <li>Move before it’s ripe and you get away.</li>
-          <li>Too late? Down a rabbit hole you go, somewhere you haven’t been.</li>
+          <li>
+            <strong>{floor.idleMs / 1000}s still:</strong> Carrot armed.
+          </li>
+          <li>
+            <strong>Flick early:</strong> You keep your skin.
+          </li>
+          <li>
+            <strong>Stay put:</strong> Down the hole to somewhere you haven’t been.
+          </li>
         </ul>
         <div className="limbo__ways">
           <button type="button" className="pill limbo__go" onClick={onDrop}>

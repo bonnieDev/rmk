@@ -67,7 +67,10 @@
 
   /* --- Typography. HAUS Sans has no web font on the site yet, so 
      condensed Archivo stands in until its files are added. --- */
-  --rmk-font-display: "HAUS Sans", "Industry Inc", Archivo, Inter, "Helvetica Neue", Helvetica, Arial, sans-serif;
+  /* No "Industry Inc" here: on a Mac with it activated in Creative Cloud, the
+     browser picked one of its outline styles and that Mac saw a different site
+     (2026-12-30). Industry comes only from the web project, by style name. */
+  --rmk-font-display: "HAUS Sans", Archivo, Inter, "Helvetica Neue", Helvetica, Arial, sans-serif;
   /* Headings in Industry Inc (Bonnie, 2026-12-30), from her Adobe Fonts web
      project (index.html). h1 is always Base; h2 and h3 get its other styles
      (3d, bevel, bevel-fill, cutline, detail, in-n-out, inline, inline-stroke,

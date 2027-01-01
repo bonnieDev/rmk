@@ -63,10 +63,11 @@ export interface ProjectStatus {
 }
 
 /** Which part of the index a project sits in, in this order */
-export type ProjectGroup = 'interfaces' | 'access' | 'creative'
+export type ProjectGroup = 'interfaces' | 'themes' | 'access' | 'creative'
 
 export const projectGroups: { id: ProjectGroup; label: string }[] = [
   { id: 'interfaces', label: 'Complex interfaces' },
+  { id: 'themes', label: 'Themes' },
   { id: 'access', label: 'Accessibility' },
   { id: 'creative', label: 'Creative work' },
 ]
@@ -362,8 +363,38 @@ export const projects: Project[] = [
     logoPalette: { ink: BASE, accents: [MARK.cyan, MARK.copper, MARK.pale] },
   },
   {
-    id: 'flyli',
+    id: 'camel-symbolic-airlock',
     group: 'interfaces',
+    title: 'CaMeL Symbolic',
+    titleEm: 'Airlock',
+    category: 'AI SAFETY',
+    what: 'A stop-and-ask step for AI agents',
+    tagline:
+      'When a request to an AI agent could mean more than one thing, it stops and asks. No tool runs until a person picks what they meant.',
+    role: 'Concept · Design direction · Built with Gemini and Claude',
+    pipeline: ['TypeScript', 'Model Context Protocol', 'Node.js', 'React'],
+    status: { label: 'Open-source prototype', accent: 'coral' },
+    year: '2026',
+    brief: {
+      problem:
+        'Ordinary words are overloaded. “Clean the staging folder” can mean archive, deduplicate or delete, and an AI agent picks a likely meaning the person never pictured. Most agent security guards against outside attackers. This asks what happens when the request is honest but unclear.',
+      pipeline:
+        'Two layers sit between a plain-language request and a tool call. A vague request stops and offers clear choices, and nothing runs until a person picks one. That choice is signed, so text an AI reads along the way can suggest an action but can’t authorize one. It borrows the idea of trusted control flow from CaMeL (Google DeepMind and ETH Zurich) as a much simpler sketch, and isn’t affiliated with its authors.',
+      milestone: 'Design prototype, open source under MIT, with tests over a real MCP connection. Not security-audited yet.',
+    },
+    stills: [
+      {
+        src: '/projects/camel-symbolic-airlock/logo.jpg',
+        caption: 'The airlock mark',
+        alt: 'The CaMeL Symbolic Airlock logo: an amber camel standing in front of a round steel vault door with a locking wheel at its center, on a dark grid.',
+      },
+    ],
+    links: [{ href: 'https://github.com/bonnieDev/camel-symbolic-airlock', label: 'See the code on GitHub' }],
+    logoPalette: { ink: BASE, accents: [MARK.copper, MARK.cyan, MARK.pale] },
+  },
+  {
+    id: 'flyli',
+    group: 'themes',
     title: 'Flyli',
     category: 'WEBSITE THEME',
     what: 'A website theme that runs on light',
@@ -399,33 +430,39 @@ export const projects: Project[] = [
     logoPalette: { ink: BASE, accents: [MARK.cyan, MARK.copper, MARK.pale] },
   },
   {
-    id: 'camel-symbolic-airlock',
-    group: 'interfaces',
-    title: 'CaMeL Symbolic',
-    titleEm: 'Airlock',
-    category: 'AI SAFETY',
-    what: 'A stop-and-ask step for AI agents',
+    id: 'velvet-risograph',
+    group: 'themes',
+    title: 'Velvet Risograph',
+    category: 'PRINT & SCREEN THEME',
+    what: 'A print and screen theme where black ink holds neon together',
     tagline:
-      'When a request to an AI agent could mean more than one thing, it stops and asks. No tool runs until a person picks what they meant.',
-    role: 'Concept · Design direction · Built with Gemini and Claude',
-    pipeline: ['TypeScript', 'Model Context Protocol', 'Node.js', 'React'],
-    status: { label: 'Open-source prototype', accent: 'coral' },
+      'Loud cyan, magenta and yellow plates, locked in by velvety black and a coarse grain. Made for posters, zines and screens.',
+    role: 'Concept · Art direction · Design system · Print design · Demo built with Claude Code',
+    pipeline: ['CSS tokens', 'Flat plates + halftone', 'Grain overlay', 'Print CSS', 'WCAG 2.2 AA'],
+    status: { label: 'Live demo', accent: 'magenta', live: true },
     year: '2026',
     brief: {
       problem:
-        'Ordinary words are overloaded. “Clean the staging folder” can mean archive, deduplicate or delete, and an AI agent picks a likely meaning the person never pictured. Most agent security guards against outside attackers. This asks what happens when the request is honest but unclear.',
+        'Most high-key neon palettes fail on screen because the colors vibrate against each other and lose legibility. I wanted one that holds up on screen and on paper, and translates physical risograph and zine print mechanics into reusable tokens.',
       pipeline:
-        'Two layers sit between a plain-language request and a tool call. A vague request stops and offers clear choices, and nothing runs until a person picks one. That choice is signed, so text an AI reads along the way can suggest an action but can’t authorize one. It borrows the idea of trusted control flow from CaMeL (Google DeepMind and ETH Zurich) as a much simpler sketch, and isn’t affiliated with its authors.',
-      milestone: 'Design prototype, open source under MIT, with tests over a real MCP connection. Not security-audited yet.',
+        'Anchor black (#0B0A0D) is a structural keyplate. Thick black outlines and solid anchor blocks act like lead came in stained glass, locking in figure-ground separation so cyan (#18D2F5), magenta (#F25CA2) and yellow (#F7E34C) stay sharp and readable. Text on a neon plate is always anchor black, every pairing passes WCAG AA contrast (cyan 10.89:1, magenta 6.42:1, yellow 15.09:1), and two neon plates never touch without black between them. Instead of smooth digital gradients: flat fills, halftone texture, an optional 1.5 px registration offset, and a monochrome grain pass dialed back over black so the ink reads dense and velvety rather than dusty gray. Type is Space Mono with tabular numerals.',
+      milestone:
+        'The demo is the theme at work on paper: a poster and a zine spread that print on a home printer, with the registration, grain and poster plate to play with. Nothing is on sale yet. If you want it for your brand, message me.',
     },
-    stills: [
-      {
-        src: '/projects/camel-symbolic-airlock/logo.jpg',
-        caption: 'The airlock mark',
-        alt: 'The CaMeL Symbolic Airlock logo: an amber camel standing in front of a round steel vault door with a locking wheel at its center, on a dark grid.',
-      },
-    ],
-    links: [{ href: 'https://github.com/bonnieDev/camel-symbolic-airlock', label: 'See the code on GitHub' }],
+    editions: {
+      heading: 'Numbered, like prints',
+      intro:
+        'Like Flyli, it will sell in numbered editions. You’ll always know how many other brands can look like yours, and when an edition is gone, it’s gone.',
+      runs: [
+        { name: 'One of one', what: 'A look made for one company and never sold again.', price: 'From around $5,000' },
+        { name: 'Edition of 10', what: 'A small run, for a brand that wants something rare.', price: 'Around $1,500 each' },
+        { name: 'Edition of 50', what: 'The open door. Forty-nine other brands, and that’s all.', price: 'Around $500 each' },
+      ],
+      note: 'Each one comes with a numbered certificate. Nothing is on sale yet, and the prices are a first sketch. © 2026 Bonnie Remeika. All rights reserved. No training.',
+    },
+    cover: '/projects/velvet-risograph/cover.jpg',
+    demoEmbed: '/demos/velvet-risograph.html',
+    links: [{ href: 'https://www.linkedin.com/in/rmksystems', label: 'Message me about licensing' }],
     logoPalette: { ink: BASE, accents: [MARK.copper, MARK.cyan, MARK.pale] },
   },
   {

@@ -48,6 +48,11 @@ export const glyphs: Record<string, { d: string; dot: [number, number] }> = {
     d: 'M24 44C16 38 13 32 13 25A19 19 0 0 1 51 25C51 32 48 38 40 44V50H24ZM26 56H38M24 44H40M27 44V30L32 36L37 30V44',
     dot: [32, 22],
   },
+  // a poster with a registration mark on it
+  'velvet-risograph': {
+    d: 'M14 6H50V58H14ZM32 18A10 10 0 1 1 32 38A10 10 0 1 1 32 18M32 12V44M20 28H44M20 50H44',
+    dot: [32, 28],
+  },
   // a keyhole
   'camel-symbolic-airlock': {
     d: 'M32 6A26 26 0 1 1 32 58A26 26 0 1 1 32 6M27 34A8 8 0 1 1 37 34L41 48H23Z',

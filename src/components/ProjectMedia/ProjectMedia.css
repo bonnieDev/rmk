@@ -166,6 +166,20 @@
   bottom: auto;
 }
 
+/* Velvet Risograph's demo is a poster and a zine spread: room to read them, and it scrolls inside. */
+#work-velvet-risograph .entry__frame {
+  background: #1b1920;
+  min-height: min(720px, calc(100vh - 156px));
+}
+
+/* the poster's plates sit along the bottom, so the label goes top right, over the empty end of its bar */
+#work-velvet-risograph .entry__media-cap {
+  top: 12px;
+  right: 12px;
+  bottom: auto;
+  left: auto;
+}
+
 /* SNBN is a TV picture with its own label, ticker and controls, so ours stays off it. */
 #work-snbn .entry__frame {
   background: #0d0b0e;

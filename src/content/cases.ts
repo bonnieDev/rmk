@@ -32,8 +32,10 @@ export const cases: CaseSpec[] = [
   { id: 'snbn', size: 6, world: 'broadcast', src: '/projects/snbn/cover.jpg', focus: '50% 45%' },
   { id: 'lil-swaps', size: 3, world: 'canopy', src: '/projects/lil-swaps/lil-swaps-ui-vision.jpg' },
   { id: 'otherly', size: 3, world: 'scan', src: '/projects/otherly/collections.jpg', focus: '50% 100%' },
-  { id: 'flyli', size: 6, world: 'filament', src: '/projects/flyli/cover.jpg' },
   { id: 'camel-symbolic-airlock', size: 6, world: 'forge', src: '/projects/camel-symbolic-airlock/logo.jpg' },
+  // themes
+  { id: 'flyli', size: 6, world: 'filament', src: '/projects/flyli/cover.jpg' },
+  { id: 'velvet-risograph', size: 6, world: 'riso', src: '/projects/velvet-risograph/cover.jpg' },
   // accessibility
   { id: 'kinedic-bloom', size: 3, world: 'crown' },
   { id: 'bounce-cal', size: 3, world: 'concrete', src: '/projects/bounce-cal/bounce-cal-bounce.jpg' },

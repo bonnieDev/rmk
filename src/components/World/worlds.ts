@@ -215,6 +215,18 @@ vec3 scene(vec2 p){ float x=p.x/R.x+T.y*.45+T.x*.12+1.; float roll=exp(-pow((p.y
   vec3 o=c*m*gap*(.32+1.5*roll)+c*.07; if(uHole.z>0.){ float d=box(p,uHole.xy+uHole.zw*.5,uHole.zw*.5); o*=.45+.9*exp(-d*.05); } return o; }
 vec4 over(vec2 p){ float y=p.y/R.y-.5-T.y*1.3; float b=exp(-y*y*26.); return vec4(vec3(.95,.55,.85)*b*.1, .2*(1.-b)); }`,
 
+  /** Velvet Risograph: three neon halftone plates on velvet black, a little out of register, under grain */
+  riso: `
+float dots(vec2 p, float a, float s, float k){ vec2 q=rot(a)*p/s; vec2 f=fract(q)-.5; return smoothstep(.08,-.08,length(f)-.56*sqrt(k)); }
+float plate(vec2 p, float o){ return smoothstep(.42,.62,fbm(p*.0052+o)); }
+vec3 ink(vec2 p){ vec2 sh=vec2(T.y*9.+T.x*4.,T.y*5.-T.x*2.); vec3 C=vec3(.094,.824,.961)*1.6, M=vec3(.949,.361,.635)*1.6, Y=vec3(.969,.89,.298)*1.6;
+  float kc=plate(p+sh,1.), km=plate(p-sh,11.), ky=plate(p+sh.yx,23.);
+  float c1=dots(p+sh,.26,6.,kc), m1=dots(p-sh,1.31,6.,km), y1=dots(p+sh.yx,0.,6.,ky);
+  vec3 c=vec3(0.); c=mix(c,Y,y1); c=mix(c,M,m1*(1.-y1*.5)); c=mix(c,C,c1*(1.-max(m1,y1)*.5));
+  float e=min(min(abs(kc-.5),abs(km-.5)),abs(ky-.5)); return c*smoothstep(.02,.08,e); }
+vec3 scene(vec2 p){ vec3 base=vec3(.011,.010,.013)*(.8+.4*fbm(p*.03)); vec3 c=base+ink(p)*.85; float g=h1(floor(p*.75))-.5; return max(c*(1.+g*.22)+g*.012, 0.); }
+vec4 over(vec2 p){ float g=h1(floor(p*.75)+3.)-.5; return vec4(vec3(1.)*max(g,0.)*.05, .04); }`,
+
   /** Frostbyte: cold light from inside the ice (the blue core) */
   ice: `
 vec3 scene(vec2 p){ vec2 l=R*vec2(.5+T.x*.5+T.y*.6,.55-T.y*.3); vec2 w=p+18.*vec2(fbm(p*.02),fbm(p*.02+5.)); vec3 a=cells(w*.013), b=cells(w*.034+3.); float r=length((p-l)/R); float core=exp(-r*r*5.5); float fa=h1(a.yz), fb=h1(b.yz+2.);

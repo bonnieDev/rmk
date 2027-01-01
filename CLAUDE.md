@@ -192,7 +192,7 @@ without asking.
 | `video_sound_on` | `video` | Sound toggled on |
 | `video_progress` | `video`, `percent` (25/50/75/100) | Watched with sound to that point |
 | `song_play` / `song_complete` | `demo`, `song_title` | Listening Room; Color Dance (a visitor's own song is always `own song`, never its name) |
-| `demo_interact` | `demo`, `action` | Decoder: `ring_drag`, `ring_keys`, `ring_buttons`, `type_message`, `race`. Kinedic drop: `replay`. Skull live (`skull-live.html`): `start`, `start_muted`, `song_pick`, `pause`, `resume`, `camera`, `shop`, `finish`, `section_<name>`. Bunny Anarcade (`bunny-anarcade.html`): `start`, `play_again`, `exit`, `shop`, `game_over` (never the score). Color Dance (`color-dance.html`): `start` (Turn on sound or Dance), `stop` (Cancel or Stop), `pick_color`, `pick_blue`, `palette`, `own_song` (never the file name). Flyli (`flyli.html`): `move_light`, `pick_theme`, `play_motion`. SNBN (`snbn-live.html`): `start`, `start_muted`, `sound_on`, `pause`, `resume`, `camera`, `open_product`, `add_to_cart` (never which product). Edition maker (on Flyli's page, `edition-maker`): `name`, `count`, `price`, `preset`, `auction` (never what was typed). Kinedic Bloom: none (the “Shaky hands?” button was removed 2026-11-11). Nothing Bloom notices about a visitor is ever sent (Use Policy) |
+| `demo_interact` | `demo`, `action` | Decoder: `ring_drag`, `ring_keys`, `ring_buttons`, `type_message`, `race`. Kinedic drop: `replay`. Skull live (`skull-live.html`): `start`, `start_muted`, `song_pick`, `pause`, `resume`, `camera`, `shop`, `finish`, `section_<name>`. Bunny Anarcade (`bunny-anarcade.html`): `start`, `play_again`, `exit`, `shop`, `game_over` (never the score). Color Dance (`color-dance.html`): `start` (Turn on sound or Dance), `stop` (Cancel or Stop), `pick_color`, `pick_blue`, `palette`, `own_song` (never the file name). Flyli (`flyli.html`): `move_light`, `pick_theme`, `play_motion`. Velvet Risograph (`velvet-risograph.html`): `registration`, `grain`, `pick_plate`, `print`. SNBN (`snbn-live.html`): `start`, `start_muted`, `sound_on`, `pause`, `resume`, `camera`, `open_product`, `add_to_cart` (never which product). Edition maker (on Flyli's page, `edition-maker`): `name`, `count`, `price`, `preset`, `auction` (never what was typed). Kinedic Bloom: none (the “Shaky hands?” button was removed 2026-11-11). Nothing Bloom notices about a visitor is ever sent (Use Policy) |
 
 Registered custom dimensions (Bonnie to confirm in GA): `part`, `control`, `section`, `project`, `group`,
 `video`, `percent`, `song_title`, `demo`, `action`, `last_section`, `from`.
@@ -341,6 +341,17 @@ as a bug, not a polish note.
   and all three old demo pages. Bonnie's picture folder keeps its old name, and so do the
   `--lw-` tokens. **Jagged Rabbit is not part of Flyli**: the rabbit is the site's mark; never
   put it on the theme or sell it with it.
+- **Themes** (index group, 2026-12-31): Bonnie's theme gallery, Flyli and Velvet Risograph, each full width.
+  Her themes are **style guides for print and screen, not only web themes**; a new one goes here
+  with its own page, a demo and numbered editions (not on sale until she says).
+- **Velvet Risograph** (`velvet-risograph`, 2026-12-31): Bonnie's print and screen theme (her CSS calls it
+  "Velvet Risograph Grain"; on the site it's Velvet Risograph). Anchor #0B0A0D, cyan #18D2F5, magenta
+  #F25CA2, yellow #F7E34C; text on neon is always anchor; two neon plates never touch without black.
+  The demo (`public/demos/velvet-risograph.html`) is a poster and a zine spread in her words that print
+  (poster on letter, spread on letter landscape), with Registration, Grain and Poster plate buttons.
+  Axe clean in all three plates. Its case's world is `riso`. Her notice: © 2026 Bonnie Remeika, All
+  Rights Reserved, No Training (on the demo, its editions note and in `COPYRIGHT.md`). Her full token
+  file isn't offered as a download: it's what she sells. Cover: a screenshot of the demo.
 - **Flyli demo** (`public/demos/flyli.html`, 2026-12-29): a light the
   visitor moves by touch, mouse or two labeled sliders, so dragging is never the
   only way; the headline is real text and its shadows are hidden copies. Four

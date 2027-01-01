@@ -137,6 +137,8 @@ footer and in `COPYRIGHT.md`; keep both. The Kinedic Drop is claimed there too, 
 
 ## Words to keep off the site
 
+Never the **"never go full …"** line (Tropic Thunder's slur joke; Bonnie, 2027-01-01), in any form.
+
 Never say **tremor** (or shaky hands, wobbly fingers, hand shaking) anywhere on the
 site, in copy, demos or alt text: Bonnie doesn't want to give anyone the idea
 (2026-11-11). Say what the work does for people in general terms instead.
@@ -278,7 +280,7 @@ as a bug, not a polish note.
   1.7s like the Kinedic Drop's ripple), and dives headfirst down one (a project you haven't seen yet).
   **The first time in a visit, the fall freezes halfway** (`Limbo.tsx`; Bonnie's idea, 2026-12-30), like someone hit pause:
   the page, the ripple, the pieces of floor and the rabbit (mid-leap, mid-glitch) all stop on the same frame and the color drains.
-  Nothing may move there. It says Bonnie's copy (2026-12-31: "FUN IN ANY ACCENT!", "Never go full carrot.", who Jagged Rabbit is) and
+  Nothing may move there. It says Bonnie's copy (2026-12-31: "FUN IN ANY ACCENT!", "Dinner is served." (2027-01-01; it was "Never go full carrot.", out because it echoes the Tropic Thunder slur line), who Jagged Rabbit is) and
   **the rules of the game**. It waits until they choose Keep falling (everything resumes from that frame)
   or Take me back up (Esc); no timer. After that the rabbit takes them straight down.
   It takes its 18 seconds from `floor.ts`; this is the one place the site explains the rabbit.

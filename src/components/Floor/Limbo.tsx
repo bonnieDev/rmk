@@ -78,7 +78,7 @@ export function Limbo({ onDrop, onUp }: Props) {
         </p>
         <p className="label">FUN IN ANY ACCENT!</p>
         <h2 id="limbo-title" tabIndex={-1}>
-          Never go full carrot.
+          Dinner is served.
         </h2>
         <p>You held still too long, your cursor sprouted greens, and Jagged Rabbit smelled dinner.</p>
         <h3>Who’s Jagged Rabbit?</h3>

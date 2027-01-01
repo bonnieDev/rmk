@@ -283,6 +283,8 @@ as a bug, not a polish note.
   Nothing may move there. It says Bonnie's copy (2026-12-31: "FUN IN ANY ACCENT!", "Don’t let your cursor carrot." (2027-01-01: her meaning, don't let your mouse turn into a carrot; briefly "Dinner is served."; it was "Never go full carrot.", out because "never go full ___" is Tropic Thunder's catchphrase: it stuck with Bonnie as the first time she heard the pattern, not as her own line), who Jagged Rabbit is) and
   **the rules of the game**. It waits until they choose Keep falling (everything resumes from that frame)
   or Take me back up (Esc); no timer. After that the rabbit takes them straight down.
+  **Take me back up** (Bonnie, 2027-01-01) puts them back where they were (same page, same scroll
+  spot, same focus) and **stops the rabbit for the rest of the visit** (sessionStorage `rmk-rabbit-off`).
   It takes its 18 seconds from `floor.ts`; this is the one place the site explains the rabbit.
   **Going down a hole is a black hole** (`dive`, `gone` in `holes.ts`; Bonnie, 2026-12-30): the floor, the other holes, their
   names and the buttons wind in, stretch and vanish, nearest first, and then you fall in. Same whether the rabbit takes you or you choose.

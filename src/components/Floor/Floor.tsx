@@ -22,6 +22,9 @@ import { glyphs } from '../../content/glyphs'
 import { GlyphGlimpse } from '../Glyph'
 import './Floor.css'
 
+/** sessionStorage: they sent Jagged Rabbit away for this visit */
+const RABBIT_OFF = 'rmk-rabbit-off'
+
 export interface FloorSheet {
   id: string
   /** its name: on its hole, and read out on landing */
@@ -122,6 +125,16 @@ export function Floor({ sheets, onLand, onOverview }: FloorProps) {
   /** the stop halfway down, the first time he takes them: on the way, stopped dead, or falling on */
   const [limbo, setLimbo] = useState<false | 'fall' | 'frozen' | 'leave'>(false)
   const [told, setTold] = useState(false)
+  /** they said "Take me back up": Jagged Rabbit leaves them alone for the rest of the visit */
+  const [rabbitOff, setRabbitOff] = useState(() => {
+    try {
+      return sessionStorage.getItem(RABBIT_OFF) === '1'
+    } catch {
+      return false
+    }
+  })
+  /** going back up: the spot on the page, and the thing in focus, they were taken from */
+  const restoreRef = useRef<{ id: string; top: number; focus: HTMLElement | null } | null>(null)
   const hangRef = useRef<Hang>(false)
   const toldRef = useRef(false)
   const answerRef = useRef<(down: boolean) => void>(() => {})
@@ -141,7 +154,8 @@ export function Floor({ sheets, onLand, onOverview }: FloorProps) {
   const show = (id: string) => {
     flushSync(() => setShownId(id))
     const scroller = sheetEl(id)?.querySelector<HTMLElement>('.sheet__scroll')
-    if (scroller) scroller.scrollTop = 0
+    const back = restoreRef.current?.id === id ? restoreRef.current : null
+    if (scroller) scroller.scrollTop = back ? back.top : 0
   }
 
   /** Reduced motion: a short cross-fade straight to the end */
@@ -350,6 +364,11 @@ export function Floor({ sheets, onLand, onOverview }: FloorProps) {
     const tell = Boolean(rabbit) && !toldRef.current
     busyRef.current = true
     const fromId = focusRef.current ?? 'home'
+    const from = {
+      id: fromId,
+      top: sheetEl(fromId)?.querySelector<HTMLElement>('.sheet__scroll')?.scrollTop ?? 0,
+      focus: document.activeElement instanceof HTMLElement && document.activeElement !== document.body ? document.activeElement : null,
+    }
     focusRef.current = null
     upRef.current = true
     flushSync(() => {
@@ -380,8 +399,17 @@ export function Floor({ sheets, onLand, onOverview }: FloorProps) {
         grabbedRef.current = false
         // hold on to the press until the rabbit's gone, so it isn't also an answer to it
         hangRef.current = 'frozen'
-        await goRef.current('home')
+        // back to what they were looking at, and he doesn't come again this visit
+        setRabbitOff(true)
+        try {
+          sessionStorage.setItem(RABBIT_OFF, '1')
+        } catch {
+          /* private mode: off until they leave the page */
+        }
+        restoreRef.current = from
+        await goRef.current(fromId)
         hangRef.current = false
+        setAnnounce('Back where you were. Jagged Rabbit won’t come back this visit.')
         return false
       }
     }
@@ -422,7 +450,11 @@ export function Floor({ sheets, onLand, onOverview }: FloorProps) {
   useEffect(() => {
     if (!landedRef.current || !focusId) return
     landedRef.current = false
-    sheetEl(focusId)?.querySelector<HTMLElement>('h1')?.focus({ preventScroll: true })
+    const back = restoreRef.current?.id === focusId ? restoreRef.current : null
+    restoreRef.current = null
+    // back up from the rabbit: to what they had in focus, else the page's heading
+    const to = back?.focus?.isConnected ? back.focus : sheetEl(focusId)?.querySelector<HTMLElement>('h1')
+    to?.focus({ preventScroll: true })
   }, [focusId])
 
   // back / forward go between addresses
@@ -539,7 +571,7 @@ export function Floor({ sheets, onLand, onOverview }: FloorProps) {
         </div>
         <JaggedRabbit
           hangRef={hangRef}
-          armed={(up && !flying) || (focusId === 'home' && !flying)}
+          armed={!rabbitOff && ((up && !flying) || (focusId === 'home' && !flying))}
           idleRef={idleRef}
           onChange={(idle) => {
             // he was stopped after the floor dropped out: they stay with the holes, and choose

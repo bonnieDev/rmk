@@ -460,6 +460,101 @@
   color: var(--rmk-ink);
 }
 
+/* what I can do, then where it stops: a table, cards on phones */
+.honest__intro {
+  max-width: 60ch;
+  margin: 16px 0 0;
+  font-size: var(--rmk-type-2);
+  line-height: 1.45;
+  color: var(--rmk-ink);
+}
+
+.honest__table {
+  width: 100%;
+  margin-top: 32px;
+  border-collapse: collapse;
+  font-size: var(--rmk-type-1);
+  line-height: 1.5;
+  color: var(--rmk-ink);
+}
+
+.honest__table th,
+.honest__table td {
+  padding: 16px 24px 16px 0;
+  border-top: 1px solid var(--rmk-line);
+  text-align: left;
+  vertical-align: top;
+}
+
+.honest__table thead th {
+  border-top: 0;
+  padding-bottom: 8px;
+  font: 400 var(--rmk-meta-size) / 1.3 var(--rmk-font-mono);
+  letter-spacing: var(--rmk-meta-track);
+  text-transform: uppercase;
+}
+
+.honest__table tbody th {
+  width: 22%;
+  font-weight: 600;
+}
+
+.honest__table td:last-child {
+  padding-left: 20px;
+  border-left: 4px solid var(--rmk-amber);
+}
+
+.honest__label {
+  display: none;
+}
+
+@media (max-width: 720px) {
+  .honest__table thead {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip: rect(0 0 0 0);
+    white-space: nowrap;
+  }
+
+  .honest__table tbody,
+  .honest__table tr,
+  .honest__table th,
+  .honest__table td {
+    display: block;
+    width: auto;
+  }
+
+  .honest__table tr {
+    padding: 16px 0;
+    border-top: 1px solid var(--rmk-line);
+  }
+
+  .honest__table tbody th,
+  .honest__table td {
+    width: auto;
+    padding: 0;
+    border-top: 0;
+  }
+
+  .honest__table td {
+    margin-top: 12px;
+  }
+
+  .honest__table td:last-child {
+    padding-left: 16px;
+  }
+
+  .honest__label {
+    display: block;
+    margin-bottom: 2px;
+    font: 400 var(--rmk-meta-size) / 1.3 var(--rmk-font-mono);
+    letter-spacing: var(--rmk-meta-track);
+    text-transform: uppercase;
+  }
+}
+
 .working {
   padding-bottom: 0;
 }

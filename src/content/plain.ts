@@ -1,5 +1,5 @@
 import { projectGroups, projects, type Project } from '../data/projects.ts'
-import { HOW_I_WORK } from './how.ts'
+import { HONEST_MIDDLE, HONEST_MIDDLE_INTRO, HOW_I_WORK } from './how.ts'
 
 /**
  * The site in plain HTML, written into index.html at build time (vite.config.ts)
@@ -90,6 +90,12 @@ ${ABOUT.map((t) => `
       <p>${esc(t)}</p>`).join('')}
       <h3>How I work</h3>
       <ul>${HOW_I_WORK.map((t) => `<li>${esc(t)}</li>`).join('')}</ul>
+      <h3>The honest middle</h3>
+      <p>${esc(HONEST_MIDDLE_INTRO)}</p>
+      <table>
+        <thead><tr><th scope="col">Area</th><th scope="col">What I can do</th><th scope="col">Where it stops</th></tr></thead>
+        <tbody>${HONEST_MIDDLE.map((r) => `<tr><th scope="row">${esc(r.area)}</th><td>${esc(r.can)}</td><td>${esc(r.stops)}</td></tr>`).join('')}</tbody>
+      </table>
       <ul>
         <li><a href="${LINKEDIN}" rel="me">Message me on LinkedIn</a></li>
         <li><a href="/bonnie-remeika-resume.pdf">Résumé (PDF)</a></li>
@@ -205,6 +211,14 @@ export const plainMarkdown = () => {
     '### How I work',
     '',
     ...HOW_I_WORK.map((h) => `- ${h}`),
+    '',
+    '### The honest middle',
+    '',
+    HONEST_MIDDLE_INTRO,
+    '',
+    '| Area | What I can do | Where it stops |',
+    '| --- | --- | --- |',
+    ...HONEST_MIDDLE.map((r) => `| ${r.area} | ${r.can} | ${r.stops} |`),
     '',
     '## Links',
     '',

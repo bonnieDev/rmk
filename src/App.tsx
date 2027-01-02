@@ -16,7 +16,7 @@ import { Lamp, useSheetLights } from './components/Lights'
 import { projectGroups, projects } from './data/projects'
 import { sectionReached, track, trackClicks, trackJourney } from './analytics'
 import { listenForDemoSound } from './sound'
-import { HOW_I_WORK } from './content/how'
+import { HONEST_MIDDLE, HONEST_MIDDLE_INTRO, HOW_I_WORK } from './content/how'
 import './App.css'
 
 /** The only way to reach Bonnie: LinkedIn. No email on the site. */
@@ -369,6 +369,40 @@ function AboutSheet({ live }: { live: boolean }) {
             <li key={line}>{line}</li>
           ))}
         </ul>
+      </section>
+
+      <section className="record-section honest" aria-labelledby="honest-title">
+        <h2 className="section__title" id="honest-title">
+          The honest middle
+        </h2>
+        <p className="honest__intro" id="honest-intro">
+          {HONEST_MIDDLE_INTRO}
+        </p>
+        {/* the roles keep it a table for screen readers when phones restyle the rows as cards */}
+        <table className="honest__table" role="table" aria-labelledby="honest-title" aria-describedby="honest-intro">
+          <thead role="rowgroup">
+            <tr role="row">
+              <th role="columnheader" scope="col">Area</th>
+              <th role="columnheader" scope="col">What I can do</th>
+              <th role="columnheader" scope="col">Where it stops</th>
+            </tr>
+          </thead>
+          <tbody role="rowgroup">
+            {HONEST_MIDDLE.map((r) => (
+              <tr role="row" key={r.area}>
+                <th role="rowheader" scope="row">{r.area}</th>
+                <td role="cell">
+                  <span className="honest__label" aria-hidden="true">What I can do</span>
+                  {r.can}
+                </td>
+                <td role="cell">
+                  <span className="honest__label" aria-hidden="true">Where it stops</span>
+                  {r.stops}
+                </td>
+              </tr>
+            ))}
+          </tbody>
+        </table>
       </section>
 
       <section className="record-section working" aria-labelledby="working-title">

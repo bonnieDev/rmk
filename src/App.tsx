@@ -16,6 +16,7 @@ import { Lamp, useSheetLights } from './components/Lights'
 import { projectGroups, projects } from './data/projects'
 import { sectionReached, track, trackClicks, trackJourney } from './analytics'
 import { listenForDemoSound } from './sound'
+import { HOW_I_WORK } from './content/how'
 import './App.css'
 
 /** The only way to reach Bonnie: LinkedIn. No email on the site. */
@@ -357,6 +358,17 @@ function AboutSheet({ live }: { live: boolean }) {
             <p className="prose__close">Look closely. I don’t explain everything.</p>
           </div>
         </div>
+      </section>
+
+      <section className="record-section how" aria-labelledby="how-title">
+        <h2 className="section__title" id="how-title">
+          How I work
+        </h2>
+        <ul className="how__list">
+          {HOW_I_WORK.map((line) => (
+            <li key={line}>{line}</li>
+          ))}
+        </ul>
       </section>
 
       <section className="record-section working" aria-labelledby="working-title">

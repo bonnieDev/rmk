@@ -1,4 +1,5 @@
 import { projectGroups, projects, type Project } from '../data/projects.ts'
+import { HOW_I_WORK } from './how.ts'
 
 /**
  * The site in plain HTML, written into index.html at build time (vite.config.ts)
@@ -87,6 +88,8 @@ ${INTRO.map((t) => `
       <h2>About</h2>
 ${ABOUT.map((t) => `
       <p>${esc(t)}</p>`).join('')}
+      <h3>How I work</h3>
+      <ul>${HOW_I_WORK.map((t) => `<li>${esc(t)}</li>`).join('')}</ul>
       <ul>
         <li><a href="${LINKEDIN}" rel="me">Message me on LinkedIn</a></li>
         <li><a href="/bonnie-remeika-resume.pdf">Résumé (PDF)</a></li>
@@ -199,6 +202,10 @@ export const plainMarkdown = () => {
     '## About',
     '',
     ...ABOUT.map((a) => `${a}\n`),
+    '### How I work',
+    '',
+    ...HOW_I_WORK.map((h) => `- ${h}`),
+    '',
     '## Links',
     '',
     `- LinkedIn: ${LINKEDIN}`,

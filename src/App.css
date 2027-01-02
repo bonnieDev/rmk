@@ -441,6 +441,25 @@
   color: var(--rmk-ink);
 }
 
+/* the method, one line each, marked like the working lead */
+.how__list {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 32ch), 1fr));
+  gap: var(--rmk-space-4) clamp(24px, 5vw, 72px);
+  margin: 32px 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.how__list li {
+  max-width: 44ch;
+  padding-left: 20px;
+  border-left: 4px solid var(--rmk-amber);
+  font-size: var(--rmk-type-2);
+  line-height: 1.45;
+  color: var(--rmk-ink);
+}
+
 .working {
   padding-bottom: 0;
 }
